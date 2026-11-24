@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --background: #f4f7fc;
-  --foreground: #090d16;
+  --background: #fafafa;
+  --foreground: #0b0f19;
   --card-bg: #ffffff;
-  --card-border: #dbe4f0;
+  --card-border: #e4e7ec;
   color-scheme: light;
 }
 
 html.dark {
-  --background: #060911;
+  --background: #090b10;
   --foreground: #f8fafc;
-  --card-bg: #0f172a;
-  --card-border: #1e293b;
+  --card-bg: #0f131c;
+  --card-border: #1e2433;
   color-scheme: dark;
 }
 
@@ -25,108 +25,85 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: 
-    radial-gradient(at 18% 0%, rgba(37, 99, 235, 0.12) 0px, transparent 52%),
-    radial-gradient(at 82% 8%, rgba(6, 182, 212, 0.10) 0px, transparent 48%),
-    radial-gradient(at 50% 45%, rgba(79, 70, 229, 0.05) 0px, transparent 60%),
-    linear-gradient(to bottom, #ffffff 0%, #f4f7fc 420px, #eef3fa 100%);
-  background-attachment: fixed;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-html.dark body {
-  background-image:
-    radial-gradient(at 50% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 65%),
-    linear-gradient(to bottom, #060911 0%, #090d16 400px, #060911 100%);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f4f5f7;
 }
 html.dark ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #090b10;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 9999px;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #273043;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3b4761;
 }
 
-/* Smooth selection */
+/* Selection */
 ::selection {
-  background-color: rgba(37, 99, 235, 0.15);
-  color: #1e3a8a;
+  background-color: rgba(15, 23, 42, 0.12);
+  color: #0b0f19;
 }
 html.dark ::selection {
-  background-color: rgba(56, 189, 248, 0.25);
-  color: #e0f2fe;
+  background-color: rgba(248, 250, 252, 0.18);
+  color: #ffffff;
 }
 
-/* Industrial & Fintech Design Tokens */
+/* Tabular financial figures */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp hardware bezel with realistic depth */
-.hardware-bezel {
-  border-radius: 1.25rem;
-  background: #0f172a;
-  box-shadow: 
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 1px 3px 0 rgba(0, 0, 0, 0.2),
-    0 20px 40px -15px rgba(15, 23, 42, 0.25);
-}
-
-/* Subtle edge highlight for cards */
-.edge-highlight {
+/* Architectural crosshair marker */
+.grid-crosshair {
   position: relative;
 }
-.edge-highlight::before {
-  content: "";
+.grid-crosshair::after {
+  content: "+";
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1;
+  color: #cbd5e1;
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   pointer-events: none;
+  user-select: none;
+}
+html.dark .grid-crosshair::after {
+  color: #334155;
 }
 
-/* Thermal receipt authentic perforated zigzag edge */
+/* Crisp hardware frame */
+.hardware-bezel {
+  border-radius: 0.875rem;
+  background: #0b0f19;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+
+/* Thermal receipt edge */
 .receipt-edge {
   background-image: radial-gradient(circle at 10px -5px, transparent 12px, #ffffff 13px);
   background-size: 20px 20px;
   background-repeat: repeat-x;
 }
 
-/* Clean surface backdrop */
 .engineering-grid {
   background: transparent;
-}
-
-/* Pulsing LED status */
-@keyframes breathing {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.92); }
-}
-
-.status-breathing {
-  animation: breathing 2.5s ease-in-out infinite;
 }
 
 @layer utilities {

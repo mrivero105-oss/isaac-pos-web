@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ShieldCheck, Cpu, Printer, Calculator, Headphones } from "lucide-react";
 import { SecurityTrust } from "@/components/SecurityTrust";
 import { UltraEditionShowcase } from "@/components/UltraEditionShowcase";
 import { HardwareSection } from "@/components/HardwareSection";
@@ -16,39 +15,39 @@ type TechTabId = "seguridad" | "offline" | "hardware" | "roi" | "soporte";
 
 const TECH_TABS: {
   id: TechTabId;
+  code: string;
   label: string;
   shortLabel: string;
-  icon: any;
 }[] = [
   {
     id: "seguridad",
-    label: "Arqueo Ciego & Seguridad",
+    code: "01",
+    label: "Arqueo Ciego & Control",
     shortLabel: "Arqueo Ciego",
-    icon: ShieldCheck,
   },
   {
     id: "offline",
-    label: "Motor 100% Offline (PC / Android)",
+    code: "02",
+    label: "Motor SQLite Offline",
     shortLabel: "Motor Offline",
-    icon: Cpu,
   },
   {
     id: "hardware",
-    label: "Hardware Compatible",
+    code: "03",
+    label: "Periféricos & Hardware",
     shortLabel: "Hardware",
-    icon: Printer,
   },
   {
     id: "roi",
-    label: "Calculadora de Ahorro",
-    shortLabel: "Calculadora ROI",
-    icon: Calculator,
+    code: "04",
+    label: "Proyección Financiera",
+    shortLabel: "Retorno ROI",
   },
   {
     id: "soporte",
-    label: "Soporte & Instalación AnyDesk",
-    shortLabel: "Soporte AnyDesk",
-    icon: Headphones,
+    code: "05",
+    label: "Despliegue & Soporte",
+    shortLabel: "Soporte",
   },
 ];
 
@@ -74,44 +73,43 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
   return (
     <section
       id="tecnologia"
-      className="py-16 sm:py-20 relative bg-blue-50/35 dark:bg-slate-900/65 backdrop-blur-[2px] border-t border-blue-100/80 dark:border-slate-800/80 transition-colors duration-200"
+      className="relative border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] transition-colors duration-200"
     >
-      {/* Anclas de compatibilidad para navegación directa desde el Footer o enlaces internos */}
       <span id="seguridad" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="edicion-ultra" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="hardware" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="calculadora-roi" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="soporte-humano" className="absolute -top-20 left-0 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Encabezado Compacto y Pestañas del Centro Técnico */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 text-blue-800 dark:text-slate-200 text-xs font-mono font-bold mb-3 shadow-2xs">
-            <Cpu className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>CENTRO DE INGENIERÍA, HARDWARE & ACOMPAÑAMIENTO</span>
+      {/* Cabecera Editorial de Sección 03 */}
+      <div className="px-4 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-6">
+        <div className="max-w-2xl">
+          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2">
+            03 / Infraestructura & Operaciones
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight">
-            Todo el respaldo técnico de tu mostrador en un solo lugar.
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
+            Ingeniería local, compatibilidad universal y puesta en marcha asistida.
           </h2>
         </div>
+      </div>
 
-        {/* Barra de 5 Pestañas Interactivas */}
-        <div className="flex flex-wrap justify-center gap-2 mb-6">
+      {/* Barra de Pestañas Corporativa con Indicador Inferior */}
+      <div className="px-4 sm:px-8 lg:px-12 border-b border-slate-200/90 dark:border-slate-800/90 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-6 min-w-max">
           {TECH_TABS.map((t) => {
-            const Icon = t.icon;
             const isSelected = activeTab === t.id;
             return (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all border cursor-pointer ${
+                className={`py-3.5 text-xs border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                   isSelected
-                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-600 shadow-[0_8px_20px_-4px_rgba(37,99,235,0.4)]"
-                    : "bg-white/95 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-blue-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 hover:text-blue-700 dark:hover:text-white shadow-2xs"
+                    ? "border-slate-950 dark:border-white text-slate-950 dark:text-white font-semibold"
+                    : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium"
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <span className="font-mono text-[10px] opacity-60">{t.code}</span>
                 <span className="hidden sm:inline">{t.label}</span>
                 <span className="sm:hidden">{t.shortLabel}</span>
               </button>
@@ -120,7 +118,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
         </div>
       </div>
 
-      {/* Contenido de la Pestaña Seleccionada */}
+      {/* Contenido de la Pestaña Activa */}
       {activeTab === "seguridad" && <SecurityTrust />}
       {activeTab === "offline" && <UltraEditionShowcase onOpenModal={onOpenModal} />}
       {activeTab === "hardware" && <HardwareSection />}

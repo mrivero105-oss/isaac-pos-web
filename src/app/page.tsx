@@ -99,28 +99,28 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      {/* Flujo Principal Compacto Optimizado para Conversión */}
-      <main className="flex-1">
-        {/* 1. Hero: Propuesta de valor, doble pantalla (POS + Visor QR) y acceso directo */}
+      {/* Marco Arquitectónico Central de Precisión */}
+      <main className="flex-1 relative z-10 w-full max-w-[1240px] mx-auto border-x border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] shadow-[0_0_0_1px_rgba(15,23,42,0.02)]">
+        {/* Portada Ejecutiva Asimétrica */}
         <Hero
           onOpenModal={handleOpenModal}
           onOpenAiChat={handleOpenAiChat}
           onOpenVideoDemo={() => setVideoDemoOpen(true)}
         />
 
-        {/* 2. Escaparate Unificado: 13 Módulos | Soluciones por Rubro | Simulador en Vivo */}
+        {/* 01. Plataforma Operativa: Módulos | Sectores | Terminal en Vivo */}
         <ProductAndIndustryHub onOpenModal={handleOpenModal} />
 
-        {/* 3. Planes y Licencias Compactos ($12/mes, $24/mes y $199 Vitalicia) */}
+        {/* 02. Licenciamiento Corporativo */}
         <Pricing onOpenModal={handleOpenModal} />
 
-        {/* 5. Centro de Ingeniería, Hardware, Calculadora ROI y Soporte en 5 Pestañas */}
+        {/* 03. Infraestructura, Seguridad, Hardware y Soporte */}
         <TechAndSupportHub onOpenModal={handleOpenModal} />
 
-        {/* 6. Reseñas Verificadas de Clientes (con formulario desplegable) */}
+        {/* 04. Clientes Verificados */}
         <Testimonials />
 
-        {/* 7. Preguntas Frecuentes Unificadas */}
+        {/* 05. Consultas Frecuentes */}
         <Faq />
       </main>
 

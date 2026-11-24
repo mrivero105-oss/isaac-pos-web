@@ -136,122 +136,104 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
 
   return (
-    <div className="py-4 relative transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabecera */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h3 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight mb-3">
-            ¿Qué tipo de comercio tienes?
+    <div className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+      {/* Selector de Sector Comercial */}
+      <div className="flex flex-wrap gap-2 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
+        {INDUSTRIES.map((ind) => {
+          const Icon = ind.icon;
+          const isSelected = ind.id === selectedId;
+          return (
+            <button
+              key={ind.id}
+              type="button"
+              onClick={() => setSelectedId(ind.id)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
+                isSelected
+                  ? "bg-slate-950 dark:bg-white text-white dark:text-slate-950 border-slate-950 dark:border-white font-semibold"
+                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 hover:text-slate-950 dark:hover:text-white"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{ind.shortLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Ficha Ejecutiva del Sector */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {activeIndustry.badge}
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950 dark:text-white leading-snug">
+            {activeIndustry.headline}
           </h3>
-          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-            Selecciona tu rubro comercial para ver cómo Isaac POS V24.04 resuelve los cuellos de botella específicos de tu mostrador e inventario.
-          </p>
-        </div>
 
-        {/* Pestañas de Rubros */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
-          {INDUSTRIES.map((ind) => {
-            const Icon = ind.icon;
-            const isSelected = ind.id === selectedId;
-            return (
-              <button
-                key={ind.id}
-                type="button"
-                onClick={() => setSelectedId(ind.id)}
-                className={`flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all border cursor-pointer ${
-                  isSelected
-                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-600 shadow-[0_8px_20px_-4px_rgba(37,99,235,0.4)]"
-                    : "bg-white/90 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-blue-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 hover:text-blue-700 dark:hover:text-white shadow-2xs"
-                }`}
+          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-900 dark:text-slate-200 font-semibold block mb-1">
+              Desafío operativo resuelto
+            </span>
+            {activeIndustry.painPointSolved}
+          </div>
+
+          <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
+            {activeIndustry.features.map((feat, idx) => (
+              <div
+                key={idx}
+                className="py-2.5 flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{ind.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Tarjeta del Rubro Activo */}
-        <div className="bg-white/95 dark:bg-slate-950 backdrop-blur-md border border-blue-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.12)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Columna Izquierda (5 cols): Beneficios por Rubro */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold">
-                <span>{activeIndustry.badge}</span>
+                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500 pt-0.5 shrink-0">
+                  0{idx + 1}
+                </span>
+                <span>{feat}</span>
               </div>
+            ))}
+          </div>
 
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white leading-tight">
-                {activeIndustry.headline}
-              </h3>
-
-              <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                <strong className="text-slate-950 dark:text-amber-300 font-bold block mb-0.5">
-                  Problema que elimina de raíz:
-                </strong>
-                {activeIndustry.painPointSolved}
-              </div>
-
-              <div className="space-y-2.5 pt-2">
-                {activeIndustry.features.map((feat, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-400 dark:text-slate-500 font-bold block">
-                    MODALIDAD RECOMENDADA
-                  </span>
-                  <span className="text-xs font-extrabold text-slate-900 dark:text-white">
-                    {activeIndustry.recommendedPlanLabel}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
-                  className="px-5 py-3 rounded-xl bg-slate-950 dark:bg-blue-600 hover:bg-slate-900 dark:hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0"
-                >
-                  <span>Configurar para mi {activeIndustry.shortLabel.split(" ")[0]}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+          <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-mono uppercase text-slate-400 dark:text-slate-500 block">
+                Licenciamiento sugerido
+              </span>
+              <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                {activeIndustry.recommendedPlanLabel}
+              </span>
             </div>
 
-            {/* Columna Derecha (7 cols): Captura Real del Módulo Clave */}
-            <div className="lg:col-span-7">
-              <div className="bg-slate-950 rounded-2xl border border-slate-800 p-2 shadow-2xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 text-xs font-mono text-slate-400 mb-2 bg-slate-900/90 rounded-t-xl">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-                    <span className="ml-2 text-slate-200 text-[11px] font-semibold">
-                      Isaac POS V24.04 • {activeIndustry.name}
-                    </span>
-                  </div>
-                  <span className="text-emerald-400 text-[10px] font-mono font-bold">
-                    ● 100% Offline + BCV
-                  </span>
-                </div>
+            <button
+              type="button"
+              onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
+              className="px-4 py-2.5 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Solicitar configuración</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900">
-                  <Image
-                    src={`${activeIndustry.image}?v=20261117`}
-                    alt={activeIndustry.name}
-                    width={1024}
-                    height={551}
-                    unoptimized
-                    className="w-full h-auto object-cover rounded-xl"
-                  />
-                </div>
+        <div className="lg:col-span-7">
+          <div className="bg-[#0b0f17] rounded-xl border border-slate-300 dark:border-slate-800 p-1.5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.15)] overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800/90 text-[11px] font-mono text-slate-400">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                <span className="ml-1.5 text-slate-300">{activeIndustry.name}</span>
               </div>
+              <span className="text-[10px] text-slate-500">SQLite Offline · BCV</span>
+            </div>
+
+            <div className="rounded-b-lg overflow-hidden bg-[#0b0f17]">
+              <Image
+                src={`${activeIndustry.image}?v=20261117`}
+                alt={activeIndustry.name}
+                width={1024}
+                height={551}
+                unoptimized
+                className="w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>

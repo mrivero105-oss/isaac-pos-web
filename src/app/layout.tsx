@@ -245,7 +245,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-slate-50 dark:bg-[#060911] text-slate-900 dark:text-slate-100 selection:bg-blue-600/15 dark:selection:bg-sky-500/25 selection:text-blue-900 dark:selection:text-sky-100 transition-colors duration-200`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#090b10] text-[#0b0f19] dark:text-slate-100 selection:bg-slate-900/15 dark:selection:bg-white/20 transition-colors duration-200`}>
         <GoogleAdsTag />
         {children}
         <Analytics />

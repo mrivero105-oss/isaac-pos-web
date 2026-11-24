@@ -1,14 +1,9 @@
 "use client";
 
 import React from "react";
-import {
-  WifiOff,
-  ArrowRight,
-  Play,
-  Headphones,
-  ShieldCheck,
-  DollarSign,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Play } from "lucide-react";
+import { useBcvRate } from "@/lib/useBcvRate";
 
 interface HeroProps {
   onOpenModal: (plan?: string) => void;
@@ -20,153 +15,164 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenModal,
   onOpenVideoDemo,
 }) => {
+  const { rate: rateValue } = useBcvRate();
+
   return (
-    <section className="relative pt-24 pb-10 md:pt-28 md:pb-14 overflow-hidden bg-gradient-to-b from-blue-50/40 via-transparent to-indigo-50/30 dark:from-transparent dark:via-slate-950/60 dark:to-slate-900/40 transition-colors duration-200">
-      {/* Halos de luz arquitectónica superior */}
-      <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[920px] h-[340px] bg-gradient-to-r from-blue-600/20 via-cyan-400/15 to-indigo-600/15 dark:from-blue-500/20 dark:via-cyan-500/10 dark:to-indigo-500/15 blur-[110px] pointer-events-none rounded-full" />
+    <section className="pt-16 border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] transition-colors duration-200">
+      {/* Cuerpo Editorial Asimétrico */}
+      <div className="px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Columna Izquierda: Declaración Corporativa */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <span className="w-6 h-px bg-slate-900 dark:bg-slate-300" />
+              <span>Arquitectura de Punto de Venta · V24.04</span>
+            </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
-          {/* Logo Oficial Principal */}
-          <div className="flex justify-center mb-4 sm:mb-5">
-            <picture className="dark:hidden">
-              <source srcSet="/isaac-logo-horizontal.webp" type="image/webp" />
-              <img
-                src="/isaac-logo-horizontal.png"
-                alt="Isaac POS • Sistema de Facturación y Ventas"
-                width={796}
-                height={259}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="w-[240px] sm:w-[320px] md:w-[360px] h-auto object-contain drop-shadow-[0_14px_30px_rgba(37,99,235,0.16)] select-none"
-              />
-            </picture>
-            <picture className="hidden dark:block">
-              <source srcSet="/isaac-logo-horizontal-dark.webp" type="image/webp" />
-              <img
-                src="/isaac-logo-horizontal-dark.png"
-                alt="Isaac POS • Sistema de Facturación y Ventas"
-                width={796}
-                height={259}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="w-[240px] sm:w-[320px] md:w-[360px] h-auto object-contain drop-shadow-[0_10px_28px_rgba(56,189,248,0.18)] select-none"
-              />
-            </picture>
-          </div>
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.035em] text-slate-950 dark:text-white leading-[1.08]">
+              Infraestructura de facturación y control de caja para operar sin interrupciones.
+            </h1>
 
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/80 border border-blue-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold mb-4 shadow-[0_4px_16px_-2px_rgba(37,99,235,0.12)] backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 status-breathing shrink-0" />
-            <span className="font-mono text-blue-950 dark:text-white text-[11px] tracking-wider uppercase font-bold">
-              ARQUITECTURA DE MOSTRADOR 100% OFFLINE
-            </span>
-            <span className="text-blue-300 dark:text-slate-600 hidden sm:inline">•</span>
-            <span className="text-blue-700 dark:text-slate-300 text-xs font-bold hidden sm:inline">
-              Tasa Oficial BCV en Vivo
-            </span>
-          </div>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+              Software nativo sobre motor local SQLite diseñado para el comercio minorista y mayorista. Procesa cobros mixtos a tasa oficial BCV en menos de dos segundos, proyecta códigos QR de Pago Móvil en pantalla secundaria y audita cada turno con protocolo de arqueo ciego.
+            </p>
 
-          {/* Título Principal */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-0.035em] text-slate-950 dark:text-white leading-[1.08] mb-4">
-            El punto de venta diseñado para{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 dark:from-blue-400 dark:via-cyan-300 dark:to-indigo-400 bg-clip-text text-transparent">
-              no detenerse jamás.
-            </span>
-          </h1>
-
-          {/* Subtítulo */}
-          <p className="text-sm sm:text-lg text-slate-700 dark:text-slate-300 max-w-2xl mx-auto mb-7 leading-relaxed font-normal">
-            Cobra en menos de 2 segundos a <strong className="text-slate-950 dark:text-white font-bold">tasa oficial BCV</strong>, blinda tus turnos con <strong className="text-slate-950 dark:text-white font-bold">arqueo ciego anti-faltantes</strong> y factura <strong className="text-slate-950 dark:text-white font-bold">sin depender de internet</strong>.
-          </p>
-
-          {/* Acciones Principales */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
-            <a
-              href="#sistema-real"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 group cursor-pointer"
-            >
-              <span>Explorar Módulos y Simulador</span>
-              <ArrowRight className="w-4 h-4 text-blue-100 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-
-            {onOpenVideoDemo && (
+            {/* Botones Ejecutivos */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={onOpenVideoDemo}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm shadow-[0_8px_20px_-4px_rgba(15,23,42,0.25)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer border border-slate-800 dark:border-slate-700 group"
+                onClick={() => onOpenModal("demo_gratis")}
+                className="px-5 py-3 rounded-md bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Play className="w-3 h-3 fill-emerald-400 text-emerald-400 ml-0.5" />
-                </div>
-                <span>Ver Video (40s)</span>
+                <span>Agendar demostración guiada</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
-            )}
 
-            <button
-              onClick={() => onOpenModal("demo_gratis")}
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/95 dark:bg-slate-900 hover:bg-blue-50/60 dark:hover:bg-slate-800 border border-blue-200 dark:border-slate-700 text-blue-950 dark:text-slate-100 font-bold text-sm shadow-[0_4px_14px_rgba(37,99,235,0.08)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Agendar Instalación</span>
-            </button>
-          </div>
-
-          {/* Píldora Rápida de Precios */}
-          <div className="mb-8 flex items-center justify-center">
-            <a
-              href="#precios"
-              className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50/95 dark:bg-emerald-950/60 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/60 border border-emerald-300/90 dark:border-emerald-800/80 text-xs text-slate-800 dark:text-slate-200 shadow-xs transition-colors group"
-            >
-              <span className="font-bold text-emerald-800 dark:text-emerald-300 font-mono">SIN COMISIONES POR VENTA:</span>
-              <span>Planes desde <strong className="text-slate-950 dark:text-white">$12/mes</strong> o <strong className="text-slate-950 dark:text-white">Licencia Vitalicia por $199</strong> (Pago único)</span>
-              <span className="text-emerald-700 dark:text-emerald-400 font-bold group-hover:translate-x-0.5 transition-transform">Ver precios →</span>
-            </a>
-          </div>
-
-          {/* 4 Certezas Operativas Compactas */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-5 border-t border-blue-200/60 dark:border-slate-800/80 text-left">
-            <div className="p-3 rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-emerald-200/80 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-0.5">
-                <div className="p-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
-                  <WifiOff className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-slate-950 dark:text-white text-xs font-extrabold font-mono">100% OFFLINE</span>
-              </div>
-              <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-tight">Cobra sin internet ni caídas.</p>
+              {onOpenVideoDemo && (
+                <button
+                  type="button"
+                  onClick={onOpenVideoDemo}
+                  className="px-5 py-3 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-medium text-sm transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                  <span>Recorrido técnico (40s)</span>
+                </button>
+              )}
             </div>
 
-            <div className="p-3 rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-blue-200/80 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-0.5">
-                <div className="p-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                  <DollarSign className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-slate-950 dark:text-white text-xs font-extrabold font-mono">TASA BCV</span>
-              </div>
-              <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-tight">Cálculo dual USD y Bs en vivo.</p>
-            </div>
-
-            <div className="p-3 rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-amber-200/80 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-0.5">
-                <div className="p-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-slate-950 dark:text-white text-xs font-extrabold font-mono">ARQUEO CIEGO</span>
-              </div>
-              <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-tight">Conteo de billetes anti-faltantes.</p>
-            </div>
-
-            <div className="p-3 rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-indigo-200/80 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-0.5">
-                <div className="p-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
-                  <Headphones className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-slate-950 dark:text-white text-xs font-extrabold font-mono">SOPORTE 1 A 1</span>
-              </div>
-              <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-tight">Instalación remota por AnyDesk.</p>
+            {/* Referencia de Licenciamiento Sobria */}
+            <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <span>Cero comisiones por venta</span>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <a
+                href="#precios"
+                className="text-slate-800 dark:text-slate-200 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700 hover:decoration-slate-900 dark:hover:decoration-white transition-colors"
+              >
+                Suscripción desde $12/mes o Licencia Perpetua $199
+              </a>
             </div>
           </div>
+
+          {/* Columna Derecha: Marco Arquitectónico de Producto Real */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              {/* Ventana Principal: Terminal de Cajero */}
+              <div
+                onClick={() => onOpenVideoDemo && onOpenVideoDemo()}
+                className="rounded-xl bg-[#0b0f17] border border-slate-300 dark:border-slate-800 p-1.5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.18)] cursor-pointer group overflow-hidden"
+              >
+                <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800/90 text-[11px] font-mono text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                    <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                    <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
+                    <span className="ml-1.5 text-slate-300">Isaac POS V24.04 — Terminal Principal</span>
+                  </div>
+                  <span className="text-[10px] text-slate-500">SQLite Local</span>
+                </div>
+                <div className="relative rounded-b-lg overflow-hidden bg-[#0b0f17]">
+                  <Image
+                    src="/real-system/v24_pos_terminal.png?v=20261117"
+                    alt="Isaac POS V24.04 - Terminal de Facturación"
+                    width={1024}
+                    height={551}
+                    unoptimized
+                    priority
+                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                  />
+                </div>
+              </div>
+
+              {/* Ventana Secundaria Superpuesta: Visor QR del Comprador */}
+              <div className="hidden sm:block absolute -bottom-5 -right-3 w-[48%] rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 shadow-[0_18px_40px_-10px_rgba(15,23,42,0.22)]">
+                <div className="flex items-center justify-between px-2.5 py-1 border-b border-slate-200 dark:border-slate-800 text-[9px] font-mono text-slate-500 dark:text-slate-400">
+                  <span>2da Pantalla · Visor QR</span>
+                  <span className="tabular-nums text-slate-800 dark:text-slate-200 font-semibold">
+                    {rateValue ? `BCV ${rateValue.toFixed(2)}` : "BCV Activo"}
+                  </span>
+                </div>
+                <Image
+                  src="/real-system/v24_visor_cliente_qr.png?v=20261117"
+                  alt="Visor Secundario con QR de Pago Móvil"
+                  width={512}
+                  height={246}
+                  unoptimized
+                  className="w-full h-auto rounded-b object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Franja Estructural de Especificaciones Operativas (4 Celdas Exactas) */}
+      <div className="border-t border-slate-200/90 dark:border-slate-800/90 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90 dark:divide-slate-800/90 bg-slate-50/60 dark:bg-[#0d1118]">
+        <div className="px-5 sm:px-8 py-5">
+          <div className="text-lg sm:text-xl font-semibold font-mono text-slate-950 dark:text-white tabular-nums tracking-tight">
+            &lt; 2.0 seg
+          </div>
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+            Velocidad de despacho
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+            Captura láser continua y cobro mixto instantáneo.
+          </p>
+        </div>
+
+        <div className="px-5 sm:px-8 py-5">
+          <div className="text-lg sm:text-xl font-semibold font-mono text-slate-950 dark:text-white tracking-tight">
+            100% Local
+          </div>
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+            Operación sin internet
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+            Base de datos SQLite residente en tu propio equipo.
+          </p>
+        </div>
+
+        <div className="px-5 sm:px-8 py-5 border-t lg:border-t-0 border-slate-200/90 dark:border-slate-800/90">
+          <div className="text-lg sm:text-xl font-semibold font-mono text-slate-950 dark:text-white tracking-tight">
+            USD / Bs.
+          </div>
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+            Bimonetario nativo BCV
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+            Conversión simultánea en pantalla, visor QR y ticket.
+          </p>
+        </div>
+
+        <div className="px-5 sm:px-8 py-5 border-t lg:border-t-0 border-slate-200/90 dark:border-slate-800/90">
+          <div className="text-lg sm:text-xl font-semibold font-mono text-slate-950 dark:text-white tracking-tight">
+            Corte X / Z
+          </div>
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+            Arqueo ciego de caja
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+            Conteo físico por denominación sin saldo teórico visible.
+          </p>
         </div>
       </div>
     </section>

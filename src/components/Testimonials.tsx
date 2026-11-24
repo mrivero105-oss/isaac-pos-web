@@ -4,13 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Star,
-  ShieldCheck,
   CheckCircle2,
-  MessageSquarePlus,
   Send,
   Lock,
-  Store,
   AlertCircle,
+  Plus,
+  Minus,
 } from "lucide-react";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
 import type { PublicCustomerReview } from "@/lib/reviewsStore";
@@ -130,122 +129,107 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       id="testimonios"
-      className="py-16 sm:py-20 relative bg-white/75 dark:bg-slate-950/85 backdrop-blur-[2px] border-t border-blue-100/80 dark:border-slate-800/80 transition-colors duration-200"
+      className="relative border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Encabezado Principal */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 text-blue-800 dark:text-slate-200 text-xs font-mono font-bold mb-3 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>OPINIONES 100% VERIFICADAS • CERO RESEÑAS FICTICIAS</span>
+      {/* Cabecera Editorial de Sección 04 */}
+      <div className="px-4 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2">
+            04 / Clientes Verificados
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight mb-3">
-            Comercios reales que facturan con Isaac POS.
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
+            Establecimientos en operación con licencia auditada.
           </h2>
-          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-            Cada opinión publicada pertenece a un establecimiento activo con licencia verificada.
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+            Cada testimonio publicado corresponde a un comercio real validado contra nuestro registro de licencias.
           </p>
         </div>
 
-        {/* Grilla de Reseñas Reales Aprobadas desde el Panel de Moderación */}
-        {approvedReviews.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div className="flex items-center gap-2.5 self-start lg:self-auto">
+          <button
+            type="button"
+            onClick={() => setShowForm((prev) => !prev)}
+            className="px-4 py-2 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+            <span>{showForm ? "Cerrar formulario" : "Registrar experiencia"}</span>
+          </button>
+
+          <Link
+            href="/admin/resenas"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 hover:text-slate-950 dark:hover:text-white font-mono transition-colors"
+            title="Panel privado de moderación"
+          >
+            <Lock className="w-3 h-3" />
+            <span>Moderación</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Grilla de Reseñas Reales */}
+      <div className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+        {approvedReviews.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {approvedReviews.map((rev) => (
-              <div
+              <article
                 key={rev.id}
-                className="bg-slate-50/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between shadow-xs"
+                className="bg-slate-50/70 dark:bg-[#0d1118] border border-slate-200 dark:border-slate-800 rounded-lg p-6 sm:p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center gap-0.5">
                       {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100 fill-slate-900 dark:fill-slate-100"
+                        />
                       ))}
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-full flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                      <span>Licencia Verificada • {rev.verifiedDate}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Licencia Verificada · {rev.verifiedDate}
                     </span>
                   </div>
-                  <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed mb-6">
+                  <p className="text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
-                      <Store className="w-5 h-5" />
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <div>
+                    <div className="font-semibold text-slate-950 dark:text-white">
+                      {rev.name}
                     </div>
-                    <div>
-                      <div className="font-bold text-slate-900 dark:text-white text-sm">
-                        {rev.name}
-                      </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
-                        {rev.role} • <strong className="text-slate-700 dark:text-slate-200">{rev.business}</strong>
-                      </div>
+                    <div className="text-slate-500 dark:text-slate-400">
+                      {rev.role} — {rev.business}
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
                     {rev.city}, VE
                   </span>
                 </div>
-              </div>
+              </article>
             ))}
+          </div>
+        ) : (
+          <div className="py-8 text-center text-xs text-slate-500 font-mono">
+            Cargando reseñas verificadas del registro oficial...
           </div>
         )}
 
-        {/* Barra Compacta para Desplegar u Ocultar el Formulario de Reseña */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
-              <MessageSquarePlus className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-black text-slate-950 dark:text-white">
-                ¿Ya utilizas Isaac POS en tu comercio?
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Envíanos tu calificación para publicarla con el sello de Licencia Verificada.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-center">
-            <button
-              type="button"
-              onClick={() => setShowForm((prev) => !prev)}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all cursor-pointer"
-            >
-              <MessageSquarePlus className="w-4 h-4" />
-              <span>{showForm ? "Ocultar formulario" : "✍️ Escribir mi reseña"}</span>
-            </button>
-
-            <Link
-              href="/admin/resenas"
-              className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 font-mono transition-colors shrink-0"
-              title="Panel de Moderación"
-            >
-              <Lock className="w-3 h-3" />
-              <span className="hidden md:inline">Admin</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Formulario Desplegable bajo demanda */}
+        {/* Formulario Desplegable Sobrio */}
         {showForm && (
-          <div className="mt-6 max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-9 shadow-xl animate-in fade-in duration-200">
+          <div className="mt-8 max-w-3xl bg-white dark:bg-[#0d1118] border border-slate-300 dark:border-slate-800 rounded-lg p-6 sm:p-8 animate-fadeIn">
             {submittedState ? (
-              <div className="py-8 text-center space-y-5">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="py-6 text-center space-y-4">
+                <div className="w-10 h-10 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center mx-auto text-slate-900 dark:text-white">
+                  <CheckCircle2 className="w-5 h-5" />
                 </div>
 
-                <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white">
-                    ¡Gracias por compartir tu experiencia!
+                <div className="space-y-1.5 max-w-md mx-auto">
+                  <h3 className="text-lg font-semibold text-slate-950 dark:text-white">
+                    Reseña recibida para verificación
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     {submittedState.message}
                   </p>
                 </div>
@@ -260,18 +244,18 @@ export const Testimonials: React.FC = () => {
                         location: "review_confirmation",
                       })
                     }
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Notificar por WhatsApp</span>
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Confirmar vía WhatsApp</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-all cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs cursor-pointer"
                   >
-                    Enviar otra opinión
+                    Registrar otra opinión
                   </button>
                 </div>
               </div>
@@ -279,20 +263,19 @@ export const Testimonials: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
                   <div>
-                    <h3 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white">
-                      Enviar reseña de cliente
+                    <h3 className="text-base font-semibold text-slate-950 dark:text-white">
+                      Enviar valoración de establecimiento
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Se publicará tras confirmar la licencia de tu establecimiento.
+                      Sujeta a validación de licencia activa antes de su publicación.
                     </p>
                   </div>
 
-                  {/* Selector Interactivo de Estrellas */}
                   <div className="flex flex-col items-end">
-                    <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-1">
-                      Tu calificación: {activeStars}/5
+                    <span className="text-[10px] font-mono uppercase text-slate-500 mb-1">
+                      Calificación: {activeStars}/5
                     </span>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
@@ -301,12 +284,12 @@ export const Testimonials: React.FC = () => {
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(null)}
                           aria-label={`Calificar con ${star} estrellas`}
-                          className="p-1 rounded-lg hover:scale-110 transition-transform cursor-pointer"
+                          className="p-0.5 cursor-pointer"
                         >
                           <Star
-                            className={`w-6 h-6 transition-colors ${
+                            className={`w-5 h-5 transition-colors ${
                               star <= activeStars
-                                ? "text-amber-400 fill-amber-400"
+                                ? "text-slate-950 dark:text-white fill-slate-950 dark:fill-white"
                                 : "text-slate-300 dark:text-slate-700"
                             }`}
                           />
@@ -316,7 +299,6 @@ export const Testimonials: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Honeypot anti-spam oculto */}
                 <input
                   type="text"
                   name="website_url_hp"
@@ -328,7 +310,7 @@ export const Testimonials: React.FC = () => {
                 />
 
                 {errorMsg && (
-                  <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -336,8 +318,8 @@ export const Testimonials: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Tu Nombre y Apellido *
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      Nombre y Apellido *
                     </label>
                     <input
                       type="text"
@@ -347,29 +329,29 @@ export const Testimonials: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej. José Gregorio Pérez"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Tu Cargo en el Negocio
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      Cargo en el comercio
                     </label>
                     <input
                       type="text"
                       maxLength={60}
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
-                      placeholder="Ej. Propietario / Encargado"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                      placeholder="Ej. Propietario / Gerente"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="sm:col-span-1">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Nombre del Comercio *
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      Nombre del comercio *
                     </label>
                     <input
                       type="text"
@@ -379,12 +361,12 @@ export const Testimonials: React.FC = () => {
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
                       placeholder="Ej. Inversiones Mi Abasto"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Ciudad *
                     </label>
                     <input
@@ -394,19 +376,19 @@ export const Testimonials: React.FC = () => {
                       maxLength={60}
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="Ej. Valencia"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                      placeholder="Ej. Barquisimeto"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Rubro Comercial *
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      Sector comercial *
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                     >
                       {BUSINESS_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -418,10 +400,10 @@ export const Testimonials: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                    WhatsApp o Correo de tu Licencia *{" "}
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    WhatsApp o correo de licencia *{" "}
                     <span className="font-normal text-slate-500">
-                      (Privado, nunca se publica en la web)
+                      (Uso interno exclusivo de verificación)
                     </span>
                   </label>
                   <input
@@ -431,15 +413,15 @@ export const Testimonials: React.FC = () => {
                     maxLength={120}
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
-                    placeholder="Ej. 0414-1234567 o correo@tunegocio.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                    placeholder="Ej. 0414-1234567 o correo@empresa.com"
+                    className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Tu Comentario sobre Isaac POS *
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      Experiencia operativa con Isaac POS *
                     </label>
                     <span className="text-[11px] font-mono text-slate-400">
                       {comment.length}/600
@@ -452,24 +434,24 @@ export const Testimonials: React.FC = () => {
                     rows={3}
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    placeholder="Cuéntanos qué módulos utilizas y cómo te ha funcionado el sistema en tu negocio..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 resize-none"
+                    placeholder="Describe cómo ha impactado el sistema en tu facturación, inventario o control de caja..."
+                    className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white resize-none"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>Moderado contra spam antes de su publicación.</span>
+                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                    <Lock className="w-3.5 h-3.5 shrink-0" />
+                    <span>Validación manual antes de publicación.</span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 transition-all cursor-pointer"
+                    className="px-5 py-2.5 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 text-white dark:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>{isSubmitting ? "Enviando reseña..." : "Enviar mi experiencia"}</span>
+                    <Send className="w-3.5 h-3.5" />
+                    <span>{isSubmitting ? "Enviando..." : "Enviar reseña"}</span>
                   </button>
                 </div>
               </form>

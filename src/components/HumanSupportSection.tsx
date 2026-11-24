@@ -1,159 +1,107 @@
 "use client";
 
 import React from "react";
-import { Headphones, FileSpreadsheet, MonitorCheck, Users, MessageCircle, Clock, ShieldCheck, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
+
+const DEPLOYMENT_STEPS = [
+  {
+    step: "01",
+    scope: "Datos & Catálogo",
+    title: "Migración asistida desde Excel",
+    description:
+      "Importamos tu maestro de artículos, códigos de barra, costos y precios desde hojas de cálculo o sistemas previos sin transcripción manual.",
+    deliverable: "Carga inicial incluida",
+  },
+  {
+    step: "02",
+    scope: "Periféricos",
+    title: "Calibración remota vía AnyDesk",
+    description:
+      "Configuramos en tu estación las impresoras térmicas (58/80mm), puertos seriales de balanzas, lectores ópticos y apertura de gaveta.",
+    deliverable: "Verificación de puertos COM/USB",
+  },
+  {
+    step: "03",
+    scope: "Personal",
+    title: "Inducción operativa en 20 minutos",
+    description:
+      "Entrenamiento directo a cajeros y supervisores sobre cobro mixto USD/Bs., visor secundario QR y ejecución del cierre ciego.",
+    deliverable: "Puesta en marcha el mismo día",
+  },
+  {
+    step: "04",
+    scope: "Continuidad",
+    title: "Asistencia técnica directa",
+    description:
+      "Atención por especialistas de lunes a sábado (8:00 AM a 8:00 PM) vía WhatsApp y conexión remota sin intermediarios automatizados.",
+    deliverable: "Tiempo medio de respuesta < 5 min",
+  },
+];
 
 export const HumanSupportSection: React.FC = () => {
   return (
-    <div id="soporte-humano" className="py-6 relative transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Cabecera */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 text-blue-800 dark:text-slate-200 text-xs font-mono font-bold mb-3 shadow-2xs">
-            <Headphones className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>ACOMPAÑAMIENTO EN SITIO Y POR ANYDESK</span>
+    <div id="soporte-humano" className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+      <div className="max-w-2xl mb-8">
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight mb-2">
+          Protocolo de implementación guiada 1 a 1.
+        </h3>
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+          No entregamos instaladores desatendidos. Un ingeniero de soporte se conecta a tu equipo, estructura tu inventario inicial y deja el mostrador operativo.
+        </p>
+      </div>
+
+      {/* 4 Fases Estructurales */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-200 dark:border-slate-800 mb-8">
+        {DEPLOYMENT_STEPS.map((item) => (
+          <div
+            key={item.step}
+            className="p-6 border-r border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0e14] flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-4">
+                <span>FASE {item.step}</span>
+                <span>{item.scope}</span>
+              </div>
+              <h4 className="text-sm font-semibold text-slate-950 dark:text-white mb-2">
+                {item.title}
+              </h4>
+              <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+
+            <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-mono text-slate-700 dark:text-slate-300">
+              {item.deliverable}
+            </div>
           </div>
+        ))}
+      </div>
 
-          <h3 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight mb-3">
-            Un equipo humano real detrás de cada mostrador.
-          </h3>
-
-          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            Cambiar o instalar un software genera dudas operativas. En Isaac POS no te entregamos un instalador huérfano: nos conectamos contigo, cargamos tu inventario y dejamos tu mostrador facturando.
+      {/* Bloque Ejecutivo de Coordinación */}
+      <div className="rounded-lg bg-slate-50 dark:bg-[#0d1118] border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+            Mesa de Ingeniería Comercial
+          </div>
+          <h4 className="text-base sm:text-lg font-semibold text-slate-950 dark:text-white">
+            ¿Deseas validar la compatibilidad con los equipos actuales de tu local?
+          </h4>
+          <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1">
+            Coordinamos una sesión diagnóstica remota de 15 minutos por AnyDesk antes de tu adquisición.
           </p>
         </div>
 
-        {/* 4 Fases de Puesta en Marcha */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          
-          {/* Paso 1 */}
-          <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-400 dark:hover:border-slate-700 hover:shadow-md transition-all">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-5">
-                <FileSpreadsheet className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">
-                01 • INVENTARIO
-              </span>
-              <h3 className="text-base font-bold text-slate-950 dark:text-white mb-2">
-                Migración Asistida de Excel
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-                Si tienes tus artículos en Excel, facturas de proveedores o en otro sistema, convertimos y cargamos tu catálogo completo para que no pierdas días tipeando.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" />
-              <span>Carga masiva sin costo</span>
-            </div>
-          </div>
-
-          {/* Paso 2 */}
-          <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-400 dark:hover:border-slate-700 hover:shadow-md transition-all">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
-                <MonitorCheck className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                02 • CALIBRACIÓN
-              </span>
-              <h3 className="text-base font-bold text-slate-950 dark:text-white mb-2">
-                Conexión Remota AnyDesk
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-                Nos conectamos a tu computadora para calibrar tu impresora térmica (58 o 80mm), balanza digital, lector de código de barras y apertura de gaveta.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" />
-              <span>Calibración de puertos COM/USB</span>
-            </div>
-          </div>
-
-          {/* Paso 3 */}
-          <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-400 dark:hover:border-slate-700 hover:shadow-md transition-all">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-5">
-                <Users className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-1">
-                03 • FORMACIÓN
-              </span>
-              <h3 className="text-base font-bold text-slate-950 dark:text-white mb-2">
-                Capacitación en 20 Minutos
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-                Entrenamos a tus cajeros. El sistema es tan intuitivo que cualquier persona aprende a cobrar en dólares y bolívares el mismo día de la instalación.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" />
-              <span>Manuales rápidos en video</span>
-            </div>
-          </div>
-
-          {/* Paso 4 */}
-          <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-400 dark:hover:border-slate-700 hover:shadow-md transition-all">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-5">
-                <Clock className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block mb-1">
-                04 • CONTINUIDAD
-              </span>
-              <h3 className="text-base font-bold text-slate-950 dark:text-white mb-2">
-                Soporte en Horas Pico
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-                Atención directa de Lunes a Sábado de 8:00 AM a 8:00 PM por WhatsApp y teléfono. Sin burocracia de tickets lentos cuando tienes una fila esperando en caja.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" />
-              <span>Respuesta media &lt; 5 minutos</span>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Banner de Contacto Directo */}
-        <div className="bg-slate-950 border border-slate-800 rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl text-white">
-          <div className="flex items-center gap-5">
-            <div className="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
-              <Headphones className="w-7 h-7" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 status-breathing" />
-                <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-                  ATENCIÓN DIRECTA AL COMERCIO
-                </span>
-              </div>
-              <h4 className="text-xl sm:text-2xl font-bold text-white">
-                ¿Quieres ver una demostración con los productos de tu rubro?
-              </h4>
-              <p className="text-slate-400 text-xs sm:text-sm mt-1 max-w-xl">
-                Coordinamos una sesión remota de 15 minutos por AnyDesk para que pruebes la velocidad del sistema en tu propia pantalla.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full lg:w-auto shrink-0">
-            <a
-              href="https://wa.me/584248302226?text=Hola%2C%20quisiera%20asesor%C3%ADa%20personalizada%20sobre%20Isaac%20POS%20y%20agendar%20una%20demostraci%C3%B3n."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "human_support" })}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4 fill-slate-950" />
-              <span>Escribir por WhatsApp (+58 424-8302226)</span>
-            </a>
-          </div>
-        </div>
-
+        <a
+          href="https://wa.me/584248302226?text=Hola%2C%20solicito%20coordinar%20una%20sesi%C3%B3n%20diagn%C3%B3stica%20sobre%20Isaac%20POS."
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "human_support" })}
+          className="px-5 py-2.5 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+        >
+          <span>Contactar especialista (+58 424-8302226)</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
       </div>
     </div>
   );
