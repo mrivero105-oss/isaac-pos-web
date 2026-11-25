@@ -73,7 +73,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
   return (
     <section
       id="tecnologia"
-      className="relative border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] transition-colors duration-200"
+      className="relative bg-[#071226] text-white border-b border-white/10"
     >
       <span id="seguridad" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="edicion-ultra" className="absolute -top-20 left-0 pointer-events-none" />
@@ -81,40 +81,42 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
       <span id="calculadora-roi" className="absolute -top-20 left-0 pointer-events-none" />
       <span id="soporte-humano" className="absolute -top-20 left-0 pointer-events-none" />
 
-      {/* Cabecera Editorial de Sección 03 */}
-      <div className="px-4 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-6">
+      {/* Cabecera Editorial de Contraste (Sección 03) */}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-6">
         <div className="max-w-2xl">
-          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-blue-300/85 font-semibold mb-2">
             03 / Infraestructura & Operaciones
           </div>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-white">
             Ingeniería local, compatibilidad universal y puesta en marcha asistida.
           </h2>
         </div>
       </div>
 
-      {/* Barra de Pestañas Corporativa con Indicador Inferior */}
-      <div className="px-4 sm:px-8 lg:px-12 border-b border-slate-200/90 dark:border-slate-800/90 overflow-x-auto scrollbar-none">
-        <div className="flex items-center gap-6 min-w-max">
-          {TECH_TABS.map((t) => {
-            const isSelected = activeTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveTab(t.id)}
-                className={`py-3.5 text-xs border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
-                  isSelected
-                    ? "border-slate-950 dark:border-white text-slate-950 dark:text-white font-semibold"
-                    : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium"
-                }`}
-              >
-                <span className="font-mono text-[10px] opacity-60">{t.code}</span>
-                <span className="hidden sm:inline">{t.label}</span>
-                <span className="sm:hidden">{t.shortLabel}</span>
-              </button>
-            );
-          })}
+      {/* Barra de Pestañas Corporativa sobre Azul Marino */}
+      <div className="border-b border-white/10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-6 min-w-max">
+            {TECH_TABS.map((t) => {
+              const isSelected = activeTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTab(t.id)}
+                  className={`py-3.5 text-xs border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? "border-[#3b82f6] text-white font-semibold"
+                      : "border-transparent text-slate-400 hover:text-slate-200 font-medium"
+                  }`}
+                >
+                  <span className="font-mono text-[10px] opacity-65">{t.code}</span>
+                  <span className="hidden sm:inline">{t.label}</span>
+                  <span className="sm:hidden">{t.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

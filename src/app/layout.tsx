@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -245,7 +251,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#090b10] text-[#0b0f19] dark:text-slate-100 selection:bg-slate-900/15 dark:selection:bg-white/20 transition-colors duration-200`}>
+      <body className={`${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#060c18] text-[#0a1324] dark:text-slate-100 selection:bg-[#10439f]/15 dark:selection:bg-[#3b82f6]/25 transition-colors duration-200`}>
         <GoogleAdsTag />
         {children}
         <Analytics />

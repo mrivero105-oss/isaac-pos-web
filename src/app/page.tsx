@@ -99,9 +99,9 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      {/* Marco Arquitectónico Central de Precisión */}
-      <main className="flex-1 relative z-10 w-full max-w-[1240px] mx-auto border-x border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] shadow-[0_0_0_1px_rgba(15,23,42,0.02)]">
-        {/* Portada Ejecutiva Asimétrica */}
+      {/* Flujo Principal Full-Bleed con Ritmo de Contraste Fintech Zafiro */}
+      <main className="flex-1 relative z-10 w-full">
+        {/* Portada Ejecutiva Full-Bleed en Azul Marino Profundo */}
         <Hero
           onOpenModal={handleOpenModal}
           onOpenAiChat={handleOpenAiChat}
@@ -114,7 +114,7 @@ export default function Home() {
         {/* 02. Licenciamiento Corporativo */}
         <Pricing onOpenModal={handleOpenModal} />
 
-        {/* 03. Infraestructura, Seguridad, Hardware y Soporte */}
+        {/* 03. Bloque de Contraste Azul Marino: Infraestructura, Arqueo, Hardware y Soporte */}
         <TechAndSupportHub onOpenModal={handleOpenModal} />
 
         {/* 04. Clientes Verificados */}

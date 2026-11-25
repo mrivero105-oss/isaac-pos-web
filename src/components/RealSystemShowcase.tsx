@@ -302,7 +302,7 @@ export const RealSystemShowcase: React.FC = () => {
   };
 
   return (
-    <div className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       {/* Barra de Categorías y Sub-Módulos */}
       <div className="flex flex-col gap-4 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
         <div className="flex flex-wrap items-center gap-2">
@@ -314,11 +314,11 @@ export const RealSystemShowcase: React.FC = () => {
                 onClick={() => handlePillarChange(pillar.id)}
                 className={`px-4 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer flex items-center gap-2 ${
                   isSelected
-                    ? "bg-slate-950 dark:bg-white text-white dark:text-slate-950 border-slate-950 dark:border-white font-semibold"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 hover:text-slate-950 dark:hover:text-white"
+                    ? "bg-[#071226] dark:bg-[#10439f] text-white border-[#071226] dark:border-[#10439f] font-semibold"
+                    : "bg-white dark:bg-[#0d182d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-[#10439f]/50 hover:text-[#071226] dark:hover:text-white"
                 }`}
               >
-                <span className="font-mono text-[10px] opacity-60">0{pIdx + 1}</span>
+                <span className="font-mono text-[10px] opacity-65">0{pIdx + 1}</span>
                 <span>{pillar.name}</span>
               </button>
             );
@@ -334,8 +334,8 @@ export const RealSystemShowcase: React.FC = () => {
                 onClick={() => setActiveSubModuleId(sub.id)}
                 className={`px-3 py-1.5 rounded-md text-xs transition-colors border whitespace-nowrap cursor-pointer ${
                   isSubSelected
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-950 dark:text-white border-slate-300 dark:border-slate-700 font-semibold"
-                    : "bg-transparent text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900"
+                    ? "bg-[#eff5ff] dark:bg-blue-950/60 text-[#10439f] dark:text-blue-300 border-[#dbe8fe] dark:border-blue-800 font-semibold"
+                    : "bg-transparent text-slate-500 dark:text-slate-400 border-transparent hover:text-[#071226] dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900"
                 }`}
               >
                 {sub.name}
@@ -346,14 +346,14 @@ export const RealSystemShowcase: React.FC = () => {
       </div>
 
       {/* Contenido Dividido del Módulo Seleccionado */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Ficha Técnica Izquierda (5 cols) */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
             {activeSubModule.badge}
           </div>
 
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950 dark:text-white leading-snug">
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#071226] dark:text-white leading-snug">
             {activeSubModule.title}
           </h3>
 
@@ -367,7 +367,7 @@ export const RealSystemShowcase: React.FC = () => {
                 key={idx}
                 className="py-2.5 flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
               >
-                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500 pt-0.5 shrink-0 tabular-nums">
+                <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 font-semibold pt-0.5 shrink-0 tabular-nums">
                   0{idx + 1}
                 </span>
                 <span>{point}</span>
@@ -378,18 +378,18 @@ export const RealSystemShowcase: React.FC = () => {
 
         {/* Ventana de Software Derecha (7 cols) */}
         <div className="lg:col-span-7">
-          <div className="rounded-xl bg-[#0b0f17] border border-slate-300 dark:border-slate-800 p-1.5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.15)] overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800/90 text-[11px] font-mono text-slate-400">
+          <div className="rounded-xl bg-[#071226] border border-slate-300 dark:border-slate-800 p-1.5 shadow-[0_24px_55px_-16px_rgba(7,18,38,0.18)] overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-white/10 text-[11px] font-mono text-slate-400">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-slate-700 inline-block" />
-                <span className="ml-1.5 text-slate-300">{activeSubModule.name}</span>
+                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
+                <span className="ml-1.5 text-slate-200">{activeSubModule.name}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsZoomed(true)}
-                className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 hover:text-white transition-colors cursor-pointer"
               >
                 <Maximize2 className="w-3 h-3" />
                 <span>Ampliar vista</span>
@@ -398,7 +398,7 @@ export const RealSystemShowcase: React.FC = () => {
 
             {activeSubModule.image && (
               <div
-                className="relative rounded-b-lg overflow-hidden cursor-zoom-in bg-[#0b0f17]"
+                className="relative rounded-b-lg overflow-hidden cursor-zoom-in bg-[#071226]"
                 onClick={() => setIsZoomed(true)}
               >
                 <Image
@@ -418,14 +418,14 @@ export const RealSystemShowcase: React.FC = () => {
       {/* Modal de Inspección en Alta Resolución */}
       {isZoomed && activeSubModule.image && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center animate-fadeIn"
+          className="fixed inset-0 z-50 bg-[#040914]/90 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center animate-fadeIn"
           onClick={() => setIsZoomed(false)}
         >
           <div
-            className="relative max-w-6xl w-full max-h-[90vh] overflow-auto rounded-xl border border-slate-700 shadow-2xl bg-[#0b0f17] p-1.5"
+            className="relative max-w-6xl w-full max-h-[90vh] overflow-auto rounded-xl border border-white/15 shadow-2xl bg-[#071226] p-1.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center px-4 py-2.5 text-xs font-mono text-slate-300 border-b border-slate-800 mb-1.5">
+            <div className="flex justify-between items-center px-4 py-2.5 text-xs font-mono text-slate-300 border-b border-white/10 mb-1.5">
               <span className="text-white font-semibold">{activeSubModule.title}</span>
               <button
                 type="button"

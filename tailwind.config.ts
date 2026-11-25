@@ -25,12 +25,26 @@ export default {
           900: "#14532d",
           950: "#052e16",
         },
+        navy: {
+          950: "#050d1d",
+          900: "#071226",
+          850: "#0b1a33",
+          800: "#112445",
+        },
+        sapphire: {
+          50: "#eff5ff",
+          100: "#dbe8fe",
+          500: "#2563eb",
+          600: "#10439f",
+          700: "#0c3582",
+        },
         slate: {
           850: "#151e2e",
           950: "#080c14",
         },
       },
       fontFamily: {
+        display: ["var(--font-display)", "var(--font-geist-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
       },

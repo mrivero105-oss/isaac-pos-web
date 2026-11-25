@@ -129,15 +129,15 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       id="testimonios"
-      className="relative border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0b0e14] transition-colors duration-200"
+      className="relative border-b border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#081020] transition-colors duration-200"
     >
       {/* Cabecera Editorial de Sección 04 */}
-      <div className="px-4 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-2">
             04 / Clientes Verificados
           </div>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-[#071226] dark:text-white">
             Establecimientos en operación con licencia auditada.
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
@@ -149,7 +149,7 @@ export const Testimonials: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowForm((prev) => !prev)}
-            className="px-4 py-2 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-md bg-[#10439f] hover:bg-[#0c3582] text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
           >
             {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             <span>{showForm ? "Cerrar formulario" : "Registrar experiencia"}</span>
@@ -157,7 +157,7 @@ export const Testimonials: React.FC = () => {
 
           <Link
             href="/admin/resenas"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 hover:text-slate-950 dark:hover:text-white font-mono transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 hover:text-[#10439f] dark:hover:text-blue-300 font-mono transition-colors"
             title="Panel privado de moderación"
           >
             <Lock className="w-3 h-3" />
@@ -167,13 +167,13 @@ export const Testimonials: React.FC = () => {
       </div>
 
       {/* Grilla de Reseñas Reales */}
-      <div className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         {approvedReviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {approvedReviews.map((rev) => (
               <article
                 key={rev.id}
-                className="bg-slate-50/70 dark:bg-[#0d1118] border border-slate-200 dark:border-slate-800 rounded-lg p-6 sm:p-7 flex flex-col justify-between"
+                className="bg-[#f8fafc] dark:bg-[#0b162b] border border-slate-200/90 dark:border-slate-800 rounded-xl p-6 sm:p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200/80 dark:border-slate-800">
@@ -181,7 +181,7 @@ export const Testimonials: React.FC = () => {
                       {[...Array(rev.rating)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100 fill-slate-900 dark:fill-slate-100"
+                          className="w-3.5 h-3.5 text-[#10439f] dark:text-blue-400 fill-[#10439f] dark:fill-blue-400"
                         />
                       ))}
                     </div>
@@ -189,21 +189,21 @@ export const Testimonials: React.FC = () => {
                       Licencia Verificada · {rev.verifiedDate}
                     </span>
                   </div>
-                  <p className="text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-[#071226] dark:text-slate-100 text-sm sm:text-base leading-relaxed mb-6">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <div className="font-semibold text-slate-950 dark:text-white">
+                    <div className="font-semibold text-[#071226] dark:text-white">
                       {rev.name}
                     </div>
                     <div className="text-slate-500 dark:text-slate-400">
                       {rev.role} — {rev.business}
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                  <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-300 shrink-0">
                     {rev.city}, VE
                   </span>
                 </div>

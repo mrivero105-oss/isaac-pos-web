@@ -254,33 +254,33 @@ Puedo orientarte con precisión sobre:
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-slate-900 dark:text-white transition-colors duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-[#040914]/70 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-[#0b1426] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-[#071226] dark:text-white transition-colors duration-300">
         
-        {/* Cabecera del Asistente */}
-        <div className="bg-slate-50 dark:bg-slate-950 p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        {/* Cabecera Ejecutiva Azul Marino */}
+        <div className="bg-[#071226] p-4 border-b border-white/10 flex items-center justify-between text-white">
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-500/30 p-0.5 flex items-center justify-center text-blue-600 shrink-0 shadow-2xs">
+            <div className="relative w-9 h-9 rounded-full bg-white border border-white/20 p-0.5 flex items-center justify-center shrink-0">
               <Image
                 src="/icon-192x192.png"
                 alt="Isaac POS"
-                width={40}
-                height={40}
+                width={36}
+                height={36}
                 className="w-full h-full object-contain"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#071226]"></span>
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-sm tracking-tight text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-sm tracking-tight text-white">
                   Asesor Técnico & Comercial
                 </h3>
-                <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-mono text-blue-200 bg-white/10 border border-white/15 px-2 py-0.5 rounded">
                   En línea
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Isaac POS • Orientación para tu negocio
+              <p className="text-[11px] text-slate-400">
+                Isaac POS · Mesa de orientación corporativa
               </p>
             </div>
           </div>
@@ -288,30 +288,30 @@ Puedo orientarte con precisión sobre:
           <div className="flex items-center gap-1">
             <button
               onClick={handleClearChat}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="Reiniciar conversación"
             >
               <Trash2 className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="Cerrar chat"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Banner de Puente a WhatsApp */}
-        <div className="bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-100 dark:border-emerald-900/50 px-4 py-2 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
-          <span className="truncate pr-2">¿Prefieres atención con un especialista humano?</span>
+        {/* Franja Sobria de Contacto Directo */}
+        <div className="bg-[#f4f7fb] dark:bg-[#0c1b36] border-b border-slate-200/80 dark:border-white/10 px-4 py-2 flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+          <span className="truncate pr-2">¿Deseas atención con un especialista comercial?</span>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "ai_chat_header" })}
-            className="text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-all"
+            className="text-[11px] font-semibold text-white bg-[#10439f] hover:bg-[#0c3582] px-2.5 py-1 rounded-md shrink-0 flex items-center gap-1 transition-colors"
           >
             <span>WhatsApp</span>
             <Share2 className="w-3 h-3" />
@@ -319,7 +319,7 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Lista de Mensajes con Scroll */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-white dark:bg-slate-900">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-white dark:bg-[#081020]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -328,10 +328,10 @@ Puedo orientarte con precisión sobre:
               }`}
             >
               <div
-                className={`max-w-[88%] rounded-2xl p-3.5 leading-relaxed ${
+                className={`max-w-[88%] rounded-xl p-3.5 leading-relaxed ${
                   msg.sender === "user"
-                    ? "bg-blue-600 text-white rounded-br-none shadow-sm"
-                    : "bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-tl-none shadow-sm"
+                    ? "bg-[#10439f] text-white rounded-br-none shadow-xs"
+                    : "bg-[#f4f7fb] dark:bg-[#0c1b36] border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-200 rounded-tl-none"
                 }`}
               >
                 {/* Formateo limpio de Markdown (negritas, viñetas y enlaces) */}

@@ -44,16 +44,16 @@ export const Faq: React.FC = () => {
   return (
     <section
       id="faq"
-      className="relative bg-white dark:bg-[#0b0e14] transition-colors duration-200"
+      className="relative bg-[#f4f7fb] dark:bg-[#060c18] transition-colors duration-200"
     >
-      <div className="px-4 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Columna Izquierda Editorial (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold">
               05 / Consultas Frecuentes
             </div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white leading-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#071226] dark:text-white leading-tight">
               Especificaciones operativas y dudas antes de implementar.
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -62,7 +62,7 @@ export const Faq: React.FC = () => {
           </div>
 
           {/* Columna Derecha Acordeón Limpio (8 cols) */}
-          <div className="lg:col-span-8 divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-8 bg-white dark:bg-[#0b1426] rounded-xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-200/80 dark:divide-slate-800 px-6">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -70,10 +70,10 @@ export const Faq: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-slate-950 dark:text-slate-100 text-sm sm:text-base focus:outline-none cursor-pointer"
+                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-[#071226] dark:text-slate-100 text-sm sm:text-base focus:outline-none cursor-pointer"
                   >
                     <span>{item.q}</span>
-                    <span className="text-slate-400 shrink-0 mt-0.5">
+                    <span className="text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5">
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>

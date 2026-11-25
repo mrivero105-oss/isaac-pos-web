@@ -71,27 +71,27 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
 
 export const HardwareSection: React.FC = () => {
   return (
-    <div id="hardware" className="px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
+    <div id="hardware" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="max-w-2xl mb-8">
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight mb-2">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
           Compatibilidad abierta con periféricos estándar de la industria.
         </h3>
-        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+        <p className="text-slate-300 text-sm leading-relaxed">
           Opera con el equipamiento que ya posees sin ataduras a contratos de hardware propietario. Nuestro equipo calibra tus puertos durante la instalación remota.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200 dark:border-slate-800">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {HARDWARE_DEVICES.map((dev, idx) => {
           const Icon = dev.icon;
           return (
             <div
               key={idx}
-              className="p-6 border-r border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0e14] flex flex-col justify-between"
+              className="p-6 rounded-xl border border-white/10 bg-[#0b1931] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
+                  <div className="w-8 h-8 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center text-blue-300">
                     <Icon className="w-4 h-4" />
                   </div>
                   <span className="text-[10px] font-mono text-slate-400 uppercase">
@@ -99,24 +99,24 @@ export const HardwareSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h4 className="text-base font-semibold text-slate-950 dark:text-white mb-1">
+                <h4 className="font-display text-base font-bold text-white mb-1">
                   {dev.name}
                 </h4>
 
-                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 block mb-3">
+                <span className="font-mono text-[11px] text-blue-300/80 block mb-3">
                   {dev.protocol}
                 </span>
 
-                <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-5">
+                <p className="text-slate-300 text-xs leading-relaxed mb-5">
                   {dev.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5">
+              <div className="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
                 {dev.compatibility.map((c, cIdx) => (
                   <span
                     key={cIdx}
-                    className="text-[11px] bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-800"
+                    className="text-[11px] bg-white/[0.04] text-slate-300 px-2 py-0.5 rounded border border-white/10"
                   >
                     {c}
                   </span>

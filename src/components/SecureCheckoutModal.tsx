@@ -286,27 +286,27 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-slate-900 dark:text-slate-100 scrollbar-thin">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#040914]/75 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-[#0b1426] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-[#071226] dark:text-slate-100 scrollbar-thin">
         {/* Botón de Cerrar */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors z-10"
+          className="absolute top-5 right-5 p-2 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors z-10 cursor-pointer"
           aria-label="Cerrar ventana"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* Encabezado del Modal */}
-        <div className="p-6 sm:p-8 pb-4 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+        {/* Encabezado Corporativo Azul Marino del Modal */}
+        <div className="p-6 sm:px-7 sm:py-6 bg-[#071226] text-white border-b border-white/10">
+          <div className="flex items-center gap-2 text-blue-300 text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
             <Lock className="w-3.5 h-3.5" />
             <span>Atención Comercial y Activación Oficial</span>
           </div>
-          <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
             {activeTab === "checkout" ? "Adquirir Licencia Isaac POS" : "Solicitar Demostración 1 a 1"}
           </h3>
-          <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-1">
+          <p className="text-slate-300 text-xs sm:text-sm mt-1">
             {activeTab === "checkout"
               ? "Seleccione su plan, genere su orden con tasa BCV en vivo y reciba las instrucciones de activación inmediata."
               : "Un asesor especializado le presentará el sistema adaptado al rubro de su empresa."}
