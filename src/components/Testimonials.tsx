@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   Star,
   CheckCircle2,
@@ -27,6 +26,7 @@ const BUSINESS_CATEGORIES = [
 
 export const Testimonials: React.FC = () => {
   const [approvedReviews, setApprovedReviews] = useState<PublicCustomerReview[]>([]);
+  const [isLoadingReviews, setIsLoadingReviews] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [role, setRole] = useState("Propietario");
@@ -56,7 +56,10 @@ export const Testimonials: React.FC = () => {
           setApprovedReviews(json.reviews);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (mounted) setIsLoadingReviews(false);
+      });
     return () => {
       mounted = false;
     };
@@ -145,7 +148,7 @@ export const Testimonials: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start lg:self-auto">
+        <div className="flex items-center self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setShowForm((prev) => !prev)}
@@ -154,21 +157,16 @@ export const Testimonials: React.FC = () => {
             {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             <span>{showForm ? "Cerrar formulario" : "Registrar experiencia"}</span>
           </button>
-
-          <Link
-            href="/admin/resenas"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 hover:text-[#10439f] dark:hover:text-blue-300 font-mono transition-colors"
-            title="Panel privado de moderación"
-          >
-            <Lock className="w-3 h-3" />
-            <span>Moderación</span>
-          </Link>
         </div>
       </div>
 
       {/* Grilla de Reseñas Reales */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        {approvedReviews.length > 0 ? (
+        {isLoadingReviews ? (
+          <div className="py-8 text-center text-xs text-slate-500 font-mono">
+            Cargando reseñas verificadas del registro oficial...
+          </div>
+        ) : approvedReviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {approvedReviews.map((rev) => (
               <article
@@ -211,8 +209,28 @@ export const Testimonials: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="py-8 text-center text-xs text-slate-500 font-mono">
-            Cargando reseñas verificadas del registro oficial...
+          <div className="bg-[#f8fafc] dark:bg-[#0b162b] border border-slate-200/90 dark:border-slate-800 rounded-xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="max-w-xl space-y-1.5">
+              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#10439f] dark:text-blue-400 font-semibold">
+                Registro de Licencias Auditadas
+              </div>
+              <h3 className="font-display text-lg font-bold text-[#071226] dark:text-white">
+                Publicamos únicamente valoraciones verificadas contra licencia activa.
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Cada testimonio pasa por auditoría manual antes de hacerse público. Si tu comercio ya opera con Isaac POS, comparte tu evaluación operativa.
+              </p>
+            </div>
+            {!showForm && (
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="shrink-0 self-start sm:self-center px-4 py-2.5 rounded-md border border-[#10439f]/25 dark:border-blue-400/30 bg-white dark:bg-[#071226] hover:border-[#10439f] text-[#10439f] dark:text-blue-300 font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Enviar primera valoración</span>
+              </button>
+            )}
           </div>
         )}
 
