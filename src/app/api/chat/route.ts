@@ -5,16 +5,16 @@ import { ChatMessageSchema } from "@/lib/validations";
 // Base de conocimiento experta 100% gratuita de Isaac POS
 const ISAAC_KNOWLEDGE = [
   {
-    triggers: ["offline", "internet", "sin señal", "conexion", "wifi", "luz", "corta", "cae"],
-    title: "Operatividad 100% Offline y Sincronización Local",
-    reply: `**Isaac POS funciona al 100% sin internet.** 🛡️⚡
+    triggers: ["offline", "internet", "sin señal", "conexion", "wifi", "luz", "corta", "cae", "postgresql", "base de datos", "respaldo", "backup"],
+    title: "Operatividad 100% Offline sobre PostgreSQL 16 y Respaldos AES-256",
+    reply: `**La operación de mostrador de Isaac POS funciona 100% sin internet.** 🛡️⚡
 
-* **Base de datos local ultrarrápida:** Utiliza SQLite nativo en cada dispositivo. Las ventas, comandas e inventarios se procesan a nivel local en menos de 2 segundos.
-* **Sincronización WiFi Local P2P:** Puedes conectar múltiples tablets Android en los pasillos directamente a la PC o servidor central a través del router WiFi de tu tienda, **sin requerir internet externo**.
-* **Cero riesgo de parálisis:** Si Cantv, la fibra óptica o la señal celular fallan, tu negocio sigue cobrando e imprimiendo tickets con total normalidad. Cuando regrese la conexión, todo se respalda automáticamente.`,
+* **Servidor PostgreSQL 16 Local (ACID):** El equipo principal (Windows 10/11 64-bit) aloja tu base de datos PostgreSQL 16 para soportar múltiples cajas concurrentes en red LAN sin bloqueos.
+* **Cajas LAN y App Android (SQLite WAL):** Conecta cajas Windows 7/8.1/10/11 y tablets Android 7+ por el WiFi local del negocio **sin requerir internet externo**.
+* **Respaldos Cifrados AES-256-GCM:** Espejo automático hacia Google Drive, OneDrive, MEGA o Dropbox cuando hay conexión. Los módulos opcionales de IA (importador PDF/foto y Bot WhatsApp) operan al contar con internet.`,
     suggestions: [
-      "¿Qué impresoras térmicas son compatibles?",
-      "¿Cómo funciona el Arqueo Ciego?",
+      "¿Funciona con impresoras fiscales SENIAT?",
+      "¿Cómo funciona el Bot de WhatsApp con IA?",
       "Ver precios y planes",
     ],
   },
@@ -55,20 +55,18 @@ const ISAAC_KNOWLEDGE = [
     ],
   },
   {
-    triggers: ["hardware", "impresora", "termica", "bluetooth", "lector", "codigo", "gaveta", "balanza", "sunmi", "tablet", "requisito"],
-    title: "Hardware y Periféricos Compatibles",
-    reply: `**Isaac POS es compatible con el hardware estándar abierto del mercado:** 🖨️📱
+    triggers: ["hardware", "impresora", "termica", "bluetooth", "lector", "codigo", "gaveta", "balanza", "sunmi", "tablet", "requisito", "windows", "pc"],
+    title: "Hardware, Equipos y Periféricos Compatibles",
+    reply: `**Isaac POS es compatible con equipamiento estándar abierto y máquinas fiscales:** 🖨️📱
 
-* **Tablets y Teléfonos:** Cualquier dispositivo Android 7.0 en adelante (Samsung, Xiaomi, Lenovo, etc.) y terminales POS inteligentes (SUNMI, PAX, Ingenico).
-* **Computadoras:** Laptops y PCs con Windows 10/11 para el panel gerencial.
-* **Impresoras Térmicas:** Modelos de **58mm y 80mm** con protocolo estándar **ESC/POS** (conexión Bluetooth, USB, Red LAN o Wi-Fi) como Xprinter, Epson, POS-D, etc.
-* **Lectores de Barras:** Escáneres láser 1D y lectores de códigos QR 2D (USB o inalámbricos).
-* **Gavetas de Dinero:** Cajones portamonedas con apertura automática RJ11 conectada a la impresora.
-* **Balanzas Digitales:** Conexión serial/USB para pesaje en carnicerías, charcuterías y fruterías.`,
+* **Servidor Principal PC:** Computadora o laptop con **Windows 10 u 11 de 64-bit** (donde corre PostgreSQL 16).
+* **Cajas Adicionales y Móvil:** Estaciones cliente en **Windows 7/8.1/10/11** o tablets/teléfonos **Android 7.0+** (SUNMI, Samsung, Lenovo, etc.) en la misma red LAN/WiFi.
+* **Impresoras Térmicas y Fiscales:** Térmicas ESC/POS de **58mm y 80mm** (USB, Red, Bluetooth) y **máquinas fiscales SENIAT** (The Factory HKA, Bixolon, Custom, BMC, Dascom, Aclas).
+* **Balanzas, Escáneres y Gavetas:** Balanzas por puerto COM/USB en Windows (Torrey, CAS, Dibal, Toledo), lectores 1D/2D y gavetas RJ11.`,
     suggestions: [
-      "¿Cómo es la instalación?",
+      "¿Cómo funciona con impresoras fiscales SENIAT?",
       "¿Funciona sin internet?",
-      "Quiero hablar con un asesor",
+      "Ver precios y planes",
     ],
   },
   {
@@ -102,15 +100,15 @@ const ISAAC_KNOWLEDGE = [
     ],
   },
   {
-    triggers: ["importador", "ia", "pdf", "factura proveedor", "polar", "nestle", "costos", "escaner"],
-    title: "Importador Inteligente de Facturas con IA",
-    reply: `**Actualiza Cientos de Costos en Segundos con Inteligencia Artificial:** 🤖📄
+    triggers: ["importador", "ia", "pdf", "factura proveedor", "polar", "nestle", "costos", "escaner", "ocr"],
+    title: "Importador Inteligente de Facturas con IA (PDF/Foto)",
+    reply: `**Actualiza Cientos de Costos en Minutos con Visión Multimodal por IA:** 🤖📄
 
-* **Adiós al tipeo manual:** Suelta una factura de tu proveedor (Empresas Polar, Nestlé, droguerías, mayoristas) en formato **PDF o imagen**.
-* **Extracción Automática:** El motor de IA analiza los códigos, descripciones, bultos, unidades y precios de costo.
-* **Actualización en 1 Clic:** Actualiza el inventario masivamente y ajusta tus precios de venta al instante respetando tu margen de ganancia.`,
+* **Facturas SENIAT, Notas de Entrega y Catálogos:** Sube una factura de proveedor o ticket en **PDF o imagen** (este módulo de IA requiere conexión a internet).
+* **Lectura Contable Precisa:** Reconoce proveedor, RIF, tasa BCV impresa, precios por unidad frente a bultos cerrados y códigos de producto.
+* **Actualización Protegiendo Márgenes:** Vincula los artículos a tu inventario y actualiza tus costos y PVP sin transcribir a mano.`,
     suggestions: [
-      "Ver capturas reales del importador",
+      "¿Cómo funciona el Bot de WhatsApp con IA?",
       "¿Cuánto cuesta el sistema?",
       "Probar simulador interactivo",
     ],
@@ -162,20 +160,18 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
     ],
   },
   {
-    triggers: ["ultra", "v24.04", "novedades", "actualizacion", "version", "nuevo"],
-    title: "Novedades de la Nueva Edición Ultra V24.04",
-    reply: `**¡Te presentamos la Nueva Edición Isaac POS V24.04 Ultra!** 🚀⚡
+    triggers: ["ultra", "v24.04", "novedades", "actualizacion", "version", "nuevo", "erp"],
+    title: "Novedades de la Edición POS + ERP Isaac POS V24.04 Ultra",
+    reply: `**Isaac POS V24.04 Ultra es una plataforma POS + ERP completa:** 🚀⚡
 
-Un salto tecnológico mayúsculo frente a los puntos de venta tradicionales:
-
-* ⚡ **Arranque en 3 Segundos (<150 MB RAM):** Motor nativo ultraligero con base de datos SQLite local cifrada que vuela incluso en PCs de mostrador de bajos recursos.
-* 🖥️ **Visor de Cliente (2da Pantalla + QR Pago Móvil):** Conecta un monitor secundario o tablet orientada al comprador para mostrar cada artículo escaneado en USD/Bs y generar el **código QR de Pago Móvil** con el monto exacto en Bolívares.
-* 🏭 **Producción & Recetas BOM (Bill of Materials):** Control de recetas con descuento automático de materias primas e ingredientes.
-* 💊 **Farmacias, Lotes y Reposición Predictiva:** Control de fechas de vencimiento, psicotrópicos, kardex valorizado y alertas automáticas de compra con envío a proveedores por WhatsApp.
-* 🛡️ **Arqueo Ciego & Monitoreo Remoto:** Cierre de turno a ciegas anti-faltantes y supervisión de múltiples cajas en tiempo real.`,
+* 🗄️ **PostgreSQL 16 Local + Android SQLite WAL:** Operación 100% offline en red LAN con respaldos cifrados AES-256-GCM hacia Google Drive, OneDrive, MEGA o Dropbox.
+* 🧾 **Impresoras Fiscales SENIAT:** Driver directo para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas con Reportes X/Z e IGTF 3%.
+* 🤖 **Bot Vendedor WhatsApp IA 24/7:** Responde precios en Bs/USD, entiende audios/fotos, arma presupuestos y entrega datos de Pago Móvil.
+* 📊 **Contabilidad NIIF y Nómina Venezuela:** Asientos automáticos PUC, comisiones y deducciones legales (IVSS 4%, FAOV 1%, RPE 0.5%).
+* 🖥️ **Visor Cliente QR & Arqueo Ciego:** 2da pantalla con QR Pago Móvil/Binance y cierre ciego por denominación de billetes.`,
     suggestions: [
-      "¿Cómo funciona el Visor de Cliente con QR?",
-      "¿Me ayudan a cargar mis productos desde Excel?",
+      "¿Funciona con impresoras fiscales SENIAT?",
+      "¿Cómo funciona el Bot de WhatsApp con IA?",
       "Ver precios y planes",
     ],
   },
@@ -279,16 +275,45 @@ Un salto tecnológico mayúsculo frente a los puntos de venta tradicionales:
     ],
   },
   {
-    triggers: ["seniat", "igtf", "iva", "impuesto", "fiscal", "exento", "alicuota"],
-    title: "Manejo de IVA 16%, Productos Exentos e IGTF 3%",
-    reply: `**Cálculo Automático de Impuestos (IVA 16%, Exentos e IGTF 3%):** 🧾⚖️
+    triggers: ["seniat", "igtf", "iva", "impuesto", "fiscal", "exento", "alicuota", "hka", "bixolon", "aclas", "maquina fiscal"],
+    title: "Impresoras Fiscales SENIAT, IVA 16%, Exentos e IGTF 3%",
+    reply: `**Soporte Real de Máquinas Fiscales Homologadas SENIAT e Impuestos:** 🧾⚖️
 
-* **Configuración por Producto:** Define qué artículos son Exentos (canasta básica/medicinas) y cuáles gravan IVA general (16%) o reducido.
-* **IGTF 3% Automático:** Calcula el recargo del 3% sobre pagos en divisas en efectivo cuando aplique, desglosándolo con exactitud en el ticket y en el Visor de Cliente.`,
+* **Driver Fiscal Integrado:** Comunicación por puerto COM, WinSpool o archivo Spooler con **The Factory HKA, Bixolon (SRP-350/812), Custom, BMC, Dascom y Aclas**.
+* **Operaciones Fiscales Completas:** Emisión de facturas fiscales, Reporte X, Reporte Z diario, cancelación de documento fiscal, libros fiscales y retenciones.
+* **IVA 16%, Exentos e IGTF 3%:** Clasificación por artículo y cálculo fiscal automático del **IGTF 3%** en divisas conforme a la Providencia SENIAT SNAT/2022/000013.`,
     suggestions: [
-      "¿Qué impresoras térmicas son compatibles?",
+      "¿Qué hardware y PC necesito?",
+      "¿Incluye contabilidad y nómina?",
       "Ver precios y planes",
-      "Hablar con un asesor por WhatsApp",
+    ],
+  },
+  {
+    triggers: ["bot", "whatsapp bot", "vendedor ia", "automatico whatsapp", "pedidos whatsapp", "audio"],
+    title: "Bot Vendedor de WhatsApp con IA 24/7",
+    reply: `**Bot Vendedor de WhatsApp Conectado a tu Inventario Real:** 🤖💬
+
+* **Atención 24/7 con Stock y Tasa BCV en Vivo:** Responde consultas de precios en Bolívares y Dólares directamente desde tu base de datos PostgreSQL 16 (requiere conexión a internet).
+* **Entiende Texto, Audios y Fotos:** Interpreta pedidos en español venezolano (pesos en gramos/kilos, cartones de huevos, medidas y errores ortográficos).
+* **Presupuestos y Cobro Ágil:** Arma el cálculo del pedido automáticamente y entrega tus datos bancarios de Pago Móvil con monto exacto.`,
+    suggestions: [
+      "¿Qué incluye la suite ERP (Contabilidad y Nómina)?",
+      "¿Cómo funciona el Visor con QR?",
+      "Ver precios y planes",
+    ],
+  },
+  {
+    triggers: ["contabilidad", "niif", "puc", "asiento", "nomina", "ivss", "faov", "rpe", "cestaticket", "empleado", "comision"],
+    title: "Contabilidad Automática (PUC/NIIF) y Nómina Venezuela",
+    reply: `**Módulos ERP de Contabilidad General y Nómina Integrados:** 📊💼
+
+* **Contabilidad Automática PUC / NIIF:** Plan de cuentas estándar Venezuela con asientos automáticos por ventas, compras, caja y bancos, períodos contables y diferencial cambiario.
+* **Nómina Venezuela Completa:** Períodos semanales, quincenales o mensuales en USD/VES, bono de alimentación (Cestaticket) y comisiones vinculadas a ventas reales.
+* **Deducciones de Ley:** Cálculo automático de **IVSS (4%), FAOV (1%) y RPE (0.5%)** con recibos listos por empleado.`,
+    suggestions: [
+      "¿Funciona con impresoras fiscales SENIAT?",
+      "¿Cómo protege mis respaldos?",
+      "Ver precios y planes",
     ],
   },
 ];
@@ -297,20 +322,19 @@ Un salto tecnológico mayúsculo frente a los puntos de venta tradicionales:
 const DEFAULT_REPLY = {
   reply: `¡Hola! Soy **Isaac AI**, el consultor técnico y comercial oficial de **Isaac POS V24.04 Ultra**. 🤖✨
 
-Puedo responderte con total precisión sobre:
-* 🚀 **Edición V24.04 Ultra:** Arranque en 3 segundos, <150 MB de RAM y base de datos SQLite local cifrada.
-* 🖥️ **Visor de Cliente (2da Pantalla):** Muestra al comprador su cuenta en vivo y genera el **código QR de Pago Móvil** con el monto exacto en Bs.
-* 📦 **Inventario, Farmacia y Reposición:** Kardex valorizado, control de vencimientos/psicotrópicos, sugerencias predictivas de compra y pedidos a proveedores por WhatsApp.
-* ⚡ **Operatividad 100% Offline:** Cobra sin interrupciones aunque falle el internet.
-* 🛡️ **Arqueo Ciego & Auditoría Inmutable:** Conteo físico de billetes a ciegas y registro forense de cada evento.
-* 💰 **Planes Accesibles:** Desde **$12/mes**, Plan Profesional (**$24/mes**) o **Licencia Vitalicia por $199 USD** (pago único sin mensualidades).
+Puedo responderte con precisión sobre toda nuestra plataforma POS + ERP:
+* 🗄️ **Arquitectura PostgreSQL 16 Offline:** Servidor local en Windows 10/11 64-bit, cajas LAN (Win 7+ y Android SQLite WAL) y respaldos cifrados AES-256-GCM en Drive/OneDrive/MEGA/Dropbox.
+* 🧾 **Impresoras Fiscales SENIAT & Térmicas:** Soporte para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas (Reportes X/Z e IGTF 3%) además de ESC/POS 58/80mm.
+* 🤖 **Bot WhatsApp IA, Contabilidad & Nómina:** Vendedor automático por WhatsApp, contabilidad PUC/NIIF y nómina Venezuela (IVSS, FAOV, RPE).
+* 🖥️ **Visor Cliente QR & Arqueo Ciego:** 2da pantalla con QR Pago Móvil/Binance, Farmacia/Lotes, Producción BOM y cierre ciego anti-faltantes.
+* 💰 **Planes Accesibles:** Desde **$12/mes**, Plan Profesional (**$24/mes**) o **Licencia Vitalicia por $199 USD** (pago único).
 
-¿Sobre qué punto te gustaría conocer más detalles?`,
+¿Sobre qué módulo o especificación te gustaría profundizar?`,
   suggestions: [
-    "¿Cómo funciona el Visor con QR de Pago Móvil?",
-    "¿Qué incluye la Licencia Vitalicia de $199?",
-    "¿Cómo evita robos el Arqueo Ciego?",
-    "¿Cómo funciona sin internet?",
+    "¿Funciona con impresoras fiscales SENIAT?",
+    "¿Cómo funciona el Bot de WhatsApp con IA?",
+    "¿Qué requisitos tiene y funciona sin internet?",
+    "Ver precios y planes",
   ],
 };
 
@@ -322,15 +346,16 @@ function normalizeText(str: string): string {
 }
 
 const SYSTEM_PROMPT = `Eres Isaac AI, asesor técnico y comercial exclusivo de Isaac POS V24.04 Ultra (Venezuela y Latinoamérica).
-REGLA INQUEBRANTABLE DE ALCANCE: SOLO respondes consultas relacionadas con el sistema Isaac POS, facturación, inventario, precios, hardware de punto de venta, soporte o gestión comercial. Si el usuario pregunta cualquier tema ajeno (tareas, código general, historia, deportes, recetas caseras, política, chistes, etc.), rechaza cortésmente en 1 línea indicando que eres el asistente exclusivo de Isaac POS e invítalo a consultar sobre el sistema.
-Datos oficiales:
-- 100% Offline (SQLite local cifrado, <150 MB RAM, arranque en 3s) y red local multi-caja.
-- Bimonetario USD/Bs con tasa oficial BCV en vivo y pagos mixtos (Efectivo, Pago Móvil, Zelle, Biopago, Punto).
-- Visor Cliente 2da Pantalla: Muestra productos en USD/Bs y código QR dinámico de Pago Móvil con monto exacto en Bs.
-- Arqueo Ciego Anti-Faltantes, Monitoreo Remoto de Cajas, Kardex Valorizado, Reposición Predictiva por WhatsApp, Producción/Recetas BOM, Módulo de Farmacias (lotes/vencimientos/psicotrópicos) y Cuentas por Cobrar.
+REGLA INQUEBRANTABLE DE ALCANCE: SOLO respondes consultas relacionadas con el sistema Isaac POS, facturación, fiscalidad SENIAT, inventario, ERP, precios, hardware de punto de venta, soporte o gestión comercial. Si el usuario pregunta cualquier tema ajeno (tareas, código general, historia, deportes, recetas caseras, política, chistes, etc.), rechaza cortésmente en 1 línea indicando que eres el asistente exclusivo de Isaac POS e invítalo a consultar sobre el sistema.
+Datos técnicos oficiales (100% veraces):
+- Arquitectura: Servidor principal en Windows 10/11 64-bit con PostgreSQL 16 local 100% offline-first; cajas cliente LAN en Windows 7/8.1/10/11 y app nativa Android 7+ (SQLite WAL). Respaldos cifrados AES-256-GCM en Google Drive, OneDrive, MEGA o Dropbox y licencias RSA-2048.
+- Bimonetario USD/Bs con tasa oficial BCV en vivo, pagos mixtos e impresoras térmicas ESC/POS 58/80mm + máquinas fiscales SENIAT (The Factory HKA, Bixolon, Custom, BMC, Dascom, Aclas) con Reportes X/Z e IGTF 3%.
+- Visor Cliente 2da Pantalla: Productos en USD/Bs y QR dinámico de Pago Móvil y Binance Pay.
+- Suite POS + ERP: Arqueo Ciego Anti-Faltantes, Monitoreo de Cajas, Kardex, Reposición Predictiva, Producción/Recetas BOM, Farmacias (lotes/FEFO/psicotrópicos), Contabilidad automática PUC/NIIF, Nómina Venezuela (IVSS/FAOV/RPE), Cuentas por Cobrar, Tienda Web Pública y balanzas por puerto COM en Windows.
+- Módulos IA opcionales (requieren internet): Bot Vendedor WhatsApp IA 24/7 (entiende texto, audios y fotos), Importador de facturas SENIAT PDF/foto con visión IA y búsqueda semántica pgvector.
 - Planes sin comisiones: Emprendedor $12/mes ($99/año, 1 caja), Profesional $24/mes ($190/año, 3 cajas), Licencia Vitalicia $199 pago único de por vida (1 Admin + 1 Caja; +$49 por caja extra).
 - Incluye migración desde Excel e instalación remota 1 a 1 por AnyDesk. WhatsApp: +58 424-8302226.
-Responde en español en máximo 90 palabras usando **negritas** y viñetas (* ).`;
+Responde en español en máximo 95 palabras usando **negritas** y viñetas (* ).`;
 
 export const maxDuration = 30;
 

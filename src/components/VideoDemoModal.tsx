@@ -478,7 +478,7 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
                     </div>
                   </div>
                   <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
-                    ● SQLite Local Offline
+                    ● PostgreSQL 16 Offline
                   </div>
                 </div>
 

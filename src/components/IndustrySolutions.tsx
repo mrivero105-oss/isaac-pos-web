@@ -42,9 +42,9 @@ const INDUSTRIES: IndustryItem[] = [
     painPointSolved:
       "Elimina las colas por sacar cuentas con calculadora cuando el cliente paga una parte en billetes de dólar, otra en bolívares y el resto por Pago Móvil.",
     features: [
-      "Visor de Cliente en 2da pantalla con generación automática de QR de Pago Móvil por el monto exacto en Bs.",
-      "Cobro mixto instantáneo: combina Efectivo USD + Pago Móvil + Punto de Venta en un mismo ticket.",
-      "Lectura continua de código de barras (< 12ms) y catálogo táctil con fotos reales para productos sin etiqueta.",
+      "Visor de Cliente en 2da pantalla con QR automático de Pago Móvil y Binance Pay por el monto exacto.",
+      "Facturación en impresoras térmicas ESC/POS o máquinas fiscales homologadas SENIAT (HKA, Bixolon, Aclas).",
+      "Lectura instantánea de código de barras, catálogo táctil con fotos reales y Bot WhatsApp IA para pedidos 24/7.",
       "Arqueo Ciego al cierre de turno para detectar faltantes de efectivo en dólares o bolívares al instante.",
     ],
     image: "/real-system/v24_pos_terminal.png",
@@ -80,9 +80,9 @@ const INDUSTRIES: IndustryItem[] = [
     painPointSolved:
       "Impide que el empleado digite mal el peso o el precio por kilo de quesos, embutidos y cortes de carne, protegiendo cada gramo de mercancía.",
     features: [
-      "Lectura automática del peso desde balanzas electrónicas (Torrey, Systel, CAS, Toledo) vía RS232 o USB.",
+      "Lectura directa del peso desde balanzas electrónicas (Torrey, CAS, Dibal, Toledo) por puerto COM/USB en Windows.",
       "Cálculo automático de fracciones (ej. 0.385 kg) en Dólares y Bolívares a tasa oficial BCV.",
-      "Control de mermas, desposte y recetas de producción (BOM) para panaderías y charcuterías.",
+      "Control de mermas, desposte y recetas de producción (BOM) con rebaja automática de insumos.",
       "Arqueo Ciego de caja por denominación de billetes ($1, $5, $10, $20, $50, $100) al cambio de turno.",
     ],
     image: "/real-system/v24_control_caja_arqueo.png",
@@ -99,10 +99,10 @@ const INDUSTRIES: IndustryItem[] = [
     painPointSolved:
       "Ahorra días enteros de transcribir facturas de proveedores a mano y evita vender por debajo del costo de reposición.",
     features: [
-      "Importador de Facturas y Catálogos (OCR / PDF / Excel): actualiza cientos de costos y márgenes en minutos.",
+      "Importador de Facturas y Catálogos con IA (PDF/Foto/Excel): actualiza cientos de costos y márgenes en minutos.",
       "Valorización en tiempo real de todo tu almacén a costo de inversión ($) y precio proyectado de venta.",
-      "Emisión de cotizaciones y presupuestos en PDF/WhatsApp indexados en dólares.",
-      "Sugerencias predictivas de reposición según la velocidad de venta de los últimos 30 días.",
+      "Cotizaciones, notas de entrega, cuentas por cobrar y contabilidad automática PUC Venezuela.",
+      "Sugerencias predictivas de reposición según la velocidad real de rotación de cada referencia.",
     ],
     image: "/real-system/v24_importador_facturas_ocr.png",
     recommendedPlanKey: "vitalicia",
@@ -118,10 +118,10 @@ const INDUSTRIES: IndustryItem[] = [
     painPointSolved:
       "Te da control absoluto de tus tiendas aunque no estés físicamente en el local, auditando cada descuento, anulación o apertura de gaveta.",
     features: [
-      "Panel Multi-Sede: administra Casa Matriz, sucursales y depósitos desde una sola vista gerencial.",
+      "Panel Multi-Sede: administra Casa Matriz, sucursales, depósitos y nómina Venezuela (IVSS/FAOV/RPE).",
       "Torre de Control en vivo: monitorea cada ticket cobrado y ejecuta Arqueos X remotos sin detener la caja.",
-      "Centro de Auditoría Inmutable: registro imborrable con fecha, hora y usuario de cada ajuste de precio o costo.",
-      "Sincronización en red local (LAN/WiFi) a máxima velocidad sin depender de internet.",
+      "Centro de Auditoría Inmutable con firma HMAC y respaldos cifrados AES-256-GCM en tu nube.",
+      "Sincronización en red local (LAN/WiFi) sobre PostgreSQL 16 sin depender de internet externo.",
     ],
     image: "/real-system/v24_red_sucursales_multisede.png",
     recommendedPlanKey: "vitalicia",
@@ -222,7 +222,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
                 <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
                 <span className="ml-1.5 text-slate-200">{activeIndustry.name}</span>
               </div>
-              <span className="text-[10px] text-slate-400">SQLite Offline · BCV</span>
+              <span className="text-[10px] text-slate-400">PostgreSQL 16 · BCV</span>
             </div>
 
             <div className="rounded-b-lg overflow-hidden bg-[#071226]">

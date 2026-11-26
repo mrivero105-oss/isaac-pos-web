@@ -28,13 +28,13 @@ const TECH_TABS: {
   {
     id: "offline",
     code: "02",
-    label: "Motor SQLite Offline",
-    shortLabel: "Motor Offline",
+    label: "Motor PostgreSQL 16 Offline",
+    shortLabel: "PostgreSQL 16",
   },
   {
     id: "hardware",
     code: "03",
-    label: "Periféricos & Hardware",
+    label: "Fiscales & Periféricos",
     shortLabel: "Hardware",
   },
   {

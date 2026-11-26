@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   title: "Isaac Ventas | Isaac POS V24.04 Ultra - Sistema de Punto de Venta en Venezuela",
   description:
-    "Isaac Ventas (isaacventas.com) es la plataforma oficial de Isaac POS V24.04 Ultra: sistema de punto de venta y facturación bimonetaria USD/Bs con tasa BCV en vivo, visor de cliente 2da pantalla con QR Pago Móvil, modo 100% offline y arqueo ciego en Venezuela.",
+    "Isaac Ventas (isaacventas.com) es la plataforma oficial de Isaac POS V24.04 Ultra: sistema POS y ERP sobre PostgreSQL 16 offline-first con facturación bimonetaria BCV, impresoras fiscales SENIAT (HKA/Bixolon), visor QR Pago Móvil, Bot WhatsApp IA, contabilidad NIIF, nómina y arqueo ciego en Venezuela.",
   keywords: [
     "Isaac Ventas",
     "isaac ventas",
@@ -48,11 +48,14 @@ export const metadata: Metadata = {
     "POS",
     "punto de venta Venezuela",
     "software de cobro",
+    "impresora fiscal SENIAT HKA Bixolon",
     "visor de cliente 2da pantalla",
+    "bot whatsapp IA ventas",
+    "contabilidad NIIF nomina Venezuela",
     "produccion BOM recetas",
     "inventario bimonetario",
     "tasa BCV",
-    "facturación offline",
+    "PostgreSQL 16 offline",
     "Android POS",
     "seguridad bancaria",
     "corte de caja",
@@ -133,7 +136,8 @@ const jsonLd = {
       name: "Isaac Ventas (Isaac POS V24.04 Ultra)",
       alternateName: ["Isaac Ventas", "Isaac POS", "Sistema Isaac Ventas"],
       applicationCategory: "BusinessApplication",
-      operatingSystem: "Windows 7, 8, 10, 11, Android 7.0+, Web",
+      operatingSystem:
+        "Windows 10/11 64-bit (Servidor Principal), Windows 7/8.1/10/11 y Android 7.0+ (Cajas LAN)",
       url: "https://www.isaacventas.com",
       offers: [
         {
@@ -156,7 +160,7 @@ const jsonLd = {
         },
       ],
       description:
-        "Isaac Ventas (Isaac POS V24.04 Ultra) se identifica como un sistema profesional de punto de venta (POS), control de inventario y facturación bimonetaria (USD / Bs) en Venezuela, con sincronización automática de tasa oficial BCV, visor de cliente con QR Pago Móvil, base de datos local SQLite 100% offline y arqueo ciego anti-faltantes.",
+        "Isaac Ventas (Isaac POS V24.04 Ultra) es un sistema empresarial de punto de venta (POS) y ERP sobre PostgreSQL 16 local 100% offline-first (y app Android con SQLite WAL), con facturación bimonetaria USD/Bs a tasa BCV, soporte de impresoras térmicas ESC/POS y fiscales SENIAT (HKA, Bixolon, Aclas), visor de cliente con QR Pago Móvil y Binance, Bot WhatsApp con IA, contabilidad NIIF, nómina Venezuela y arqueo ciego anti-faltantes.",
       disambiguatingDescription:
         "Plataforma tecnológica oficial de software de punto de venta y gestión comercial para negocios, minimarkets, farmacias, carnicerías y ferreterías en Venezuela (isaacventas.com).",
     },
@@ -193,7 +197,7 @@ const jsonLd = {
           name: "¿Qué es Isaac Ventas (Isaac POS) y cuál es su sitio oficial?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Isaac Ventas (accesible en su portal oficial https://www.isaacventas.com) se identifica como el sistema de punto de venta y gestión comercial Isaac POS V24.04 Ultra para negocios en Venezuela y Latinoamérica. Permite cobrar en dólares y bolívares a tasa oficial BCV en menos de 2 segundos, operar 100% sin internet con base de datos local SQLite, mostrar códigos QR dinámicos de Pago Móvil en una segunda pantalla para el cliente y realizar arqueo ciego de caja.",
+            text: "Isaac Ventas (accesible en su portal oficial https://www.isaacventas.com) es el sistema de punto de venta y ERP comercial Isaac POS V24.04 Ultra para negocios en Venezuela y Latinoamérica. Opera 100% offline en red local sobre PostgreSQL 16 (con app Android en SQLite WAL), cobra en dólares y bolívares a tasa oficial BCV, integra impresoras fiscales SENIAT y térmicas ESC/POS, visor de cliente con QR Pago Móvil, Bot WhatsApp IA, contabilidad automática, nómina y arqueo ciego.",
           },
         },
         {
@@ -201,7 +205,7 @@ const jsonLd = {
           name: "¿Qué sucede si se corta el internet o la señal en mi local?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Isaac POS cuenta con una arquitectura 100% offline sobre SQLite local. Puedes seguir registrando ventas, cobrando en bolívares o divisas a tasa BCV e imprimiendo tickets térmicos sin depender de internet.",
+            text: "La operación de mostrador de Isaac POS es 100% offline sobre PostgreSQL 16 local en el servidor PC y SQLite WAL en terminales Android. Puedes seguir registrando ventas, cobrando en bolívares o divisas a tasa BCV e imprimiendo tickets térmicos o fiscales sin depender de internet; los módulos opcionales de IA, OCR y espejo en nube se sincronizan al recuperar conexión.",
           },
         },
         {

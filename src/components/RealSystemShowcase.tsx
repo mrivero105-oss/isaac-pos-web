@@ -72,17 +72,17 @@ const PILLARS: PillarCategory[] = [
       {
         id: "display",
         name: "Visor Cliente (QR Pago Móvil)",
-        badge: "QR Dinámico en Vivo",
+        badge: "QR Pago Móvil & Binance",
         icon: Monitor,
-        title: "Visor Secundario con QR de Pago Móvil para el Comprador",
+        title: "Visor Secundario con QR de Pago Móvil y Binance Pay",
         description:
-          "Conecta una segunda pantalla o tablet orientada al cliente. El comprador audita su cuenta en tiempo real y el sistema genera automáticamente el código QR de Pago Móvil con el monto exacto para escanear y pagar sin teclear datos.",
+          "Conecta una segunda pantalla o tablet orientada al cliente vía HDMI/VGA o red local (Socket.IO). El comprador audita su cuenta en tiempo real y el sistema genera el código QR de Pago Móvil (o Binance Pay) con el monto exacto para pagar sin errores.",
         image: "/real-system/v24_visor_cliente_qr.png",
         highlights: [
-          "Generación instantánea de código QR con datos bancarios y monto en Bs.",
+          "Generación instantánea de código QR de Pago Móvil y Binance Pay",
           "Visualización bimonetaria transparente en USD y Bs a tasa BCV",
           "Reduce colas y elimina errores al transcribir números de teléfono o cédula",
-          "Pantalla personalizable con el logo y bienvenida de tu comercio",
+          "Pantalla personalizable con el logo, temas y bienvenida de tu comercio",
         ],
       },
       {
@@ -164,7 +164,7 @@ const PILLARS: PillarCategory[] = [
         icon: TrendingUp,
         title: "Monitoreo Predictivo de Quiebres y Sugerencias de Compra",
         description:
-          "Algoritmo analítico que calcula la velocidad de rotación de cada producto en los últimos 30 días y te indica exactamente cuántos días de stock te quedan y qué productos debes reponer hoy para no quedarte sin mercancía.",
+          "Algoritmo analítico que calcula la velocidad de rotación de cada producto (ventana configurable de 14 a 30 días) y te indica cuántos días de stock te quedan y qué artículos debes reponer hoy para evitar quiebres.",
         image: "/real-system/v24_sugerencias_reposicion.png",
         highlights: [
           "Detección automática de existencias críticas y productos agotados",
@@ -191,18 +191,18 @@ const PILLARS: PillarCategory[] = [
       },
       {
         id: "importador",
-        name: "Importador de Facturas (OCR)",
-        badge: "Lectura Óptica OCR",
+        name: "Importador de Facturas (IA)",
+        badge: "Visión IA · Requiere Internet",
         icon: FileText,
-        title: "Importador de Catálogos y Facturas de Proveedores (PDF/Foto)",
+        title: "Importador Inteligente de Facturas SENIAT y Catálogos (PDF/Foto)",
         description:
-          "Digitaliza facturas de mayoristas escaneadas o en PDF. El motor lee automáticamente los códigos, bultos y nuevos precios de compra para actualizar tus costos y márgenes sin transcribir a mano.",
+          "Digitaliza facturas de proveedores, tickets fiscales, notas de entrega o listas de precios en PDF/imagen. El motor de visión multimodal por IA (módulo opcional con internet) interpreta bultos, empaques, tasas BCV y costos sin transcripción manual.",
         image: "/real-system/v24_importador_facturas_ocr.png",
         highlights: [
-          "Captura directa desde escáner USB, cámara web o archivo PDF/JPG",
-          "Lectura óptica de comprobantes con detección de códigos y montos",
+          "Lectura multimodal de facturas SENIAT, notas de entrega y catálogos PDF/JPG",
+          "Reconoce precios por unidad vs empaques cerrados y tasas BCV impresas",
           "Asociación automática al catálogo de productos del inventario",
-          "Actualización masiva de costos cuidando tus márgenes de ganancia",
+          "Actualización masiva de costos protegiendo tus márgenes de ganancia",
         ],
       },
     ],
@@ -412,6 +412,86 @@ export const RealSystemShowcase: React.FC = () => {
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Suite ERP, Fiscal & Automatización Integrada en el Núcleo V24.04 */}
+      <div className="mt-14 pt-12 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-1.5">
+              Capacidades ERP, Fiscales & Automatización Incluidas
+            </div>
+            <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#071226] dark:text-white">
+              Mucho más que un punto de venta: infraestructura administrativa completa en el núcleo V24.04.
+            </h3>
+          </div>
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+            PostgreSQL 16 · POS Offline + Módulos IA Opcionales
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            {
+              code: "01",
+              tag: "Cumplimiento SENIAT",
+              title: "Impresoras Fiscales Homologadas",
+              desc: "Driver integrado por puerto COM, WinSpool y Spooler para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas. Reportes X/Z fiscales, IVA/Exentos, IGTF 3% (SNAT/2022/000013), libros fiscales y retenciones.",
+            },
+            {
+              code: "02",
+              tag: "Automatización Comercial · Con Internet",
+              title: "Bot Vendedor WhatsApp con IA 24/7",
+              desc: "Conectado a tu inventario y tasa BCV en vivo. Comprende texto, notas de voz, fotos y pedidos locales (por peso o empaques), verifica disponibilidad, arma presupuestos y entrega tus datos de Pago Móvil.",
+            },
+            {
+              code: "03",
+              tag: "Contabilidad PUC / NIIF",
+              title: "Contabilidad General Automática",
+              desc: "Plan único de cuentas estándar para Venezuela con asientos automáticos en PostgreSQL 16 por ventas, compras, caja y bancos, períodos contables y registro de diferencial cambiario.",
+            },
+            {
+              code: "04",
+              tag: "Gestión Laboral Venezuela",
+              title: "Nómina, Comisiones y Parafiscales",
+              desc: "Cálculo semanal, quincenal o mensual en USD y Bolívares con Cestaticket, comisiones vinculadas a ventas reales por vendedor y deducciones legales de ley (IVSS 4%, FAOV 1% y RPE 0.5%).",
+            },
+            {
+              code: "05",
+              tag: "Operación Extendida",
+              title: "Producción BOM, Crédito y Catálogo Web",
+              desc: "Recetas con rebaja automática de materias primas y mermas, cuentas por cobrar con gestión de cobranza, cotizaciones, notas de entrega, activos fijos y tienda/catálogo público online.",
+            },
+            {
+              code: "06",
+              tag: "Seguridad & Continuidad",
+              title: "Respaldo Cifrado AES-256 en tu Nube",
+              desc: "Copias de seguridad cifradas AES-256-GCM con espejo automático hacia Google Drive, OneDrive, MEGA o Dropbox, búsqueda semántica pgvector, bóveda DPAPI en Windows y licenciamiento RSA-2048.",
+            },
+          ].map((cap) => (
+            <div
+              key={cap.code}
+              className="p-6 rounded-xl bg-[#f8fafc] dark:bg-[#0b162b] border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
+                    {cap.tag}
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                    {cap.code}
+                  </span>
+                </div>
+                <h4 className="font-display text-base font-bold text-[#071226] dark:text-white mb-2">
+                  {cap.title}
+                </h4>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {cap.desc}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

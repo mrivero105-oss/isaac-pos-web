@@ -6,15 +6,15 @@ import { Plus, Minus } from "lucide-react";
 const FAQ_ITEMS = [
   {
     q: "¿Qué es Isaac Ventas (Isaac POS) y para qué tipo de comercios está diseñado?",
-    a: "Isaac Ventas (isaacventas.com) es la plataforma oficial del sistema de punto de venta Isaac POS V24.04 Ultra en Venezuela y Latinoamérica. Está diseñado para facturación bimonetaria (USD/Bs. a tasa oficial BCV), inventario multialmacén, visor secundario con QR de Pago Móvil y arqueo ciego en minimarkets, supermercados, farmacias, carnicerías, panaderías y ferreterías.",
+    a: "Isaac Ventas (isaacventas.com) es la plataforma oficial de Isaac POS V24.04 Ultra en Venezuela y Latinoamérica. Combina punto de venta bimonetario (USD/Bs. a tasa BCV), impresoras fiscales SENIAT (HKA, Bixolon, Aclas), inventario multialmacén, visor secundario con QR Pago Móvil y Binance, Bot WhatsApp con IA, contabilidad NIIF, nómina Venezuela y arqueo ciego para minimarkets, farmacias, carnicerías, panaderías y ferreterías.",
   },
   {
     q: "¿Qué sucede si se interrumpe el internet o la conexión en el local?",
-    a: "Isaac POS opera sobre una arquitectura 100% offline nativa en SQLite local. Puedes continuar facturando, cobrando en divisas o bolívares e imprimiendo comprobantes térmicos con normalidad sin depender de servidores externos.",
+    a: "Toda la operación comercial de mostrador funciona 100% offline sobre PostgreSQL 16 local en tu servidor PC (y SQLite WAL en cajas Android por red WiFi LAN). Puedes facturar, cobrar en divisas o bolívares, cerrar caja e imprimir tickets térmicos o fiscales sin internet. Los módulos opcionales en la nube (Importador de facturas con IA, Bot WhatsApp IA y espejo cifrado en Google Drive/OneDrive) se activan al contar con conexión.",
   },
   {
-    q: "¿Requiere computadoras nuevas o equipamiento propietario?",
-    a: "No. Está optimizado para funcionar con fluidez en equipos con Windows 7, 8, 10 u 11 y tablets Android, con consumo inferior a 150 MB de RAM. Es compatible con impresoras térmicas ESC/POS (58mm y 80mm), balanzas seriales/USB y lectores de códigos de barra estándar.",
+    q: "¿Qué computadoras y periféricos necesito para instalarlo?",
+    a: "El servidor principal corre en cualquier PC o laptop con Windows 10 u 11 de 64-bit (donde se aloja PostgreSQL 16). Las cajas cliente adicionales pueden operar en equipos con Windows 7, 8.1, 10, 11 o tablets Android 7.0+ en la misma red local. Es compatible con impresoras térmicas ESC/POS (58/80mm), máquinas fiscales homologadas SENIAT (The Factory HKA, Bixolon, Custom, BMC, Dascom, Aclas), balanzas por puerto COM en Windows y lectores de barras estándar.",
   },
   {
     q: "¿Cómo previene el sistema los faltantes o el robo hormiga en caja?",

@@ -15,10 +15,10 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
     <div id="edicion-ultra" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="max-w-2xl mb-8">
         <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
-          Rendimiento nativo sin exigir servidores ni equipos de última generación.
+          Motor PostgreSQL 16 local en servidor y SQLite WAL en cajas móviles.
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">
-          Las aplicaciones web tradicionales se detienen cuando cae el proveedor de internet. Isaac POS opera sobre un motor SQLite local embebido que inicia en menos de tres segundos y consume menos de 150 MB de memoria RAM.
+          Las aplicaciones web puras se detienen cuando falla el proveedor de internet. Isaac POS V24.04 opera offline-first en tu red local sobre PostgreSQL 16 ACID con respaldos cifrados AES-256-GCM en Google Drive, OneDrive, MEGA o Dropbox.
         </p>
       </div>
 
@@ -30,28 +30,28 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
               Arquitectura de Persistencia
             </span>
             <h4 className="font-display text-lg font-bold text-white mb-3">
-              Motor SQLite Cifrado de Baja Latencia
+              PostgreSQL 16 Local + Espejo Cifrado AES-256
             </h4>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
-              Sin gestores pesados de base de datos que degraden el rendimiento de Windows. Diseñado para catálogos extensos y facturación continua en horas de alta afluencia.
+              Diseñado para concurrencia real multi-caja sin bloqueos de archivo, aislamiento por empresa (RLS) y precisión aritmética Vortex. Los módulos opcionales de IA, OCR y Bot WhatsApp operan cuando existe conexión.
             </p>
 
             <div className="divide-y divide-white/10 border-t border-white/10 text-xs">
               <div className="py-3 flex items-center justify-between">
-                <span className="text-slate-400">Arranque en frío</span>
-                <span className="font-mono font-semibold text-white tabular-nums">&lt; 3.0 s</span>
+                <span className="text-slate-400">Base de datos servidor PC</span>
+                <span className="font-mono font-semibold text-white">PostgreSQL 16 ACID</span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-slate-400">Huella en memoria RAM</span>
-                <span className="font-mono font-semibold text-white tabular-nums">&lt; 150 MB</span>
+                <span className="text-slate-400">Almacenamiento móvil offline</span>
+                <span className="font-mono font-semibold text-white">SQLite WAL / IndexedDB</span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-slate-400">Búsqueda de artículos / barras</span>
-                <span className="font-mono font-semibold text-white tabular-nums">&lt; 12 ms</span>
+                <span className="text-slate-400">Respaldos y licenciamiento</span>
+                <span className="font-mono font-semibold text-white">AES-256-GCM · RSA-2048</span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-slate-400">Dependencia de red externa</span>
-                <span className="font-mono font-semibold text-blue-300">0% (Autónomo)</span>
+                <span className="text-slate-400">Operación de mostrador</span>
+                <span className="font-mono font-semibold text-blue-300">100% Offline en LAN</span>
               </div>
             </div>
           </div>
@@ -62,27 +62,27 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
           <div className="rounded-xl bg-[#0b1931] border border-white/10 p-6 flex flex-col justify-between">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-blue-300/80 block mb-1.5">
-                Windows 7 / 8 / 10 / 11 (32 & 64-bit)
+                Servidor Win 10/11 x64 · Cajas Win 7/8.1/10/11
               </span>
               <h4 className="font-display text-base font-bold text-white mb-2">
                 Edición Estación de Mostrador
               </h4>
               <p className="text-slate-400 text-xs leading-relaxed mb-5">
-                Para computadoras de escritorio, portátiles o terminales táctiles All-In-One en cajas principales.
+                Servidor principal en Windows 10/11 de 64-bit con soporte para estaciones adicionales en red local (incluso PCs Windows 7/8.1).
               </p>
 
               <div className="space-y-2.5 text-xs text-slate-200">
                 <div className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                  <span>Impresoras térmicas ESC/POS USB y Red (58/80mm)</span>
+                  <span>Impresoras térmicas ESC/POS y fiscales SENIAT (HKA, Bixolon)</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                  <span>Comunicación directa con balanzas RS232 y USB</span>
+                  <span>Balanzas por puerto COM/USB en Windows (Torrey, CAS, Toledo)</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                  <span>Disparo eléctrico de gaveta portamonedas RJ11</span>
+                  <span>Disparo de gaveta RJ11 + espejo cifrado en Drive/OneDrive</span>
                 </div>
               </div>
             </div>

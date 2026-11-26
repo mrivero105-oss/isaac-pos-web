@@ -44,7 +44,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
             01 / Arquitectura Funcional
           </div>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-[#071226] dark:text-white">
-            Operación unificada de mostrador, almacén y auditoría gerencial.
+            Operación unificada de mostrador, fiscalidad SENIAT, almacén y ERP gerencial.
           </h2>
         </div>
 
@@ -59,7 +59,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                 : "text-slate-600 dark:text-slate-400 hover:text-[#071226] dark:hover:text-white"
             }`}
           >
-            Módulos del Sistema (13)
+            Plataforma POS + ERP
           </button>
 
           <button

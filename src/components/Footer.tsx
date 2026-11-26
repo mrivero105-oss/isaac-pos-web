@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
               Plataforma corporativa de punto de venta, control de inventario y facturación bimonetaria a tasa oficial BCV para comercios en Venezuela y Latinoamérica.
             </p>
             <div className="text-[11px] font-mono text-slate-500">
-              Versión Oficial V24.04 · Motor SQLite Local Cifrado
+              Versión Oficial V24.04 · PostgreSQL 16 Local · Cifrado AES-256
             </div>
           </div>
 
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5">
               <li>
                 <a href="#sistema-real" className="hover:text-white transition-colors">
-                  Arquitectura de 13 Módulos
+                  Plataforma POS + ERP
                 </a>
               </li>
               <li>
@@ -136,7 +136,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-4">
             <span>Garantía 30 Días</span>
             <span>·</span>
-            <span>SQLite Nativo</span>
+            <span>PostgreSQL 16</span>
             <span>·</span>
             <span>Venezuela</span>
           </div>

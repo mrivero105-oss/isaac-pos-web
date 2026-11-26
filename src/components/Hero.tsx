@@ -25,7 +25,7 @@ const STAGE_VIEWS: {
     id: "pos",
     code: "01",
     label: "Terminal Cajero",
-    subtitle: "Facturación Dual USD / Bs · SQLite Local",
+    subtitle: "Facturación Dual USD / Bs · PostgreSQL 16 Local",
     image: "/real-system/v24_pos_terminal.png?v=20261117",
     caption: "Catálogo visual, lectura láser continua y cobro mixto instantáneo.",
   },
@@ -33,7 +33,7 @@ const STAGE_VIEWS: {
     id: "visor",
     code: "02",
     label: "Visor Cliente QR",
-    subtitle: "Segunda Pantalla · QR Pago Móvil Dinámico",
+    subtitle: "Segunda Pantalla · QR Pago Móvil & Binance",
     image: "/real-system/v24_visor_cliente_qr.png?v=20261117",
     caption: "Auditoría en vivo para el comprador con monto exacto a tasa oficial BCV.",
   },
@@ -85,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Sistema nativo sobre motor local SQLite para el comercio minorista y mayorista. Factura en dólares y bolívares a tasa oficial BCV en menos de dos segundos, proyecta QR de Pago Móvil en segunda pantalla y blinda tus cierres con arqueo ciego.
+              Plataforma POS y ERP sobre motor local PostgreSQL 16 (con app Android offline-first) para el comercio minorista y mayorista. Factura en dólares y bolívares a tasa oficial BCV, imprime en térmicas ESC/POS o máquinas fiscales SENIAT, proyecta QR de Pago Móvil en segunda pantalla y blinda tus cierres con arqueo ciego.
             </p>
 
             {/* Botones Ejecutivos */}
@@ -217,7 +217,7 @@ export const Hero: React.FC<HeroProps> = ({
               Continuidad sin internet
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-              Base de datos SQLite cifrada en tu propio equipo.
+              PostgreSQL 16 en tu servidor local y SQLite WAL en cajas Android.
             </p>
           </div>
 

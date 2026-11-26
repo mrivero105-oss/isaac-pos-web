@@ -14,21 +14,21 @@ interface HardwareDevice {
 
 const HARDWARE_DEVICES: HardwareDevice[] = [
   {
-    name: "Impresoras Térmicas",
-    category: "Emisión de Comprobantes",
-    protocol: "ESC/POS · USB / Bluetooth / Ethernet",
+    name: "Impresoras Térmicas & Fiscales SENIAT",
+    category: "Emisión Fiscal y Térmica",
+    protocol: "ESC/POS · COM / WinSpool / Spooler Fiscal",
     description:
-      "Impresión inmediata de tickets, cortes X/Z y actas de arqueo en formato de 58mm y 80mm con soporte de cortador automático.",
-    compatibility: ["Epson TM-T20 / TM-T88", "Xprinter 58/80mm", "Bixolon, Rongta, POS-D"],
+      "Emite comprobantes térmicos 58/80mm y facturas homologadas en impresoras fiscales con Reportes X/Z e IGTF 3% (Providencia SNAT/2022/000013).",
+    compatibility: ["The Factory HKA / Bixolon", "Custom / BMC / Dascom / Aclas", "Epson / Xprinter 58/80mm"],
     icon: Printer,
   },
   {
     name: "Balanzas Electrónicas",
     category: "Pesaje Comercial",
-    protocol: "RS232 / USB Serial · Lectura Continua",
+    protocol: "Puerto COM RS232 / USB · Windows",
     description:
-      "Captura directa del peso desde el plato hacia el carrito bimonetario, suprimiendo errores de digitación en productos por fracción.",
-    compatibility: ["Torrey (L-EQ, PCR)", "Systel, Dibal, CAS", "Protocolo Toledo"],
+      "Lectura directa del peso desde el plato hacia el carrito bimonetario con detección de estabilidad y comandos de Tara/Cero.",
+    compatibility: ["Torrey (L-EQ, PCR)", "CAS / Dibal / Magellan", "Protocolo Toledo 8217"],
     icon: Scale,
   },
   {
@@ -36,7 +36,7 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
     category: "Identificación Óptica",
     protocol: "USB HID · Inalámbrico Bluetooth",
     description:
-      "Lectura continua de códigos EAN-13, UPC y códigos bidimensionales para despacho ágil en mostrador y carga de inventario.",
+      "Lectura instantánea de códigos EAN-13, UPC y códigos bidimensionales para despacho ágil en mostrador y carga de inventario.",
     compatibility: ["Pistolas láser USB", "Omnidireccionales de mesa", "Zebra, Honeywell, Datalogic"],
     icon: Barcode,
   },
@@ -52,19 +52,19 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
   {
     name: "Visor Secundario Cliente",
     category: "Transparencia Bimonetaria",
-    protocol: "HDMI / VGA / Red Local",
+    protocol: "HDMI / VGA / Red Local Socket.IO",
     description:
-      "Proyección en tiempo real del detalle de compra en USD y Bs. junto al código QR dinámico de Pago Móvil.",
+      "Proyección en tiempo real del detalle de compra en USD y Bs. junto al código QR dinámico de Pago Móvil y Binance Pay.",
     compatibility: ["Monitores HDMI o VGA", "Tablets Android en red local", "Terminales doble pantalla"],
     icon: Monitor,
   },
   {
     name: "Estaciones & Terminales",
-    category: "Cómputo Local",
-    protocol: "Windows 7–11 (32/64-bit)",
+    category: "Cómputo Local & LAN",
+    protocol: "Servidor Win 10/11 x64 · Cajas Win 7+ / Android 7+",
     description:
-      "Ejecución fluida sobre el equipamiento existente en tu comercio sin necesidad de adquirir hardware propietario.",
-    compatibility: ["PC de escritorio y laptops", "All-In-One táctiles", "Intel Celeron / Core i3+"],
+      "Servidor PostgreSQL 16 en tu PC principal Windows 10/11 64-bit y terminales adicionales en Windows 7/8.1/10/11 o Android 7+ por red LAN.",
+    compatibility: ["Servidor Win 10/11 (64-bit)", "Cajas LAN Win 7/8.1/10/11", "Tablets & POS Android 7+"],
     icon: Cpu,
   },
 ];

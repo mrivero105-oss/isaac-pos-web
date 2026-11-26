@@ -601,7 +601,7 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
           <button
             type="button"
             onClick={() => setIsOfflineSimulated((prev) => !prev)}
-            title="Haz clic para simular corte de internet y comprobar el Respaldo Local SQLite"
+            title="Haz clic para simular corte de internet y comprobar la persistencia local PostgreSQL 16"
             className={`${
               isOfflineSimulated
                 ? isLight
@@ -619,7 +619,7 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
             ></span>
             <span>
               {isOfflineSimulated
-                ? `100% Offline • SQLite OK (${savedTicketsCount})`
+                ? `100% Offline • PG16 Local OK (${savedTicketsCount})`
                 : `En línea • Backup ${lastBackupTime}`}
             </span>
           </button>
@@ -1481,7 +1481,7 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
                   <span>Bs {totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
                 <div className="pt-1.5 flex items-center justify-between text-[10px] text-emerald-700 font-bold">
-                  <span>● SQLITE LOCAL + BACKUP OK ({savedTicketsCount + 1} guardados)</span>
+                  <span>● POSTGRESQL 16 LOCAL + BACKUP OK ({savedTicketsCount + 1} guardados)</span>
                   <span>{lastScannedName ? `Últ: ${lastScannedName.slice(0, 14)}` : lastBackupTime}</span>
                 </div>
               </div>

@@ -166,7 +166,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           vitalicia: "Pago Único Perpetuo (Sin rentas futuras)",
         },
         {
-          name: "Propiedad de la base de datos (Motor SQLite local)",
+          name: "Propiedad de la base de datos (PostgreSQL 16 local)",
           emprendedor: "100% Local en tu equipo",
           profesional: "100% Local en tu equipo",
           vitalicia: "100% Local bajo tu custodia perpetua",
@@ -394,11 +394,11 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5" />
-                  <span>Los 13 módulos habilitados (Arqueo, QR, Kardex, BI)</span>
+                  <span>Suite POS + ERP completa (Fiscal SENIAT, Arqueo, QR, BI)</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5" />
-                  <span>Base de datos SQLite local bajo custodia propia</span>
+                  <span>Base de datos PostgreSQL 16 local bajo custodia propia</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5" />
