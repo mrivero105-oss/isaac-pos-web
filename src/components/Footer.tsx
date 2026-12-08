@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
@@ -13,10 +14,11 @@ export const Footer: React.FC = () => {
           {/* Columna Institucional (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <Image
-              src="/isaac-logo-horizontal-dark.png"
+              src="/isaac-logo-horizontal-dark.webp"
               alt="Isaac POS • Sistema de Facturación y Ventas"
               width={240}
               height={78}
+              unoptimized
               className="w-[190px] sm:w-[210px] h-auto object-contain"
             />
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
@@ -133,8 +135,14 @@ export const Footer: React.FC = () => {
           <div suppressHydrationWarning>
             © {new Date().getFullYear()} Isaac Ventas · isaacventas.com
           </div>
-          <div className="flex items-center gap-4">
-            <span>Garantía 30 Días</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacidad" className="hover:text-white transition-colors">
+              Política de Privacidad
+            </Link>
+            <span>·</span>
+            <Link href="/terminos" className="hover:text-white transition-colors">
+              Términos y Garantía
+            </Link>
             <span>·</span>
             <span>PostgreSQL 16</span>
             <span>·</span>

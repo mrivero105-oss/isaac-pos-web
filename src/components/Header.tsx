@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [pastHero, setPastHero] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("inicio");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { rate: bcvRate } = useBcvRate();
+  const { rate: bcvRate, isLive: isBcvLive } = useBcvRate();
 
   useEffect(() => {
     const sectionIds = [
@@ -87,8 +87,8 @@ export const Header: React.FC<HeaderProps> = ({
             <Image
               src={
                 onDarkSurface
-                  ? "/isaac-logo-horizontal-dark.png"
-                  : "/isaac-logo-horizontal.png"
+                  ? "/isaac-logo-horizontal-dark.webp"
+                  : "/isaac-logo-horizontal.webp"
               }
               alt="Isaac POS"
               width={796}
@@ -137,15 +137,23 @@ export const Header: React.FC<HeaderProps> = ({
                 ? "bg-white/[0.04] border-white/15 text-slate-200"
                 : "bg-slate-50 border-slate-200/90 text-slate-800"
             }`}
-            title="Referencia cambiaria oficial Banco Central de Venezuela"
+            title={
+              isBcvLive
+                ? "Referencia cambiaria oficial Banco Central de Venezuela (en vivo)"
+                : "Referencia BCV estimada (respaldo temporal sin conexión con el proveedor)"
+            }
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                isBcvLive ? "bg-emerald-400" : "bg-amber-400"
+              }`}
+            />
             <span
               className={`text-[11px] uppercase tracking-wider ${
                 onDarkSurface ? "text-slate-400" : "text-slate-500"
               }`}
             >
-              BCV
+              {isBcvLive ? "BCV" : "BCV Ref."}
             </span>
             <span className={onDarkSurface ? "text-white/20" : "text-slate-300"}>|</span>
             <span className="font-semibold tabular-nums">

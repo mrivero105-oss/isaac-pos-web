@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight, Play, Maximize2, X } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
@@ -54,6 +54,15 @@ export const Hero: React.FC<HeroProps> = ({
   const [activeView, setActiveView] = useState<StageView>("pos");
   const [isZoomed, setIsZoomed] = useState(false);
   const { rate: rateValue } = useBcvRate();
+
+  useEffect(() => {
+    if (!isZoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsZoomed(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isZoomed]);
 
   const currentStage =
     STAGE_VIEWS.find((v) => v.id === activeView) || STAGE_VIEWS[0];

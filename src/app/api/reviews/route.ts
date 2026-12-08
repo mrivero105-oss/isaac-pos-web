@@ -12,6 +12,7 @@ import {
   getActiveStorageBackend,
   getAllStoredReviews,
   getApprovedPublicReviews,
+  isAdminPasswordConfigured,
   updateStoredReviewStatus,
   verifyAdminPassword,
 } from "@/lib/reviewsStore";
@@ -36,6 +37,16 @@ export async function GET(req: NextRequest) {
         return NextResponse.json(
           { success: false, error: "Demasiados intentos de acceso. Espera unos minutos." },
           { status: 429 }
+        );
+      }
+
+      if (!isAdminPasswordConfigured()) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Panel deshabilitado: configura ADMIN_REVIEWS_PASSWORD (>= 8 caracteres) en las variables de entorno del servidor.",
+          },
+          { status: 503 }
         );
       }
 

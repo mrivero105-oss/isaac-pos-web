@@ -137,7 +137,7 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
 
 * **WhatsApp Oficial:** [Contactar Asesor por WhatsApp](https://wa.me/584248302226)
 * **Correo Electrónico:** isaacpospage@gmail.com
-* **Horario de Soporte:** 24/7 en español.
+* **Horario de Soporte:** Lunes a Sábado, de 8:00 AM a 8:00 PM (hora Venezuela) en español.
 * **Instalación:** Te acompañamos paso a paso por llamada o acceso remoto para dejar tu punto de venta 100% operativo en menos de 15 minutos.`,
     suggestions: [
       "Agendar demostración en vivo",

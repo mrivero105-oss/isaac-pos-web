@@ -20,9 +20,13 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
   const recoveredMoneyPerMonth = Math.round(monthlyRevenue * 0.018);
   const lifetimeInvestment = 199 + Math.max(0, terminalsCount - 1) * 49;
   const paybackDays = Math.max(
-    2,
-    Math.min(30, Math.round((lifetimeInvestment / Math.max(1, recoveredMoneyPerMonth)) * 30))
+    1,
+    Math.round((lifetimeInvestment / Math.max(1, recoveredMoneyPerMonth)) * 30)
   );
+  const paybackLabel =
+    paybackDays <= 60
+      ? `~${paybackDays} ${paybackDays === 1 ? "día" : "días"} operativos`
+      : `~${(paybackDays / 30).toFixed(1)} meses`;
   const recommendedPlanKey = terminalsCount === 1 ? "vitalicia" : "pro_anual";
 
   return (
@@ -45,7 +49,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-xs font-medium text-slate-200">
+              <label htmlFor="roi-daily-tickets" className="text-xs font-medium text-slate-200">
                 Transacciones diarias por caja
               </label>
               <span className="font-mono text-white font-semibold text-xs bg-white/[0.06] px-2.5 py-1 rounded border border-white/10 tabular-nums">
@@ -53,6 +57,8 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               </span>
             </div>
             <input
+              id="roi-daily-tickets"
+              aria-label="Transacciones diarias por caja"
               type="range"
               min="20"
               max="500"
@@ -65,7 +71,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-xs font-medium text-slate-200">
+              <label htmlFor="roi-terminals-count" className="text-xs font-medium text-slate-200">
                 Terminales activas
               </label>
               <span className="font-mono text-white font-semibold text-xs bg-white/[0.06] px-2.5 py-1 rounded border border-white/10 tabular-nums">
@@ -73,6 +79,8 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               </span>
             </div>
             <input
+              id="roi-terminals-count"
+              aria-label="Terminales activas"
               type="range"
               min="1"
               max="8"
@@ -85,7 +93,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-xs font-medium text-slate-200">
+              <label htmlFor="roi-avg-ticket" className="text-xs font-medium text-slate-200">
                 Ticket promedio ($ USD)
               </label>
               <span className="font-mono text-white font-semibold text-xs bg-white/[0.06] px-2.5 py-1 rounded border border-white/10 tabular-nums">
@@ -93,6 +101,8 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               </span>
             </div>
             <input
+              id="roi-avg-ticket"
+              aria-label="Ticket promedio en dólares"
               type="range"
               min="3"
               max="80"
@@ -148,7 +158,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
             <div className="flex justify-between items-baseline text-[11px]">
               <span className="text-slate-400">Amortización Licencia (${lifetimeInvestment})</span>
               <span className="font-semibold text-blue-300">
-                ~{paybackDays} días operativos
+                {paybackLabel}
               </span>
             </div>
           </div>

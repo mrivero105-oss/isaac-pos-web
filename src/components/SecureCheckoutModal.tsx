@@ -79,7 +79,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
     email: "",
     phone: "",
     businessName: "",
-    businessType: "cafeteria",
+    businessType: "bodegon",
     branchesCount: "1",
     planInterested: initialPlan || "pro_anual",
     message: "",
@@ -107,6 +107,15 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
       setSelectedPlan(PLAN_DATA[initialPlan] ? initialPlan : "pro_anual");
     }
   }, [isOpen, initialPlan]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -494,6 +503,12 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                               <span className="font-bold text-slate-900 dark:text-white">{orderResult.instructions.payId}</span>
                             </div>
                           )}
+                          {orderResult.instructions.crypto && (
+                            <div className="flex justify-between">
+                              <span className="text-slate-400">Red / Activo:</span>
+                              <span className="font-bold text-slate-900 dark:text-white">{orderResult.instructions.crypto}</span>
+                            </div>
+                          )}
                           {orderResult.instructions.beneficiary && (
                             <div className="flex justify-between">
                               <span className="text-slate-400">Beneficiario:</span>
@@ -516,6 +531,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                               orderResult.instructions?.idNumber ? `RIF/CI: ${orderResult.instructions.idNumber}` : "",
                               orderResult.instructions?.email ? `Email: ${orderResult.instructions.email}` : "",
                               orderResult.instructions?.payId ? `Pay ID: ${orderResult.instructions.payId}` : "",
+                              orderResult.instructions?.crypto ? `Red: ${orderResult.instructions.crypto}` : "",
                               orderResult.instructions?.beneficiary ? `Titular: ${orderResult.instructions.beneficiary}` : "",
                               `Monto: $${orderResult.amountUsd} USD (Bs. ${orderResult.amountBs.toFixed(2)})`,
                               `Orden: ${orderResult.orderId}`,
@@ -527,12 +543,19 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                           {copiedKey === "bank_data" ? (
                             <>
                               <Check className="w-3.5 h-3.5 text-emerald-500" />
-                              <span>¡Datos Bancarios Copiados al Portapapeles!</span>
+                              <span>¡Resumen Copiado al Portapapeles!</span>
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5" />
-                              <span>Copiar Datos de Pago</span>
+                              <span>
+                                {orderResult.instructions.bank ||
+                                orderResult.instructions.idNumber ||
+                                orderResult.instructions.email ||
+                                orderResult.instructions.payId
+                                  ? "Copiar Datos de Pago"
+                                  : "Copiar Resumen de Orden"}
+                              </span>
                             </>
                           )}
                         </button>
@@ -768,14 +791,20 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
                       <div className="sm:text-right border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-200 dark:border-slate-800">
                         <div className="flex items-center sm:justify-end gap-1.5 text-xs text-blue-700 dark:text-blue-400 font-bold mb-0.5">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              isBcvLive ? "bg-emerald-500 animate-pulse" : "bg-amber-400"
+                            }`}
+                          />
                           <span>Tasa BCV: Bs. {bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                         <div className="text-base font-mono font-black text-slate-900 dark:text-white">
                           Ref. Bs. {totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">
-                          {isBcvLive ? "Actualizada en vivo desde BCV Oficial" : "Sincronizada con BCV Oficial"}
+                          {isBcvLive
+                            ? "Actualizada en vivo desde BCV Oficial"
+                            : "Referencia estimada (validada al confirmar)"}
                         </span>
                       </div>
                     </div>
@@ -908,12 +937,13 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                         onChange={handleDemoChange}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                       >
-                        <option value="cafeteria">Cafetería / Panadería</option>
-                        <option value="bodegon">Bodegón / Supermercado</option>
-                        <option value="farmacia">Farmacia</option>
+                        <option value="bodegon">Minimarket / Bodegón / Supermercado</option>
+                        <option value="farmacia">Farmacia / Salud</option>
+                        <option value="carniceria">Carnicería / Charcutería</option>
+                        <option value="ferreteria">Ferretería / Repuestos</option>
+                        <option value="cafeteria">Panadería / Cafetería</option>
                         <option value="ropa">Tienda de Ropa / Calzado</option>
                         <option value="restaurante">Restaurante / Comida Rápida</option>
-                        <option value="ferreteria">Ferretería / Repuestos</option>
                         <option value="otro">Otro Rubro Comercial</option>
                       </select>
                     </div>

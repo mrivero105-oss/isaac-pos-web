@@ -15,45 +15,110 @@ const PLAN_PRICES = {
   vitalicia: { name: "Licencia Vitalicia (1 Admin + 1 Caja)", amount: 199, currency: "USD" },
 } as const;
 
-const PAYMENT_INSTRUCTIONS = {
-  pago_movil: {
-    title: "Pago Móvil Interbancario (Venezuela)",
-    bank: "Banco Mercantil (0105) / Banesco (0134)",
-    phone: "0424-8302226",
-    idNumber: "V-19876543",
-    beneficiary: "Isaac POS Sistemas, C.A.",
-    description:
-      "Calculado a la tasa oficial BCV del día. Envía el comprobante por WhatsApp junto con tu número de orden.",
-  },
-  zelle: {
-    title: "Zelle (Estados Unidos / USD)",
-    email: "isaacpospage@gmail.com",
-    beneficiary: "Isaac Software Solutions",
-    description:
-      "Envía el monto exacto en USD indicando tu número de orden o nombre en el memo.",
-  },
-  binance: {
-    title: "Binance Pay / USDT (Cripto)",
-    payId: "84729104",
-    crypto: "USDT (Red TRC20 / BEP20)",
-    beneficiary: "IsaacPOS_Official",
-    description:
-      "Cero comisiones con Binance Pay ID. Transferencia instantánea 24/7.",
-  },
-  acuerdo_directo: {
+interface PaymentInstruction {
+  title: string;
+  bank?: string;
+  phone?: string;
+  idNumber?: string;
+  email?: string;
+  payId?: string;
+  crypto?: string;
+  beneficiary?: string;
+  description: string;
+}
+
+function buildPaymentInstructions(method: string): PaymentInstruction {
+  const supportPhone = process.env.CHECKOUT_SUPPORT_PHONE?.trim() || "0424-8302226";
+  const supportEmail = process.env.CHECKOUT_SUPPORT_EMAIL?.trim() || "isaacpospage@gmail.com";
+
+  if (method === "pago_movil") {
+    const bank = process.env.CHECKOUT_PM_BANK?.trim();
+    const phone = process.env.CHECKOUT_PM_PHONE?.trim();
+    const idNumber = process.env.CHECKOUT_PM_ID?.trim();
+    const beneficiary = process.env.CHECKOUT_PM_BENEFICIARY?.trim();
+
+    if (bank && phone && idNumber) {
+      return {
+        title: "Pago Móvil Interbancario (Venezuela)",
+        bank,
+        phone,
+        idNumber,
+        ...(beneficiary ? { beneficiary } : {}),
+        description:
+          "Calculado a la tasa oficial BCV del día. Envía el comprobante por WhatsApp junto con tu número de orden para activar tu licencia.",
+      };
+    }
+
+    return {
+      title: "Pago Móvil Interbancario (Venezuela)",
+      phone: supportPhone,
+      description:
+        "Tu orden quedó registrada con el monto exacto en Bolívares a tasa BCV. Presiona «Confirmar Activación por WhatsApp» para recibir los datos bancarios oficiales verificados y activar tu licencia.",
+    };
+  }
+
+  if (method === "zelle") {
+    const email = process.env.CHECKOUT_ZELLE_EMAIL?.trim();
+    const beneficiary = process.env.CHECKOUT_ZELLE_BENEFICIARY?.trim();
+
+    if (email) {
+      return {
+        title: "Zelle (Estados Unidos / USD)",
+        email,
+        ...(beneficiary ? { beneficiary } : {}),
+        description:
+          "Envía el monto exacto en USD indicando tu número de orden en el memo y comparte el comprobante por WhatsApp.",
+      };
+    }
+
+    return {
+      title: "Zelle (Estados Unidos / USD)",
+      phone: supportPhone,
+      description:
+        "Presiona «Confirmar Activación por WhatsApp» con tu número de orden para recibir el correo Zelle verificado del titular y completar la activación.",
+    };
+  }
+
+  if (method === "binance") {
+    const payId = process.env.CHECKOUT_BINANCE_PAY_ID?.trim();
+    const crypto = process.env.CHECKOUT_BINANCE_NETWORK?.trim() || "USDT (Binance Pay / TRC20 / BEP20)";
+    const beneficiary = process.env.CHECKOUT_BINANCE_BENEFICIARY?.trim();
+
+    if (payId) {
+      return {
+        title: "Binance Pay / USDT (Cripto)",
+        payId,
+        crypto,
+        ...(beneficiary ? { beneficiary } : {}),
+        description:
+          "Transferencia sin comisiones con Binance Pay ID. Envía el comprobante por WhatsApp con tu número de orden.",
+      };
+    }
+
+    return {
+      title: "Binance Pay / USDT (Cripto)",
+      phone: supportPhone,
+      description:
+        "Presiona «Confirmar Activación por WhatsApp» con tu número de orden para recibir el Binance Pay ID oficial verificado.",
+    };
+  }
+
+  if (method === "card") {
+    return {
+      title: "Tarjeta Internacional (Stripe Checkout)",
+      description:
+        "Redirección segura PCI-DSS SAQ A alojada en Stripe sin almacenamiento de tarjetas en nuestro servidor.",
+    };
+  }
+
+  return {
     title: "Acuerdo Directo / Pago Mixto con Asesor",
-    phone: "0424-8302226",
-    email: "isaacpospage@gmail.com",
-    beneficiary: "Isaac POS Sistemas, C.A.",
+    phone: supportPhone,
+    email: supportEmail,
     description:
-      "Coordina pago mixto, efectivo, transferencia nacional o facturación empresarial directamente con un asesor oficial.",
-  },
-  card: {
-    title: "Tarjeta Internacional (Stripe Checkout)",
-    description:
-      "Redirección segura PCI-DSS SAQ A alojada en Stripe sin almacenamiento de tarjetas en nuestro servidor.",
-  },
-} as const;
+      "Coordina pago mixto, efectivo, transferencia nacional o facturación empresarial directamente con un asesor oficial vía WhatsApp.",
+  };
+}
 
 async function createStripeCheckoutUrl(params: {
   orderId: string;
@@ -266,9 +331,7 @@ export async function POST(req: NextRequest) {
       paymentReference: paymentReference || null,
       checkoutUrl,
       notified: notification.sent,
-      instructions:
-        PAYMENT_INSTRUCTIONS[paymentMethod as keyof typeof PAYMENT_INSTRUCTIONS] ||
-        PAYMENT_INSTRUCTIONS.acuerdo_directo,
+      instructions: buildPaymentInstructions(paymentMethod),
       whatsappConfirmationUrl: whatsappUrl,
       pciCompliant: true,
       encryption: "TLS 1.3 / SHA-256",

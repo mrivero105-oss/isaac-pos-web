@@ -32,17 +32,22 @@ function getLocalStorePath(): string {
   return path.join(process.cwd(), ".data", "reviews.json");
 }
 
-function getExpectedAdminPassword(): string {
+function getExpectedAdminPassword(): string | null {
   const envPass = process.env.ADMIN_REVIEWS_PASSWORD?.trim();
-  if (envPass && envPass.length >= 6) {
+  if (envPass && envPass.length >= 8) {
     return envPass;
   }
-  return "IsaacAdmin2026*";
+  return null;
+}
+
+export function isAdminPasswordConfigured(): boolean {
+  return getExpectedAdminPassword() !== null;
 }
 
 export function verifyAdminPassword(candidate: string | null | undefined): boolean {
   if (!candidate) return false;
   const expected = getExpectedAdminPassword();
+  if (!expected) return false;
   const a = Buffer.from(candidate.trim(), "utf8");
   const b = Buffer.from(expected, "utf8");
   if (a.length !== b.length) return false;

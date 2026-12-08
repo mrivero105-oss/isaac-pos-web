@@ -50,7 +50,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 1.45,
     stock: 24,
-    image: "/real-products/arroz_clasico.png",
+    image: "/real-products/arroz_clasico.webp",
     tag: "VÍVERES",
   },
   {
@@ -59,7 +59,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 2.8,
     stock: 18,
-    image: "/real-products/cafe_arauca.png",
+    image: "/real-products/cafe_arauca.webp",
     tag: "VÍVERES",
   },
   {
@@ -68,7 +68,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 2.95,
     stock: 15,
-    image: "/real-products/aceite_vatel_1l.png",
+    image: "/real-products/aceite_vatel_1l.webp",
     tag: "VÍVERES",
   },
   {
@@ -77,7 +77,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "BEBIDAS",
     priceUsd: 1.2,
     stock: 40,
-    image: "/real-products/coca_cola.png",
+    image: "/real-products/coca_cola.webp",
     tag: "BEBIDAS",
   },
   {
@@ -86,7 +86,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "BEBIDAS",
     priceUsd: 1.15,
     stock: 35,
-    image: "/real-products/malta.png",
+    image: "/real-products/malta.webp",
     tag: "BEBIDAS",
   },
   {
@@ -104,7 +104,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 1.1,
     stock: 30,
-    image: "/real-products/pasta_primor_500grs.png",
+    image: "/real-products/pasta_primor_500grs.webp",
     tag: "VÍVERES",
   },
   {
@@ -113,7 +113,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 3.2,
     stock: 12,
-    image: "/real-products/leche_amanecer.png",
+    image: "/real-products/leche_amanecer.webp",
     tag: "LÁCTEOS",
   },
   {
@@ -122,7 +122,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "ALIMENTOS",
     priceUsd: 1.75,
     stock: 20,
-    image: "/real-products/diablito.png",
+    image: "/real-products/diablito.webp",
     tag: "VÍVERES",
   },
   {
@@ -131,7 +131,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "GOLOSINAS",
     priceUsd: 1.25,
     stock: 16,
-    image: "/real-products/natuchips_150grs.png",
+    image: "/real-products/natuchips_150grs.webp",
     tag: "SNACKS",
   },
   {
@@ -140,7 +140,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "GOLOSINAS",
     priceUsd: 1.35,
     stock: 28,
-    image: "/real-products/cheese_tris.png",
+    image: "/real-products/cheese_tris.webp",
     tag: "SNACKS",
   },
   {
@@ -149,7 +149,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "GOLOSINAS",
     priceUsd: 1.5,
     stock: 32,
-    image: "/real-products/rikiti.png",
+    image: "/real-products/rikiti.webp",
     tag: "DULCES",
   },
   {
@@ -158,7 +158,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "GOLOSINAS",
     priceUsd: 0.85,
     stock: 50,
-    image: "/real-products/toronto.png",
+    image: "/real-products/toronto.webp",
     tag: "DULCES",
   },
   {
@@ -167,7 +167,7 @@ const SAMPLE_PRODUCTS: Product[] = [
     category: "GOLOSINAS",
     priceUsd: 0.9,
     stock: 25,
-    image: "/real-products/doradita.png",
+    image: "/real-products/doradita.webp",
     tag: "GALLETAS",
   },
 ];
@@ -194,7 +194,7 @@ const MANUAL_DEMO_PRODUCT: Product = {
   category: "GENERAL",
   priceUsd: 2.5,
   stock: 99,
-  image: "/real-products/doradita.png",
+  image: "/real-products/doradita.webp",
   tag: "MANUAL F3",
 };
 
@@ -583,10 +583,11 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
         {/* Marca Oficial Izquierda */}
         <div className="flex items-center gap-3">
           <Image
-            src={isLight ? "/isaac-logo-horizontal.png" : "/isaac-logo-horizontal-dark.png"}
+            src={isLight ? "/isaac-logo-horizontal.webp" : "/isaac-logo-horizontal-dark.webp"}
             alt="Isaac POS • Sistema de Facturación"
             width={124}
             height={40}
+            unoptimized
             className="h-9 w-auto object-contain select-none"
           />
         </div>

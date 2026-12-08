@@ -52,7 +52,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "24 und",
     priceUsd: 1.45,
     qty: 2,
-    image: "/real-products/arroz_clasico.png",
+    image: "/real-products/arroz_clasico.webp",
   },
   {
     id: "2",
@@ -62,7 +62,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "15 und",
     priceUsd: 2.95,
     qty: 1,
-    image: "/real-products/aceite_vatel_1l.png",
+    image: "/real-products/aceite_vatel_1l.webp",
   },
   {
     id: "3",
@@ -72,7 +72,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "18 und",
     priceUsd: 2.80,
     qty: 1,
-    image: "/real-products/cafe_arauca.png",
+    image: "/real-products/cafe_arauca.webp",
   },
   {
     id: "4",
@@ -82,7 +82,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "40 und",
     priceUsd: 1.20,
     qty: 2,
-    image: "/real-products/coca_cola.png",
+    image: "/real-products/coca_cola.webp",
   },
   {
     id: "5",
@@ -92,7 +92,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "12 und",
     priceUsd: 3.20,
     qty: 1,
-    image: "/real-products/leche_amanecer.png",
+    image: "/real-products/leche_amanecer.webp",
   },
   {
     id: "6",
@@ -102,7 +102,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "30 und",
     priceUsd: 1.10,
     qty: 1,
-    image: "/real-products/pasta_primor_500grs.png",
+    image: "/real-products/pasta_primor_500grs.webp",
   },
   {
     id: "7",
@@ -112,7 +112,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "35 und",
     priceUsd: 1.15,
     qty: 1,
-    image: "/real-products/malta.png",
+    image: "/real-products/malta.webp",
   },
   {
     id: "8",
@@ -122,7 +122,7 @@ const V24_PRODUCTS: RealDemoProduct[] = [
     stock: "20 und",
     priceUsd: 1.75,
     qty: 1,
-    image: "/real-products/diablito.png",
+    image: "/real-products/diablito.webp",
   },
 ];
 
@@ -398,10 +398,11 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
             <div className="bg-[#0b101b] px-4 py-2 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs select-none">
               <div className="flex items-center gap-2.5">
                 <Image
-                  src="/isaac-logo-horizontal-dark.png"
+                  src="/isaac-logo-horizontal-dark.webp"
                   alt="Isaac POS • Sistema de Facturación"
                   width={112}
                   height={36}
+                  unoptimized
                   className="h-8 w-auto object-contain"
                 />
                 <div className="ml-2 bg-slate-900 border border-slate-700/80 px-2.5 py-1 rounded-full font-mono text-[11px] flex items-center gap-1.5">

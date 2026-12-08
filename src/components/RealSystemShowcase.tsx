@@ -286,6 +286,15 @@ export const RealSystemShowcase: React.FC = () => {
   const [activeSubModuleId, setActiveSubModuleId] = useState<string>("pos");
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
 
+  useEffect(() => {
+    if (!isZoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsZoomed(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isZoomed]);
+
   const activePillar =
     PILLARS.find((p) => p.id === activePillarId) || PILLARS[0];
 

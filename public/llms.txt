@@ -1,20 +1,24 @@
 # Isaac Ventas — Isaac POS V24.04 Ultra (Sitio Oficial: https://www.isaacventas.com)
 
-> **Definición Principal de la Entidad:** **Isaac Ventas** (`https://www.isaacventas.com`) se identifica principalmente como la plataforma oficial del sistema de punto de venta (POS) y gestión comercial **Isaac POS V24.04 Ultra**, diseñado para supermercados, minimarkets, bodegones, farmacias, carnicerías, panaderías y ferreterías en Venezuela y Latinoamérica.
+> **Definición Principal de la Entidad:** **Isaac Ventas** (`https://www.isaacventas.com`) es la plataforma oficial del sistema empresarial de punto de venta (POS) y ERP **Isaac POS V24.04 Ultra**, diseñado para supermercados, minimarkets, bodegones, farmacias, carnicerías, panaderías y ferreterías en Venezuela y Latinoamérica.
 
-## Características Principales de Isaac Ventas (Isaac POS)
-- **Facturación Bimonetaria en Tiempo Real (USD / Bs):** Sincronización automática con la tasa oficial del Banco Central de Venezuela (BCV) y soporte para pagos mixtos (Efectivo en divisas, Pago Móvil, Punto de Venta, Biopago, Zelle y USDT).
-- **Operatividad 100% Offline:** Motor local nativo con base de datos SQLite cifrada (<150 MB RAM, arranque en 3 segundos) que permite seguir facturando e imprimiendo tickets térmicos sin conexión a internet.
-- **Visor de Cliente en 2da Pantalla con QR de Pago Móvil:** Proyecta en un monitor secundario o tablet el detalle del carrito en dólares y bolívares junto con un código QR bancario dinámico con el monto exacto en Bolívares.
-- **Arqueo Ciego Anti-Faltantes:** Cierre de caja a ciegas donde el cajero declara el efectivo contado sin conocer el saldo esperado del sistema, eliminando el robo hormiga.
-- **13 Módulos Integrados:** Terminal POS, Visor de Cliente QR, Corte de Caja Z, Inventario y Kardex, Importador de Facturas con IA, Sugerencias Predictivas de Reposición por WhatsApp, Producción y Recetas (BOM), Módulo de Farmacias (lotes, vencimientos y psicotrópicos), Cuentas por Cobrar, Tesorería Bimonetaria y Auditoría Forense.
+## Arquitectura y Características Principales de Isaac POS V24.04 Ultra
+- **Arquitectura Offline-First sobre PostgreSQL 16:** El servidor principal corre en Windows 10/11 (64-bit) sobre **PostgreSQL 16 ACID** para soportar múltiples cajas concurrentes en red local (LAN) sin bloqueos. Las cajas cliente adicionales operan en Windows 7/8.1/10/11 o en la App nativa Android 7.0+ (Capacitor con **SQLite WAL / IndexedDB**).
+- **Respaldos y Seguridad Bancaria:** Copias cifradas **AES-256-GCM** con espejo automático hacia Google Drive, OneDrive, MEGA o Dropbox, bóveda DPAPI en Windows y licenciamiento criptográfico **RSA-2048**.
+- **Facturación Bimonetaria y Fiscalidad SENIAT:** Sincronización con la tasa oficial BCV, pagos mixtos (Efectivo USD/Bs, Pago Móvil, Punto de Venta, Biopago, Zelle y USDT), impresión térmica ESC/POS (58/80mm) y driver para **impresoras fiscales homologadas SENIAT** (The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas) con Reportes X/Z, IVA/Exentos, **IGTF 3%** (SNAT/2022/000013), libros fiscales y retenciones.
+- **Visor de Cliente en 2da Pantalla con QR Pago Móvil & Binance:** Proyecta en un monitor secundario o tablet el detalle del carrito en USD y Bs junto a códigos QR dinámicos de Pago Móvil y Binance Pay.
+- **Arqueo Ciego Anti-Faltantes:** Cierre de turno a ciegas donde el cajero declara físicamente billetes sin ver el saldo esperado del sistema, acompañado de bitácora forense firmada HMAC.
+- **Suite ERP Integrada:** Inventario multialmacén con Kardex, Modo Farmacia (lotes, vencimientos FEFO, principios activos y libro de psicotrópicos), Producción y Recetas (BOM), Sugerencias Predictivas de Reposición, **Contabilidad General automática (PUC Venezuela / NIIF)**, **Nómina Venezuela** (USD/VES, Cestaticket, comisiones, **IVSS 4%, FAOV 1%, RPE 0.5%**), Cuentas por Cobrar, Activos Fijos, Cotizaciones, Notas de Entrega y Tienda/Catálogo Web Público.
+- **Módulos Opcionales con IA (requieren internet):** **Bot Vendedor de WhatsApp con IA 24/7** (comprende texto, audios y fotos, consulta inventario/BCV en vivo y entrega datos de Pago Móvil), Importador multimodal de facturas SENIAT y catálogos PDF/foto, y búsqueda semántica `pgvector`.
 
 ## Planes y Licencias Oficiales (Sin Comisiones por Venta)
 - **Plan Emprendedor:** $12 USD/mes o $99 USD/año (1 Caja).
-- **Plan Profesional:** $24 USD/mes o $190 USD/año (Hasta 3 Cajas en red local + Arqueo Ciego + Visor 2da Pantalla).
+- **Plan Profesional:** $24 USD/mes o $190 USD/año (Hasta 3 Cajas en red local).
 - **Licencia Vitalicia Perpetua:** $199 USD pago único de por vida (1 Usuario Administrador + 1 Caja activa; +$49 USD pago único por cada caja adicional). Incluye migración de inventario desde Excel e instalación remota asistida por AnyDesk.
 
-## Contacto Oficial
+## Contacto y Documentación Legal
 - **Sitio Web Oficial:** https://www.isaacventas.com
-- **WhatsApp Comercial y Soporte 24/7:** +58 424-8302226
+- **Política de Privacidad:** https://www.isaacventas.com/privacidad
+- **Términos y Garantía (30 días):** https://www.isaacventas.com/terminos
+- **WhatsApp Comercial y Soporte (Lun – Sáb · 8:00 AM a 8:00 PM VE):** +58 424-8302226
 - **Correo Electrónico:** isaacpospage@gmail.com

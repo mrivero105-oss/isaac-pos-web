@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { InteractiveEngineeringBackground } from "@/components/InteractiveEngineeringBackground";
 import { ProductAndIndustryHub } from "@/components/ProductAndIndustryHub";
 import { TechAndSupportHub } from "@/components/TechAndSupportHub";
 import { Testimonials } from "@/components/Testimonials";
@@ -88,9 +87,6 @@ export default function Home() {
 
   return (
     <div className="flex-1 flex flex-col relative min-h-screen">
-      {/* Fondo Cinético de Ingeniería de Precisión */}
-      <InteractiveEngineeringBackground variant={theme} />
-
       {/* Barra de Navegación Fija */}
       <Header
         onOpenModal={handleOpenModal}

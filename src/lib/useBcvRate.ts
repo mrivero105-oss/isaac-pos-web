@@ -9,6 +9,7 @@ interface BcvCache {
   eur: number;
   date: string;
   source: string;
+  isFallback: boolean;
   timestamp: number;
 }
 
@@ -41,6 +42,7 @@ async function fetchBcvRateOnce(): Promise<BcvCache | null> {
             eur: json.data.eur || Number((json.data.rate * 1.085).toFixed(2)),
             date: json.data.date || new Date().toISOString(),
             source: json.data.source || "BCV Oficial",
+            isFallback: Boolean(json.data.isFallback),
             timestamp: Date.now(),
           };
           return clientBcvCache;
@@ -59,7 +61,9 @@ async function fetchBcvRateOnce(): Promise<BcvCache | null> {
 
 export function useBcvRate() {
   const [rate, setRate] = useState<number>(clientBcvCache ? clientBcvCache.rate : DEFAULT_RATE);
-  const [isLive, setIsLive] = useState<boolean>(Boolean(clientBcvCache));
+  const [isLive, setIsLive] = useState<boolean>(
+    Boolean(clientBcvCache && !clientBcvCache.isFallback)
+  );
   const [data, setData] = useState<BcvCache | null>(clientBcvCache);
 
   useEffect(() => {
@@ -68,7 +72,7 @@ export function useBcvRate() {
       if (isMounted && cached) {
         setRate(cached.rate);
         setData(cached);
-        setIsLive(true);
+        setIsLive(!cached.isFallback);
       }
     });
 
@@ -78,7 +82,7 @@ export function useBcvRate() {
         if (isMounted && cached) {
           setRate(cached.rate);
           setData(cached);
-          setIsLive(true);
+          setIsLive(!cached.isFallback);
         }
       });
     }, 180000);
