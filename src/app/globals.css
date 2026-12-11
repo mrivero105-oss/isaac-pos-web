@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0a1324;
+  --background: #f4f3ee;
+  --foreground: #0e1014;
   --card-bg: #ffffff;
-  --card-border: #e2e8f0;
+  --card-border: #dcdad0;
   color-scheme: light;
 }
 
 html.dark {
-  --background: #060c18;
-  --foreground: #f8fafc;
-  --card-bg: #0b1426;
-  --card-border: #1a2740;
+  --background: #0b0d11;
+  --foreground: #f4f3ee;
+  --card-bg: #12151c;
+  --card-border: #222631;
   color-scheme: dark;
 }
 
@@ -34,32 +34,32 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #eae8e0;
 }
 html.dark ::-webkit-scrollbar-track {
-  background: #060c18;
+  background: #0b0d11;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c2bfb3;
   border-radius: 9999px;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #1e3150;
+  background: #272c38;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #10439f;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #2f4b78;
+  background: #2563eb;
 }
 
 /* Selection */
 ::selection {
-  background-color: rgba(16, 67, 159, 0.14);
-  color: #071226;
+  background-color: rgba(16, 67, 159, 0.16);
+  color: #0e1014;
 }
 html.dark ::selection {
-  background-color: rgba(59, 130, 246, 0.26);
+  background-color: rgba(37, 99, 235, 0.32);
   color: #ffffff;
 }
 

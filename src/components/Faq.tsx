@@ -44,33 +44,33 @@ export const Faq: React.FC = () => {
   return (
     <section
       id="faq"
-      className="relative bg-[#f4f7fb] dark:bg-[#060c18] transition-colors duration-200"
+      className="relative bg-white dark:bg-[#12151c] transition-colors duration-200"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Columna Izquierda Editorial (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold">
-              05 / Consultas Frecuentes
+            <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#10439f] dark:text-blue-400 font-semibold">
+              Capítulo 09 · Consultas Frecuentes
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#071226] dark:text-white leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0e1014] dark:text-white leading-tight">
               Especificaciones operativas y dudas antes de implementar.
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-[#52555e] dark:text-slate-400 leading-relaxed">
               Respuestas directas sobre autonomía offline, periféricos compatibles, modalidades de licencia y migración.
             </p>
           </div>
 
-          {/* Columna Derecha Acordeón Limpio (8 cols) */}
-          <div className="lg:col-span-8 bg-white dark:bg-[#0b1426] rounded-xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-200/80 dark:divide-slate-800 px-6">
+          {/* Columna Derecha Acordeón Suizo 1px (8 cols) */}
+          <div className="lg:col-span-8 bg-[#f4f3ee] dark:bg-[#0b0d11] border border-[#dcdad0] dark:border-white/10 divide-y divide-[#dcdad0] dark:divide-white/10 px-6 sm:px-8">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div key={idx} className="py-4 sm:py-5">
+                <div key={idx} className="py-5">
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-[#071226] dark:text-slate-100 text-sm sm:text-base focus:outline-none cursor-pointer"
+                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-[#0e1014] dark:text-slate-100 text-sm sm:text-base focus:outline-none cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <span className="text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5">
@@ -78,7 +78,7 @@ export const Faq: React.FC = () => {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pt-3 pr-8 text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+                    <div className="pt-3 pr-8 text-[#52555e] dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
                       {item.a}
                     </div>
                   )}

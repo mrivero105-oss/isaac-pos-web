@@ -9,7 +9,7 @@ interface HardwareDevice {
   protocol: string;
   description: string;
   compatibility: string[];
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const HARDWARE_DEVICES: HardwareDevice[] = [
@@ -71,52 +71,52 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
 
 export const HardwareSection: React.FC = () => {
   return (
-    <div id="hardware" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="max-w-2xl mb-8">
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0e1014] dark:text-white tracking-tight mb-2">
           Compatibilidad abierta con periféricos estándar de la industria.
         </h3>
-        <p className="text-slate-300 text-sm leading-relaxed">
+        <p className="text-[#52555e] dark:text-slate-400 text-sm leading-relaxed">
           Opera con el equipamiento que ya posees sin ataduras a contratos de hardware propietario. Nuestro equipo calibra tus puertos durante la instalación remota.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#dcdad0] dark:border-white/10">
         {HARDWARE_DEVICES.map((dev, idx) => {
           const Icon = dev.icon;
           return (
             <div
               key={idx}
-              className="p-6 rounded-xl border border-white/10 bg-[#0b1931] flex flex-col justify-between"
+              className="p-6 border-r border-b border-[#dcdad0] dark:border-white/10 bg-[#f4f3ee]/45 dark:bg-[#0b0d11] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center text-blue-300">
+                  <div className="w-8 h-8 rounded-sm bg-white dark:bg-[#151820] border border-[#dcdad0] dark:border-white/15 flex items-center justify-center text-[#10439f] dark:text-blue-400">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase">
+                  <span className="text-[10px] font-mono text-[#52555e] dark:text-slate-400 uppercase">
                     {dev.category}
                   </span>
                 </div>
 
-                <h4 className="font-display text-base font-bold text-white mb-1">
+                <h4 className="font-display text-base font-bold text-[#0e1014] dark:text-white mb-1">
                   {dev.name}
                 </h4>
 
-                <span className="font-mono text-[11px] text-blue-300/80 block mb-3">
+                <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 block mb-3">
                   {dev.protocol}
                 </span>
 
-                <p className="text-slate-300 text-xs leading-relaxed mb-5">
+                <p className="text-[#52555e] dark:text-slate-300 text-xs leading-relaxed mb-5">
                   {dev.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+              <div className="pt-3 border-t border-[#dcdad0] dark:border-white/10 flex flex-wrap gap-1.5">
                 {dev.compatibility.map((c, cIdx) => (
                   <span
                     key={cIdx}
-                    className="text-[11px] bg-white/[0.04] text-slate-300 px-2 py-0.5 rounded border border-white/10"
+                    className="text-[11px] bg-white dark:bg-[#151820] text-[#0e1014] dark:text-slate-300 px-2 py-0.5 rounded-sm border border-[#dcdad0] dark:border-white/10"
                   >
                     {c}
                   </span>

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#060c18] text-[#071226] dark:text-slate-100">
+    <div className="min-h-screen bg-[#f4f3ee] dark:bg-[#0b0d11] text-[#0e1014] dark:text-[#f4f3ee]">
       {/* Cabecera Institucional */}
-      <header className="bg-[#071226] text-white border-b border-white/10">
+      <header className="bg-[#0e1014] text-white border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <Image

@@ -8,9 +8,7 @@ import {
   Scale,
   Wrench,
   Building2,
-  CheckCircle2,
   ArrowRight,
-  Store,
 } from "lucide-react";
 
 interface IndustrySolutionsProps {
@@ -21,7 +19,7 @@ interface IndustryItem {
   id: string;
   name: string;
   shortLabel: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
   badge: string;
   headline: string;
   painPointSolved: string;
@@ -64,7 +62,7 @@ const INDUSTRIES: IndustryItem[] = [
       "Filtro nativo de Modo Farmacia: control de Psicotrópicos / Récipe y alertas de vencimiento (< 60 días).",
       "Búsqueda instantánea por nombre comercial, código de barra, laboratorio o principio activo.",
       "Actualización masiva de costos desde facturas de droguerías con protección de margen en divisas.",
-      "Kardex auditable de entradas y salidas por lote y operador responsable.",
+      "Kardex auditable de entradas y salidas por lote FEFO y operador responsable.",
     ],
     image: "/real-system/v24_inventario_kardex.png",
     recommendedPlanKey: "pro_anual",
@@ -95,7 +93,7 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Ferreterías & Repuestos",
     icon: Wrench,
     badge: "CATÁLOGOS DE MILES DE SKUs",
-    headline: "Domina inventarios extensos e importa listas de precios de proveedores con lectura óptica OCR.",
+    headline: "Domina inventarios extensos e importa listas de precios de proveedores con visión IA.",
     painPointSolved:
       "Ahorra días enteros de transcribir facturas de proveedores a mano y evita vender por debajo del costo de reposición.",
     features: [
@@ -136,9 +134,9 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      {/* Selector de Sector Comercial */}
-      <div className="flex flex-wrap gap-2 pb-8 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      {/* Selector Horizontal 1px de Sector */}
+      <div className="flex flex-wrap border border-[#dcdad0] dark:border-white/10 bg-white dark:bg-[#12151c] divide-y sm:divide-y-0 sm:divide-x divide-[#dcdad0] dark:divide-white/10 mb-8">
         {INDUSTRIES.map((ind) => {
           const Icon = ind.icon;
           const isSelected = ind.id === selectedId;
@@ -147,14 +145,14 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
               key={ind.id}
               type="button"
               onClick={() => setSelectedId(ind.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
+              className={`flex-1 min-w-[170px] flex items-center gap-2 px-4 py-3 text-xs font-medium transition-colors cursor-pointer ${
                 isSelected
-                  ? "bg-[#071226] dark:bg-[#10439f] text-white border-[#071226] dark:border-[#10439f] font-semibold"
-                  : "bg-white dark:bg-[#0d182d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-[#10439f]/50 hover:text-[#071226] dark:hover:text-white"
+                  ? "bg-[#0e1014] dark:bg-[#10439f] text-white font-semibold"
+                  : "text-[#52555e] dark:text-slate-400 hover:bg-[#eae8e0]/60 dark:hover:bg-white/5 hover:text-[#0e1014] dark:hover:text-white"
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
-              <span>{ind.shortLabel}</span>
+              <span className="truncate">{ind.shortLabel}</span>
             </button>
           );
         })}
@@ -167,22 +165,22 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
             {activeIndustry.badge}
           </div>
 
-          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#071226] dark:text-white leading-snug">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-[#0e1014] dark:text-white leading-snug">
             {activeIndustry.headline}
           </h3>
 
-          <div className="p-4 rounded-lg bg-[#f4f7fb] dark:bg-[#0d182d] border border-slate-200/90 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#10439f] dark:text-blue-300 font-semibold block mb-1">
+          <div className="p-4 bg-white dark:bg-[#12151c] border border-[#dcdad0] dark:border-white/10 text-xs text-[#52555e] dark:text-slate-300 leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold block mb-1">
               Desafío operativo resuelto
             </span>
             {activeIndustry.painPointSolved}
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
+          <div className="border-t border-[#dcdad0] dark:border-white/10 divide-y divide-[#dcdad0] dark:divide-white/10">
             {activeIndustry.features.map((feat, idx) => (
               <div
                 key={idx}
-                className="py-2.5 flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                className="py-3 flex items-start gap-3 text-xs sm:text-sm text-[#0e1014] dark:text-slate-200"
               >
                 <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 font-semibold pt-0.5 shrink-0">
                   0{idx + 1}
@@ -192,12 +190,12 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
             ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#dcdad0] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase text-slate-400 dark:text-slate-500 block">
+              <span className="text-[10px] font-mono uppercase text-[#52555e] dark:text-slate-400 block">
                 Licenciamiento sugerido
               </span>
-              <span className="text-xs font-semibold text-[#071226] dark:text-white">
+              <span className="text-xs font-semibold text-[#0e1014] dark:text-white">
                 {activeIndustry.recommendedPlanLabel}
               </span>
             </div>
@@ -205,7 +203,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
             <button
               type="button"
               onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
-              className="px-4 py-2.5 rounded-md bg-[#10439f] hover:bg-[#0c3582] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="px-4 py-2.5 rounded-sm bg-[#10439f] hover:bg-[#0c3582] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
             >
               <span>Solicitar configuración</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -214,18 +212,12 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
         </div>
 
         <div className="lg:col-span-7">
-          <div className="bg-[#071226] rounded-xl border border-slate-300 dark:border-slate-800 p-1.5 shadow-[0_24px_55px_-16px_rgba(7,18,38,0.18)] overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-white/10 text-[11px] font-mono text-slate-400">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-white/20 inline-block" />
-                <span className="ml-1.5 text-slate-200">{activeIndustry.name}</span>
-              </div>
-              <span className="text-[10px] text-slate-400">PostgreSQL 16 · BCV</span>
+          <div className="bg-[#0e1014] rounded-md border border-[#232732] overflow-hidden shadow-[0_24px_50px_-20px_rgba(14,16,20,0.3)]">
+            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 text-[11px] font-mono text-slate-300">
+              <span>{activeIndustry.name}</span>
+              <span className="text-[10px] text-blue-300">PostgreSQL 16 · BCV</span>
             </div>
-
-            <div className="rounded-b-lg overflow-hidden bg-[#071226]">
+            <div className="bg-[#090b0e]">
               <Image
                 src={`${activeIndustry.image}?v=20261117`}
                 alt={activeIndustry.name}

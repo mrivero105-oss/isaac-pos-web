@@ -295,19 +295,19 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#040914]/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-[#0b1426] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-[#071226] dark:text-slate-100 scrollbar-thin">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#090b0e]/80 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-[#12151c] border border-[#dcdad0] dark:border-white/15 rounded-md max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-[#0e1014] dark:text-[#f4f3ee] scrollbar-thin">
         {/* Botón de Cerrar */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors z-10 cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors z-10 cursor-pointer"
           aria-label="Cerrar ventana"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Encabezado Corporativo Azul Marino del Modal */}
-        <div className="p-6 sm:px-7 sm:py-6 bg-[#071226] text-white border-b border-white/10">
+        {/* Encabezado Carbón Mate del Modal */}
+        <div className="p-6 sm:px-7 sm:py-6 bg-[#0e1014] text-white border-b border-white/10">
           <div className="flex items-center gap-2 text-blue-300 text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
             <Lock className="w-3.5 h-3.5" />
             <span>Atención Comercial y Activación Oficial</span>

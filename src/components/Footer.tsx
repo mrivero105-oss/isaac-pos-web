@@ -8,8 +8,8 @@ import { trackGoogleAdsEvent } from "@/lib/gtag";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 bg-[#050d1d] border-t border-white/10 text-slate-400 text-xs">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+    <footer className="relative z-10 bg-[#0e1014] border-t border-white/10 text-slate-400 text-xs">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Columna Institucional (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
@@ -22,10 +22,10 @@ export const Footer: React.FC = () => {
               className="w-[190px] sm:w-[210px] h-auto object-contain"
             />
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Plataforma corporativa de punto de venta, control de inventario y facturación bimonetaria a tasa oficial BCV para comercios en Venezuela y Latinoamérica.
+              Sistema empresarial de punto de venta, fiscalidad SENIAT, inventario y ERP sobre PostgreSQL 16 local para comercios en Venezuela y Latinoamérica.
             </p>
             <div className="text-[11px] font-mono text-slate-500">
-              Versión Oficial V24.04 · PostgreSQL 16 Local · Cifrado AES-256
+              Edición Oficial V24.04 · PostgreSQL 16 ACID · AES-256-GCM
             </div>
           </div>
 
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5">
               <li>
                 <a href="#sistema-real" className="hover:text-white transition-colors">
-                  Plataforma POS + ERP
+                  Visor QR &amp; Capítulos
                 </a>
               </li>
               <li>
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
           {/* Infraestructura (2 cols) */}
           <div className="lg:col-span-2">
             <h4 className="text-white font-semibold text-xs uppercase font-mono tracking-wider mb-4">
-              Infraestructura
+              Ingeniería
             </h4>
             <ul className="space-y-2.5">
               <li>
@@ -76,12 +76,12 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="#edicion-ultra" className="hover:text-white transition-colors">
-                  Motor Offline
+                  PostgreSQL 16
                 </a>
               </li>
               <li>
                 <a href="#hardware" className="hover:text-white transition-colors">
-                  Periféricos & Balanzas
+                  Fiscales &amp; Balanzas
                 </a>
               </li>
               <li>
