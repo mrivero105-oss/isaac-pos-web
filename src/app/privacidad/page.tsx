@@ -14,16 +14,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#f4f3ee] dark:bg-[#0b0d11] text-[#0e1014] dark:text-[#f4f3ee]">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#070a10] text-[#0b0f17] dark:text-slate-100">
       {/* Cabecera Institucional */}
-      <header className="bg-[#0e1014] text-white border-b border-white/10">
+      <header className="bg-[#070a10] text-white border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <Image
-              src="/isaac-logo-horizontal-dark.webp"
+              src="/isaac-logo-horizontal-dark.png"
               alt="Isaac POS"
-              width={796}
-              height={259}
+              width={787}
+              height={256}
               unoptimized
               className="h-8 w-auto object-contain"
             />

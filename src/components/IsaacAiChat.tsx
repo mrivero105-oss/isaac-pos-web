@@ -254,13 +254,13 @@ Puedo orientarte con precisión sobre:
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-[#090b0e]/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-[#12151c] border border-[#dcdad0] dark:border-white/15 rounded-md w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-[#0e1014] dark:text-white transition-colors duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-[#070a10]/75 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-[#0b0f17] dark:text-white transition-colors duration-300">
         
-        {/* Cabecera Ejecutiva Carbón Mate */}
-        <div className="bg-[#0e1014] p-4 border-b border-white/10 flex items-center justify-between text-white">
+        {/* Cabecera Ejecutiva Carbón Profundo */}
+        <div className="bg-[#070a10] p-4 border-b border-slate-800 flex items-center justify-between text-white">
           <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-sm bg-white border border-white/20 p-0.5 flex items-center justify-center shrink-0">
+            <div className="relative w-9 h-9 rounded-xl bg-white border border-white/20 p-0.5 flex items-center justify-center shrink-0">
               <Image
                 src="/icon-192x192.png"
                 alt="Isaac POS"
@@ -268,7 +268,7 @@ Puedo orientarte con precisión sobre:
                 height={36}
                 className="w-full h-full object-contain"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#0e1014]"></span>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#070a10]"></span>
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -304,14 +304,14 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Franja Sobria de Contacto Directo */}
-        <div className="bg-[#f4f3ee] dark:bg-[#0b0d11] border-b border-[#dcdad0] dark:border-white/10 px-4 py-2 flex items-center justify-between text-xs text-[#0e1014] dark:text-slate-300">
+        <div className="bg-[#f8fafc] dark:bg-[#070a10] border-b border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-[#0b0f17] dark:text-slate-300">
           <span className="truncate pr-2">¿Deseas atención con un especialista comercial?</span>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "ai_chat_header" })}
-            className="text-[11px] font-semibold text-white bg-[#10439f] hover:bg-[#0c3582] px-2.5 py-1 rounded-sm shrink-0 flex items-center gap-1 transition-colors"
+            className="text-[11px] font-semibold text-white bg-[#10439f] hover:bg-blue-600 px-3 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-colors"
           >
             <span>WhatsApp</span>
             <Share2 className="w-3 h-3" />
@@ -319,7 +319,7 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Lista de Mensajes con Scroll */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-white dark:bg-[#12151c]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-white dark:bg-slate-900">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -328,10 +328,10 @@ Puedo orientarte con precisión sobre:
               }`}
             >
               <div
-                className={`max-w-[88%] rounded-sm p-3.5 leading-relaxed ${
+                className={`max-w-[88%] rounded-xl p-3.5 leading-relaxed ${
                   msg.sender === "user"
                     ? "bg-[#10439f] text-white"
-                    : "bg-[#f4f3ee] dark:bg-[#0b0d11] border border-[#dcdad0] dark:border-white/10 text-[#0e1014] dark:text-slate-200"
+                    : "bg-[#f8fafc] dark:bg-[#070a10] border border-slate-200 dark:border-slate-800 text-[#0b0f17] dark:text-slate-200"
                 }`}
               >
                 {/* Formateo limpio de Markdown (negritas, viñetas y enlaces) */}

@@ -7,7 +7,9 @@ interface RoiCalculatorProps {
   onOpenModal: (plan?: string) => void;
 }
 
-export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => {
+export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
+  onOpenModal,
+}) => {
   const [dailyTickets, setDailyTickets] = useState(120);
   const [terminalsCount, setTerminalsCount] = useState(2);
   const [avgTicketPrice, setAvgTicketPrice] = useState(15);
@@ -30,29 +32,33 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
   const recommendedPlanKey = terminalsCount === 1 ? "vitalicia" : "pro_anual";
 
   return (
-    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="max-w-2xl mb-8">
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0e1014] dark:text-white tracking-tight mb-2">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b0f17] dark:text-white tracking-tight mb-2">
           Modelado financiero de amortización y control de mermas.
         </h3>
-        <p className="text-[#52555e] dark:text-slate-400 text-sm leading-relaxed">
-          Ajusta el volumen transaccional de tu establecimiento para estimar las horas operativas recuperadas y la reducción de descuadres de caja.
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+          Ajusta el volumen transaccional de tu establecimiento para estimar las
+          horas operativas recuperadas y la reducción de descuadres de caja.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#dcdad0] dark:border-white/10 divide-y lg:divide-y-0 lg:divide-x divide-[#dcdad0] dark:divide-white/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Parámetros Operativos (7 cols) */}
-        <div className="lg:col-span-7 bg-[#f4f3ee] dark:bg-[#0b0d11] p-6 sm:p-8 space-y-6">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold pb-3 border-b border-[#dcdad0] dark:border-white/10">
+        <div className="lg:col-span-7 rounded-2xl bg-[#f8fafc] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold pb-3 border-b border-slate-200 dark:border-slate-800">
             Variables operativas del comercio
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label htmlFor="roi-daily-tickets" className="text-xs font-medium text-[#0e1014] dark:text-slate-200">
+              <label
+                htmlFor="roi-daily-tickets"
+                className="text-xs font-semibold text-[#0b0f17] dark:text-slate-200"
+              >
                 Transacciones diarias por caja
               </label>
-              <span className="font-mono text-[#0e1014] dark:text-white font-semibold text-xs bg-white dark:bg-[#151820] px-2.5 py-1 rounded-sm border border-[#dcdad0] dark:border-white/10 tabular-nums">
+              <span className="font-mono text-[#0b0f17] dark:text-white font-semibold text-xs bg-white dark:bg-slate-800 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 tabular-nums">
                 {dailyTickets} tickets / día
               </span>
             </div>
@@ -65,17 +71,21 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               step="10"
               value={dailyTickets}
               onChange={(e) => setDailyTickets(Number(e.target.value))}
-              className="w-full accent-[#10439f] h-1.5 bg-[#dcdad0] dark:bg-white/15 rounded-lg cursor-pointer"
+              className="w-full accent-[#10439f] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label htmlFor="roi-terminals-count" className="text-xs font-medium text-[#0e1014] dark:text-slate-200">
+              <label
+                htmlFor="roi-terminals-count"
+                className="text-xs font-semibold text-[#0b0f17] dark:text-slate-200"
+              >
                 Terminales activas
               </label>
-              <span className="font-mono text-[#0e1014] dark:text-white font-semibold text-xs bg-white dark:bg-[#151820] px-2.5 py-1 rounded-sm border border-[#dcdad0] dark:border-white/10 tabular-nums">
-                {terminalsCount} {terminalsCount === 1 ? "terminal" : "terminales"}
+              <span className="font-mono text-[#0b0f17] dark:text-white font-semibold text-xs bg-white dark:bg-slate-800 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 tabular-nums">
+                {terminalsCount}{" "}
+                {terminalsCount === 1 ? "terminal" : "terminales"}
               </span>
             </div>
             <input
@@ -87,16 +97,19 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               step="1"
               value={terminalsCount}
               onChange={(e) => setTerminalsCount(Number(e.target.value))}
-              className="w-full accent-[#10439f] h-1.5 bg-[#dcdad0] dark:bg-white/15 rounded-lg cursor-pointer"
+              className="w-full accent-[#10439f] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label htmlFor="roi-avg-ticket" className="text-xs font-medium text-[#0e1014] dark:text-slate-200">
+              <label
+                htmlFor="roi-avg-ticket"
+                className="text-xs font-semibold text-[#0b0f17] dark:text-slate-200"
+              >
                 Ticket promedio ($ USD)
               </label>
-              <span className="font-mono text-[#0e1014] dark:text-white font-semibold text-xs bg-white dark:bg-[#151820] px-2.5 py-1 rounded-sm border border-[#dcdad0] dark:border-white/10 tabular-nums">
+              <span className="font-mono text-[#0b0f17] dark:text-white font-semibold text-xs bg-white dark:bg-slate-800 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 tabular-nums">
                 ${avgTicketPrice} USD
               </span>
             </div>
@@ -109,26 +122,28 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               step="1"
               value={avgTicketPrice}
               onChange={(e) => setAvgTicketPrice(Number(e.target.value))}
-              className="w-full accent-[#10439f] h-1.5 bg-[#dcdad0] dark:bg-white/15 rounded-lg cursor-pointer"
+              className="w-full accent-[#10439f] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
           </div>
 
-          <p className="pt-3 border-t border-[#dcdad0] dark:border-white/10 text-[11px] text-[#52555e] dark:text-slate-400">
-            Proyección calculada sobre un índice conservador de 1.8% en prevención de faltantes de efectivo y ahorro de tiempo en conversión cambiaria.
+          <p className="pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+            Proyección calculada sobre un índice conservador de 1.8% en
+            prevención de faltantes de efectivo y ahorro de tiempo en conversión
+            cambiaria.
           </p>
         </div>
 
         {/* Estado de Resultados Proyectado (5 cols) */}
-        <div className="lg:col-span-5 bg-[#0e1014] text-white p-6 sm:p-8 font-mono text-xs flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-2xl bg-[#070a10] text-white border border-slate-800 p-6 sm:p-8 font-mono text-xs flex flex-col justify-between shadow-lg">
           <div>
-            <div className="pb-4 border-b border-white/10 flex items-center justify-between">
+            <div className="pb-4 border-b border-slate-800 flex items-center justify-between">
               <span className="font-semibold text-white uppercase tracking-wider">
                 Resumen de Impacto Mensual
               </span>
               <span className="text-[11px] text-blue-400">USD</span>
             </div>
 
-            <div className="py-4 space-y-2.5 border-b border-white/10 text-[11px]">
+            <div className="py-4 space-y-2.5 border-b border-slate-800 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-slate-400">Volumen mensual estimado</span>
                 <span className="font-semibold text-slate-100 tabular-nums">
@@ -136,7 +151,9 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Facturación bruta proyectada</span>
+                <span className="text-slate-400">
+                  Facturación bruta proyectada
+                </span>
                 <span className="font-semibold text-slate-100 tabular-nums">
                   ${monthlyRevenue.toLocaleString()}
                 </span>
@@ -149,15 +166,19 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
               </div>
             </div>
 
-            <div className="py-4 space-y-2 border-b border-white/10">
+            <div className="py-4 space-y-2 border-b border-slate-800">
               <div className="flex justify-between items-baseline">
-                <span className="text-slate-300">Fugas y mermas prevenidas</span>
-                <span className="text-base font-semibold text-white tabular-nums">
+                <span className="text-slate-300">
+                  Fugas y mermas prevenidas
+                </span>
+                <span className="text-base font-semibold text-emerald-400 tabular-nums">
                   +${recoveredMoneyPerMonth.toLocaleString()} / mes
                 </span>
               </div>
               <div className="flex justify-between items-baseline text-[11px]">
-                <span className="text-slate-400">Amortización Licencia (${lifetimeInvestment})</span>
+                <span className="text-slate-400">
+                  Amortización Licencia (${lifetimeInvestment})
+                </span>
                 <span className="font-semibold text-blue-400">
                   {paybackLabel}
                 </span>
@@ -168,7 +189,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenModal }) => 
           <button
             type="button"
             onClick={() => onOpenModal(recommendedPlanKey)}
-            className="mt-6 w-full py-3 px-4 rounded-sm bg-[#10439f] hover:bg-[#0c3582] text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="mt-6 w-full py-3.5 px-4 rounded-xl bg-[#10439f] hover:bg-blue-600 text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <span>
               {terminalsCount === 1

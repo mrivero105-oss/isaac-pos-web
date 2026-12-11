@@ -583,10 +583,10 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
         {/* Marca Oficial Izquierda */}
         <div className="flex items-center gap-3">
           <Image
-            src={isLight ? "/isaac-logo-horizontal.webp" : "/isaac-logo-horizontal-dark.webp"}
+            src={isLight ? "/isaac-logo-horizontal.png" : "/isaac-logo-horizontal-dark.png"}
             alt="Isaac POS • Sistema de Facturación"
-            width={124}
-            height={40}
+            width={787}
+            height={256}
             unoptimized
             className="h-9 w-auto object-contain select-none"
           />

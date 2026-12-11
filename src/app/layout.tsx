@@ -115,7 +115,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#f4f3ee",
+  themeColor: "#ffffff",
 };
 
 const jsonLd = {
@@ -255,7 +255,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-[#f4f3ee] dark:bg-[#0b0d11] text-[#0e1014] dark:text-[#f4f3ee] selection:bg-[#10439f]/15 dark:selection:bg-[#2563eb]/30 transition-colors duration-200`}>
+      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-white dark:bg-[#070a10] text-[#0b0f17] dark:text-slate-100 selection:bg-[#10439f]/15 dark:selection:bg-[#2563eb]/30 transition-colors duration-200`}>
         <GoogleAdsTag />
         {children}
         <Analytics />

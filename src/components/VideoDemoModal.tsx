@@ -398,10 +398,10 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
             <div className="bg-[#0b101b] px-4 py-2 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs select-none">
               <div className="flex items-center gap-2.5">
                 <Image
-                  src="/isaac-logo-horizontal-dark.webp"
+                  src="/isaac-logo-horizontal-dark.png"
                   alt="Isaac POS • Sistema de Facturación"
-                  width={112}
-                  height={36}
+                  width={787}
+                  height={256}
                   unoptimized
                   className="h-8 w-auto object-contain"
                 />
@@ -863,13 +863,14 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
                     )}
                   </div>
 
-                  {/* Captura Real del Módulo de Arqueo V24.04 */}
+                  {/* Captura Real del Centro de Monitoreo y Control de Cajas V24.04 */}
                   <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
                     <Image
-                      src="/real-system/v24_control_caja_arqueo.png"
-                      alt="Control de Caja y Arqueo Ciego Real V24.04"
+                      src="/real-system/v24_monitoreo_cajas_remoto.png"
+                      alt="Torre de Control de Cajas y Auditoría V24.04"
                       width={1024}
-                      height={585}
+                      height={551}
+                      unoptimized
                       className="w-full h-auto object-cover"
                     />
                   </div>

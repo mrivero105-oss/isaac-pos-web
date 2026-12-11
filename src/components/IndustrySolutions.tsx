@@ -9,7 +9,9 @@ import {
   Wrench,
   Building2,
   ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
+import { LiveBlindAuditPanel } from "@/components/LiveHardwareShowcase";
 
 interface IndustrySolutionsProps {
   onOpenModal: (plan?: string) => void;
@@ -24,7 +26,8 @@ interface IndustryItem {
   headline: string;
   painPointSolved: string;
   features: string[];
-  image: string;
+  image?: string;
+  useLiveAudit?: boolean;
   recommendedPlanKey: string;
   recommendedPlanLabel: string;
 }
@@ -36,7 +39,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Minimarkets & Bodegones",
     icon: ShoppingBasket,
     badge: "ALTA ROTACIÓN EN CAJA",
-    headline: "Despacha colas en horas pico con cobro mixto y QR de Pago Móvil en 2da pantalla.",
+    headline:
+      "Despacha colas en horas pico con cobro mixto y QR de Pago Móvil en 2da pantalla.",
     painPointSolved:
       "Elimina las colas por sacar cuentas con calculadora cuando el cliente paga una parte en billetes de dólar, otra en bolívares y el resto por Pago Móvil.",
     features: [
@@ -55,7 +59,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Farmacias & Salud",
     icon: Pill,
     badge: "MODO FARMACIA INTEGRADO",
-    headline: "Control estricto de fechas de vencimiento, psicotrópicos y búsqueda por principio activo.",
+    headline:
+      "Control estricto de fechas de vencimiento, psicotrópicos y búsqueda por principio activo.",
     painPointSolved:
       "Evita pérdidas por medicamentos vencidos en estantería y permite que el farmaceuta encuentre sustitutos por componente activo en segundos.",
     features: [
@@ -74,7 +79,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Carnicerías & Charcuterías",
     icon: Scale,
     badge: "PESAJE ELECTRÓNICO EN VIVO",
-    headline: "Conexión directa con tu balanza digital para cobrar por gramos o kilos sin errores de tipeo.",
+    headline:
+      "Conexión directa con tu balanza digital para cobrar por gramos o kilos sin errores de tipeo.",
     painPointSolved:
       "Impide que el empleado digite mal el peso o el precio por kilo de quesos, embutidos y cortes de carne, protegiendo cada gramo de mercancía.",
     features: [
@@ -83,7 +89,7 @@ const INDUSTRIES: IndustryItem[] = [
       "Control de mermas, desposte y recetas de producción (BOM) con rebaja automática de insumos.",
       "Arqueo Ciego de caja por denominación de billetes ($1, $5, $10, $20, $50, $100) al cambio de turno.",
     ],
-    image: "/real-system/v24_control_caja_arqueo.png",
+    useLiveAudit: true,
     recommendedPlanKey: "vitalicia",
     recommendedPlanLabel: "Licencia Vitalicia ($199 Pago Único)",
   },
@@ -93,7 +99,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Ferreterías & Repuestos",
     icon: Wrench,
     badge: "CATÁLOGOS DE MILES DE SKUs",
-    headline: "Domina inventarios extensos e importa listas de precios de proveedores con visión IA.",
+    headline:
+      "Domina inventarios extensos e importa listas de precios de proveedores con visión IA.",
     painPointSolved:
       "Ahorra días enteros de transcribir facturas de proveedores a mano y evita vender por debajo del costo de reposición.",
     features: [
@@ -112,7 +119,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: "Multi-Caja & Sucursales",
     icon: Building2,
     badge: "GESTIÓN CENTRALIZADA",
-    headline: "Supervisa múltiples cajas y sucursales con auditoría forense inmutable en tiempo real.",
+    headline:
+      "Supervisa múltiples cajas y sucursales con auditoría forense inmutable en tiempo real.",
     painPointSolved:
       "Te da control absoluto de tus tiendas aunque no estés físicamente en el local, auditando cada descuento, anulación o apertura de gaveta.",
     features: [
@@ -127,16 +135,18 @@ const INDUSTRIES: IndustryItem[] = [
   },
 ];
 
-export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModal }) => {
+export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
+  onOpenModal,
+}) => {
   const [selectedId, setSelectedId] = useState<string>("minimarket");
 
   const activeIndustry =
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
 
   return (
-    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      {/* Selector Horizontal 1px de Sector */}
-      <div className="flex flex-wrap border border-[#dcdad0] dark:border-white/10 bg-white dark:bg-[#12151c] divide-y sm:divide-y-0 sm:divide-x divide-[#dcdad0] dark:divide-white/10 mb-8">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      {/* Selector Horizontal en Pills */}
+      <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs mb-8">
         {INDUSTRIES.map((ind) => {
           const Icon = ind.icon;
           const isSelected = ind.id === selectedId;
@@ -145,10 +155,10 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
               key={ind.id}
               type="button"
               onClick={() => setSelectedId(ind.id)}
-              className={`flex-1 min-w-[170px] flex items-center gap-2 px-4 py-3 text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex-1 min-w-[165px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#0e1014] dark:bg-[#10439f] text-white font-semibold"
-                  : "text-[#52555e] dark:text-slate-400 hover:bg-[#eae8e0]/60 dark:hover:bg-white/5 hover:text-[#0e1014] dark:hover:text-white"
+                  ? "bg-[#0b0f17] dark:bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#0b0f17] dark:hover:text-white"
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -159,43 +169,41 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
       </div>
 
       {/* Ficha Ejecutiva del Sector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-5 space-y-5">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
+          <div className="inline-flex px-2.5 py-1 rounded-full bg-[#10439f]/10 dark:bg-blue-500/15 text-[10px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
             {activeIndustry.badge}
           </div>
 
-          <h3 className="font-display text-2xl font-bold tracking-tight text-[#0e1014] dark:text-white leading-snug">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-[#0b0f17] dark:text-white leading-snug">
             {activeIndustry.headline}
           </h3>
 
-          <div className="p-4 bg-white dark:bg-[#12151c] border border-[#dcdad0] dark:border-white/10 text-xs text-[#52555e] dark:text-slate-300 leading-relaxed">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed shadow-xs">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold block mb-1">
               Desafío operativo resuelto
             </span>
             {activeIndustry.painPointSolved}
           </div>
 
-          <div className="border-t border-[#dcdad0] dark:border-white/10 divide-y divide-[#dcdad0] dark:divide-white/10">
+          <div className="space-y-2.5 pt-2">
             {activeIndustry.features.map((feat, idx) => (
               <div
                 key={idx}
-                className="py-3 flex items-start gap-3 text-xs sm:text-sm text-[#0e1014] dark:text-slate-200"
+                className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
               >
-                <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 font-semibold pt-0.5 shrink-0">
-                  0{idx + 1}
-                </span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <span>{feat}</span>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-[#dcdad0] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#52555e] dark:text-slate-400 block">
+              <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 block">
                 Licenciamiento sugerido
               </span>
-              <span className="text-xs font-semibold text-[#0e1014] dark:text-white">
+              <span className="text-xs font-semibold text-[#0b0f17] dark:text-white">
                 {activeIndustry.recommendedPlanLabel}
               </span>
             </div>
@@ -203,7 +211,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
             <button
               type="button"
               onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
-              className="px-4 py-2.5 rounded-sm bg-[#10439f] hover:bg-[#0c3582] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#10439f] hover:bg-[#0d3784] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer shrink-0"
             >
               <span>Solicitar configuración</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -212,22 +220,28 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onOpenModa
         </div>
 
         <div className="lg:col-span-7">
-          <div className="bg-[#0e1014] rounded-md border border-[#232732] overflow-hidden shadow-[0_24px_50px_-20px_rgba(14,16,20,0.3)]">
-            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 text-[11px] font-mono text-slate-300">
-              <span>{activeIndustry.name}</span>
-              <span className="text-[10px] text-blue-300">PostgreSQL 16 · BCV</span>
+          {activeIndustry.useLiveAudit ? (
+            <LiveBlindAuditPanel />
+          ) : (
+            <div className="rounded-2xl bg-[#0b0f17] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_24px_50px_-20px_rgba(11,15,23,0.22)]">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-[11px] font-mono text-slate-300">
+                <span>{activeIndustry.name}</span>
+                <span className="text-[10px] text-blue-400">
+                  PostgreSQL 16 · BCV
+                </span>
+              </div>
+              <div className="bg-[#070a10]">
+                <Image
+                  src={`${activeIndustry.image}?v=20261117`}
+                  alt={activeIndustry.name}
+                  width={1024}
+                  height={551}
+                  unoptimized
+                  className="w-full h-auto block"
+                />
+              </div>
             </div>
-            <div className="bg-[#090b0e]">
-              <Image
-                src={`${activeIndustry.image}?v=20261117`}
-                alt={activeIndustry.name}
-                width={1024}
-                height={551}
-                unoptimized
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

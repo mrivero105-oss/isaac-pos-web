@@ -84,7 +84,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ className })
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="p-2.5 rounded-sm bg-[#10439f] hover:bg-[#0c3582] text-white border border-[#2563eb]/40 shadow-lg transition-colors flex items-center justify-center cursor-pointer"
+        className="p-3 rounded-xl bg-[#10439f] hover:bg-blue-600 text-white border border-blue-500/40 shadow-lg transition-colors flex items-center justify-center cursor-pointer"
         aria-label="Contactar por WhatsApp"
         title="Contacto comercial WhatsApp"
       >

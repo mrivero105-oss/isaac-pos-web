@@ -61,52 +61,46 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   const navItems = [
-    { id: "sistema-real", label: "Capítulos", href: "#sistema-real" },
+    { id: "sistema-real", label: "Plataforma", href: "#sistema-real" },
     { id: "simulador", label: "Terminal en Vivo", href: "#simulador" },
     { id: "precios", label: "Licencias", href: "#precios" },
-    { id: "tecnologia", label: "Ingeniería", href: "#tecnologia" },
+    { id: "tecnologia", label: "Infraestructura", href: "#tecnologia" },
     { id: "testimonios", label: "Clientes", href: "#testimonios" },
-    { id: "faq", label: "FAQ", href: "#faq" },
+    { id: "faq", label: "Preguntas", href: "#faq" },
   ];
 
   const isDark = theme === "dark";
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-xl border-b transition-all duration-200 ${
         isDark
           ? scrolled
-            ? "bg-[#0b0d11]/95 border-white/15 text-[#f4f3ee]"
-            : "bg-[#0b0d11]/85 border-white/10 text-[#f4f3ee]"
+            ? "bg-[#070a10]/92 border-slate-800/90 text-slate-100 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
+            : "bg-[#070a10]/80 border-slate-800/60 text-slate-100"
           : scrolled
-          ? "bg-[#f4f3ee]/95 border-[#dcdad0] text-[#0e1014]"
-          : "bg-[#f4f3ee]/85 border-[#dcdad0]/80 text-[#0e1014]"
+          ? "bg-white/92 border-slate-200/90 text-[#0b0f17] shadow-[0_8px_30px_-12px_rgba(11,15,23,0.08)]"
+          : "bg-white/85 border-slate-200/70 text-[#0b0f17]"
       }`}
     >
       <div className="max-w-[1280px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Marca Institucional + Navegación Editorial */}
+        {/* Marca + Navegación Principal */}
         <div className="flex items-center gap-6 min-w-0">
           <a href="#" className="flex items-center shrink-0">
             <Image
               src={
                 isDark
-                  ? "/isaac-logo-horizontal-dark.webp"
-                  : "/isaac-logo-horizontal.webp"
+                  ? "/isaac-logo-horizontal-dark.png"
+                  : "/isaac-logo-horizontal.png"
               }
               alt="Isaac POS"
-              width={796}
-              height={259}
+              width={787}
+              height={256}
               priority
               unoptimized
-              className="h-8 sm:h-9 w-auto object-contain select-none"
+              className="h-8 sm:h-9 w-auto object-contain"
             />
           </a>
-
-          <div
-            className={`hidden lg:block h-5 w-px shrink-0 ${
-              isDark ? "bg-white/15" : "bg-[#dcdad0]"
-            }`}
-          />
 
           <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
@@ -115,14 +109,14 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-sm text-xs transition-colors whitespace-nowrap ${
-                    isDark
-                      ? isActive
-                        ? "font-semibold text-white bg-white/10"
-                        : "font-medium text-slate-400 hover:text-white"
-                      : isActive
-                      ? "font-semibold text-[#10439f] bg-[#ffffff] border border-[#dcdad0]"
-                      : "font-medium text-[#52555e] hover:text-[#0e1014]"
+                  className={`px-3 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
+                    isActive
+                      ? isDark
+                        ? "bg-white/10 text-white"
+                        : "bg-slate-100 text-[#10439f] font-semibold"
+                      : isDark
+                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      : "text-slate-600 hover:text-[#0b0f17] hover:bg-slate-100/70"
                   }`}
                 >
                   {item.label}
@@ -132,35 +126,24 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         </div>
 
-        {/* Instrumento BCV + Tema + Acción Zafiro */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Acciones Derecha */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <div
-            className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-sm border text-xs font-mono ${
+            title="Paridad oficial BCV sincronizada en tiempo real"
+            className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border text-[11px] font-mono tracking-wider tabular-nums ${
               isDark
-                ? "bg-[#12151c] border-white/15 text-slate-200"
-                : "bg-white border-[#dcdad0] text-[#0e1014]"
+                ? "border-slate-800 bg-slate-900/80 text-slate-300"
+                : "border-slate-200 bg-slate-50 text-slate-700"
             }`}
-            title={
-              isBcvLive
-                ? "Referencia cambiaria oficial Banco Central de Venezuela (en vivo)"
-                : "Referencia BCV estimada (respaldo temporal sin conexión con el proveedor)"
-            }
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                isBcvLive ? "bg-emerald-500" : "bg-amber-400"
+              className={`w-1.5 h-1.5 rounded-full ${
+                isBcvLive ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
               }`}
             />
-            <span
-              className={`text-[10px] uppercase tracking-widest ${
-                isDark ? "text-slate-400" : "text-[#52555e]"
-              }`}
-            >
-              {isBcvLive ? "BCV" : "BCV Ref."}
-            </span>
-            <span className={isDark ? "text-white/20" : "text-[#dcdad0]"}>|</span>
-            <span className="font-semibold tabular-nums">
-              {bcvRate ? `Bs. ${bcvRate.toFixed(2)}` : "—"}
+            <span className="uppercase opacity-70">BCV</span>
+            <span className="font-semibold text-[#0b0f17] dark:text-white">
+              Bs. {bcvRate.toFixed(2)}
             </span>
           </div>
 
@@ -168,38 +151,46 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className={`w-8 h-8 rounded-sm border flex items-center justify-center transition-colors cursor-pointer ${
-                isDark
-                  ? "border-white/15 bg-[#12151c] hover:bg-white/10 text-slate-200"
-                  : "border-[#dcdad0] bg-white hover:bg-[#eae8e0] text-[#0e1014]"
-              }`}
-              title={isDark ? "Cambiar a edición Marfil" : "Cambiar a edición Carbón"}
               aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+                isDark
+                  ? "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white hover:border-slate-700"
+                  : "border-slate-200 bg-white text-slate-600 hover:text-[#0b0f17] hover:bg-slate-50"
+              }`}
             >
-              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           )}
 
           <button
             type="button"
-            onClick={() => onOpenModal("demo_gratis")}
-            className="px-3.5 sm:px-4 py-2 rounded-sm bg-[#10439f] hover:bg-[#0c3582] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            onClick={() => {
+              trackGoogleAdsEvent("conversion_demo_request", {
+                source: "header_cta",
+              });
+              onOpenModal("demo_gratis");
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold text-white bg-[#10439f] hover:bg-[#0d3784] dark:bg-blue-600 dark:hover:bg-blue-500 shadow-sm shadow-[#10439f]/20 transition-all whitespace-nowrap"
           >
             <span>Solicitar Demo</span>
-            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden p-1.5 rounded-sm border transition-colors cursor-pointer ${
-              isDark
-                ? "border-white/15 text-slate-200 hover:bg-white/10"
-                : "border-[#dcdad0] bg-white text-[#0e1014] hover:bg-[#eae8e0]"
-            }`}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Abrir menú"
+            className={`lg:hidden w-9 h-9 rounded-xl border flex items-center justify-center ${
+              isDark
+                ? "border-slate-800 text-slate-200 bg-slate-900/70"
+                : "border-slate-200 text-[#0b0f17] bg-white"
+            }`}
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
           </button>
         </div>
       </div>
@@ -207,75 +198,41 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Menú Móvil */}
       {mobileMenuOpen && (
         <div
-          className={`lg:hidden border-t px-4 py-4 ${
+          className={`lg:hidden border-t px-4 py-4 space-y-1.5 ${
             isDark
-              ? "bg-[#0b0d11] border-white/15 text-[#f4f3ee]"
-              : "bg-[#f4f3ee] border-[#dcdad0] text-[#0e1014]"
+              ? "bg-[#070a10] border-slate-800 text-slate-100"
+              : "bg-white border-slate-200 text-[#0b0f17]"
           }`}
         >
-          <div className="flex flex-col gap-1 text-sm">
-            {bcvRate && (
-              <div
-                className={`flex items-center justify-between px-3 py-2 mb-2 rounded-sm border text-xs font-mono ${
-                  isDark
-                    ? "bg-[#12151c] border-white/15 text-slate-200"
-                    : "bg-white border-[#dcdad0] text-[#0e1014]"
-                }`}
-              >
-                <span className={isDark ? "text-slate-400" : "text-[#52555e]"}>
-                  Referencia Oficial BCV
-                </span>
-                <span className="font-semibold tabular-nums">Bs. {bcvRate.toFixed(2)}</span>
-              </div>
-            )}
-
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`py-2 px-3 rounded-sm font-medium transition-colors ${
-                  isDark
-                    ? "text-slate-200 hover:bg-white/10"
-                    : "text-[#0e1014] hover:bg-white"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-
-            <div
-              className={`pt-3 mt-2 border-t grid grid-cols-2 gap-2 ${
-                isDark ? "border-white/10" : "border-[#dcdad0]"
-              }`}
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenModal("demo_gratis");
-                }}
-                className="py-2.5 px-3 rounded-sm bg-[#10439f] text-white font-semibold text-xs text-center cursor-pointer"
-              >
-                Solicitar Demo
-              </button>
-              <a
-                href="https://wa.me/584248302226?text=Hola%2C%20solicito%20informaci%C3%B3n%20corporativa%20sobre%20Isaac%20POS."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  trackGoogleAdsEvent("click_whatsapp", { location: "header_mobile" });
-                }}
-                className={`py-2.5 px-3 rounded-sm border font-medium text-xs text-center ${
-                  isDark
-                    ? "border-white/20 text-slate-200"
-                    : "border-[#dcdad0] bg-white text-[#0e1014]"
+              {item.label}
+            </a>
+          ))}
+          <div className="pt-3 flex items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isBcvLive ? "bg-emerald-500" : "bg-amber-500"
                 }`}
-              >
-                WhatsApp Directo
-              </a>
+              />
+              <span>BCV: Bs. {bcvRate.toFixed(2)}</span>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenModal("demo_gratis");
+              }}
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#10439f] dark:bg-blue-600"
+            >
+              Solicitar Demo
+            </button>
           </div>
         </div>
       )}
