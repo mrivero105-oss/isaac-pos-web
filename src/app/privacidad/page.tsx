@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#ea580c] mb-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Documentación Legal · Isaac Ventas</span>
           </div>
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
           </h1>
           <p className="text-sm text-zinc-400 mt-2">
             Última actualización: Diciembre 2026 · Portal oficial{" "}
-            <span className="font-mono text-[#fb923c]">isaacventas.com</span>
+            <span className="font-mono text-[#60a5fa]">isaacventas.com</span>
           </p>
         </div>
       </header>

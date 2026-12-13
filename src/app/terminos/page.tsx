@@ -38,7 +38,7 @@ export default function TermsPage() {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#ea580c] mb-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] mb-3">
             <FileCheck2 className="w-3.5 h-3.5" />
             <span>Documentación Contractual · Isaac Ventas</span>
           </div>
@@ -47,7 +47,7 @@ export default function TermsPage() {
           </h1>
           <p className="text-sm text-zinc-400 mt-2">
             Última actualización: Diciembre 2026 · Software{" "}
-            <span className="font-mono text-[#fb923c]">Isaac POS V24.04 Ultra</span>
+            <span className="font-mono text-[#60a5fa]">Isaac POS V24.04 Ultra</span>
           </p>
         </div>
       </header>

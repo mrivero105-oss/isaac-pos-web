@@ -16,7 +16,7 @@ export const FloatingAiRobot: React.FC<FloatingAiRobotProps> = ({ onOpenAiChat }
         aria-label="Consultar con Asesor Técnico de Isaac POS"
         title="Asistencia técnica inmediata"
       >
-        <MessageSquare className="w-3.5 h-3.5 text-[#ea580c] shrink-0" />
+        <MessageSquare className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
         <span className="hidden sm:inline text-xs font-medium tracking-tight">
           Asistencia
         </span>

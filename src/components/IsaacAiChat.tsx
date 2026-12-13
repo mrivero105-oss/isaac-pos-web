@@ -311,7 +311,7 @@ Puedo orientarte con precisión sobre:
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "ai_chat_header" })}
-            className="text-[11px] font-semibold text-white bg-[#ea580c] hover:bg-[#c2410c] px-3 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-colors"
+            className="text-[11px] font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] px-3 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-colors"
           >
             <span>WhatsApp</span>
             <Share2 className="w-3 h-3" />
@@ -330,7 +330,7 @@ Puedo orientarte con precisión sobre:
               <div
                 className={`max-w-[88%] rounded-xl p-3.5 leading-relaxed ${
                   msg.sender === "user"
-                    ? "bg-[#ea580c] text-white"
+                    ? "bg-[#2563eb] text-white"
                     : "bg-[#1c1e22] border border-white/10 text-zinc-200"
                 }`}
               >
@@ -378,10 +378,10 @@ Puedo orientarte con precisión sobre:
                           handleSend(sug);
                         }
                       }}
-                      className="px-2.5 py-1 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 hover:border-[#ea580c] text-[11px] text-zinc-200 hover:text-white transition-all flex items-center gap-1 group text-left shadow-sm"
+                      className="px-2.5 py-1 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 hover:border-[#2563eb] text-[11px] text-zinc-200 hover:text-white transition-all flex items-center gap-1 group text-left shadow-sm"
                     >
                       <span>{sug}</span>
-                      <ArrowRight className="w-3 h-3 text-[#ea580c] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3 h-3 text-[#60a5fa] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </button>
                   ))}
                 </div>
@@ -390,7 +390,7 @@ Puedo orientarte con precisión sobre:
           ))}
 
           {isLoading && (
-            <div className="flex items-center gap-2 text-xs text-[#fb923c] bg-[#1c1e22] p-3 rounded-2xl rounded-tl-none max-w-[70%] border border-white/10">
+            <div className="flex items-center gap-2 text-xs text-[#60a5fa] bg-[#1c1e22] p-3 rounded-2xl rounded-tl-none max-w-[70%] border border-white/10">
               <Loader2 className="w-4 h-4 animate-spin shrink-0" />
               <span>Analizando y preparando respuesta...</span>
             </div>
@@ -414,12 +414,12 @@ Puedo orientarte con precisión sobre:
               onChange={(e) => setInput(e.target.value)}
               placeholder="Pregúntale a nuestro asesor (ej. ¿Qué balanzas soporta?)..."
               disabled={isLoading}
-              className="flex-1 bg-[#111214] border border-white/15 rounded-2xl px-4 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ea580c] transition-colors shadow-sm"
+              className="flex-1 bg-[#111214] border border-white/15 rounded-2xl px-4 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#2563eb] transition-colors shadow-sm"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="p-3 rounded-2xl bg-[#ea580c] hover:bg-[#c2410c] disabled:opacity-40 text-white font-bold transition-all shadow-md shadow-orange-950/40 shrink-0 cursor-pointer"
+              className="p-3 rounded-2xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-40 text-white font-bold transition-all shadow-md shadow-blue-950/40 shrink-0 cursor-pointer"
               aria-label="Enviar pregunta"
             >
               <Send className="w-4 h-4" />

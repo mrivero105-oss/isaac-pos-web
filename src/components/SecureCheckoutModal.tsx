@@ -308,7 +308,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
         {/* Encabezado Carbon Pro del Modal */}
         <div className="p-6 sm:px-7 sm:py-6 bg-[#111214] text-white border-b border-white/10">
-          <div className="flex items-center gap-2 text-[#ea580c] text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
+          <div className="flex items-center gap-2 text-[#60a5fa] text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
             <Lock className="w-3.5 h-3.5" />
             <span>Atención Comercial y Activación Oficial</span>
           </div>
@@ -635,7 +635,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setExtraBoxes((prev) => Math.min(8, prev + 1))}
-                            className="w-8 h-8 rounded-lg bg-[#ea580c] text-white font-black text-sm hover:bg-[#c2410c] cursor-pointer"
+                            className="w-8 h-8 rounded-lg bg-[#2563eb] text-white font-black text-sm hover:bg-[#1d4ed8] cursor-pointer"
                             aria-label="Sumar caja adicional"
                           >
                             +
@@ -815,7 +815,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                         type="button"
                         onClick={handleGenerateCheckoutOrder}
                         disabled={isGeneratingOrder}
-                        className="w-full py-4 px-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-sm sm:text-base shadow-lg shadow-orange-950/50 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50"
+                        className="w-full py-4 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-black text-sm sm:text-base shadow-lg shadow-blue-950/50 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50"
                       >
                         {isGeneratingOrder ? (
                           <>
@@ -979,7 +979,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-sm shadow-lg shadow-orange-950/50 flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2 cursor-pointer"
+                    className="w-full py-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-black text-sm shadow-lg shadow-blue-950/50 flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2 cursor-pointer"
                   >
                     {isLoading ? (
                       <>

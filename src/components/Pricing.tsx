@@ -203,7 +203,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         {/* Cabecera de Licenciamiento */}
         <div className="pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
               06 // Licenciamiento Corporativo
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
@@ -222,7 +222,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => setBillingCycle("monthly")}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-[#ea580c] text-white shadow-sm"
+                  ? "bg-[#2563eb] text-white shadow-sm"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -233,7 +233,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => setBillingCycle("yearly")}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 billingCycle === "yearly"
-                  ? "bg-[#ea580c] text-white shadow-sm"
+                  ? "bg-[#2563eb] text-white shadow-sm"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -277,19 +277,19 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
 
               <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>1 terminal activa en Windows o Android</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Facturación dual USD / Bs. a tasa BCV</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Operación 100% offline e impresión ESC/POS</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Catálogo ilimitado y reportes de corte X/Z</span>
                 </div>
               </div>
@@ -302,20 +302,20 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   billingCycle === "yearly" ? "basico_anual" : "basico_mensual"
                 )
               }
-              className="mt-8 w-full py-3 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#ea580c] hover:text-[#ea580c] text-white font-semibold text-xs transition-all cursor-pointer"
+              className="mt-8 w-full py-3 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#2563eb] hover:text-[#60a5fa] text-white font-semibold text-xs transition-all cursor-pointer"
             >
               Seleccionar Emprendedor
             </button>
           </div>
 
           {/* Plan 2: Profesional (Protagonista Cobre) */}
-          <div className="rounded-2xl bg-[#181a1e] text-white border-2 border-[#ea580c]/70 p-7 sm:p-8 flex flex-col justify-between relative shadow-2xl shadow-orange-950/25">
+          <div className="rounded-2xl bg-[#181a1e] text-white border-2 border-[#2563eb]/70 p-7 sm:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-950/25">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
                 <h3 className="font-display text-lg font-bold text-white">
                   Plan Profesional
                 </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#fb923c] bg-[#ea580c]/15 border border-[#ea580c]/40 px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] bg-[#2563eb]/15 border border-[#2563eb]/40 px-2.5 py-1 rounded-full font-semibold">
                   Hasta 3 Cajas
                 </span>
               </div>
@@ -329,7 +329,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                     USD / mes
                   </span>
                 </div>
-                <div className="text-xs text-[#fb923c] mt-1.5 font-mono">
+                <div className="text-xs text-[#60a5fa] mt-1.5 font-mono">
                   {billingCycle === "yearly"
                     ? "Facturado anualmente ($190 USD/año)"
                     : "Suscripción corporativa multi-terminal"}
@@ -338,19 +338,19 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
 
               <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Hasta 3 cajas en red local + balanzas serial/USB</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Protocolo de Arqueo Ciego anti-faltantes</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Visor secundario con QR dinámico de Pago Móvil</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Inventario multialmacén + despliegue AnyDesk</span>
                 </div>
               </div>
@@ -363,7 +363,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   billingCycle === "yearly" ? "pro_anual" : "pro_mensual"
                 )
               }
-              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-950/50 transition-all cursor-pointer"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/50 transition-all cursor-pointer"
             >
               <span>Seleccionar Profesional</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -398,25 +398,25 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
 
               <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     1 Administrador + 1 Caja perpetua (+$49/caja extra)
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     Suite POS + ERP completa (Fiscal SENIAT, Arqueo, QR, BI)
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     Base de datos PostgreSQL 16 local bajo custodia propia
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>Puesta en marcha AnyDesk y migración desde Excel</span>
                 </div>
               </div>
@@ -436,7 +436,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400">
             <span className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#ea580c] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#60a5fa] shrink-0" />
               <span>
                 <strong className="text-white font-semibold">
                   Garantía comercial de 30 días:
@@ -454,7 +454,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           <button
             type="button"
             onClick={() => setShowMatrix(!showMatrix)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1c1e22] border border-white/10 text-xs font-semibold text-[#fb923c] hover:border-[#ea580c]/50 cursor-pointer self-start md:self-auto shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1c1e22] border border-white/10 text-xs font-semibold text-[#60a5fa] hover:border-[#2563eb]/50 cursor-pointer self-start md:self-auto shrink-0 transition-colors"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>
@@ -480,7 +480,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                     <th className="py-3.5 px-5 w-1/5 text-center text-white">
                       Emprendedor
                     </th>
-                    <th className="py-3.5 px-5 w-1/5 text-center text-[#fb923c] bg-[#ea580c]/10">
+                    <th className="py-3.5 px-5 w-1/5 text-center text-[#60a5fa] bg-[#2563eb]/10">
                       Profesional
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-white">
@@ -507,7 +507,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                           <td className="py-3 px-5 text-center text-zinc-400">
                             {typeof feat.emprendedor === "boolean" ? (
                               feat.emprendedor ? (
-                                <Check className="w-3.5 h-3.5 text-[#ea580c] mx-auto" />
+                                <Check className="w-3.5 h-3.5 text-[#60a5fa] mx-auto" />
                               ) : (
                                 <XIcon className="w-3.5 h-3.5 text-zinc-700 mx-auto" />
                               )
@@ -517,10 +517,10 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                               </span>
                             )}
                           </td>
-                          <td className="py-3 px-5 text-center text-white bg-[#ea580c]/5 font-medium">
+                          <td className="py-3 px-5 text-center text-white bg-[#2563eb]/5 font-medium">
                             {typeof feat.profesional === "boolean" ? (
                               feat.profesional ? (
-                                <Check className="w-3.5 h-3.5 text-[#ea580c] mx-auto" />
+                                <Check className="w-3.5 h-3.5 text-[#60a5fa] mx-auto" />
                               ) : (
                                 <XIcon className="w-3.5 h-3.5 text-zinc-700 mx-auto" />
                               )
@@ -555,7 +555,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               <button
                 type="button"
                 onClick={() => onOpenModal("demo_gratis")}
-                className="px-4 py-2 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold cursor-pointer transition-colors"
               >
                 Consultar proyecto corporativo
               </button>

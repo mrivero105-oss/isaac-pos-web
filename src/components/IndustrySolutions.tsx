@@ -157,7 +157,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
               onClick={() => setSelectedId(ind.id)}
               className={`flex-1 min-w-[165px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#ea580c] text-white shadow-sm"
+                  ? "bg-[#2563eb] text-white shadow-sm"
                   : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -171,7 +171,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
       {/* Ficha Ejecutiva del Sector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-5 space-y-5">
-          <div className="inline-flex px-2.5 py-1 rounded-full bg-[#ea580c]/15 border border-[#ea580c]/30 text-[10px] font-mono uppercase tracking-wider text-[#fb923c] font-semibold">
+          <div className="inline-flex px-2.5 py-1 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/30 text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold">
             {activeIndustry.badge}
           </div>
 
@@ -180,7 +180,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
           </h3>
 
           <div className="p-4 rounded-xl bg-[#1c1e22] border border-white/10 text-xs text-zinc-300 leading-relaxed">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#ea580c] font-semibold block mb-1">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#60a5fa] font-semibold block mb-1">
               Desafío operativo resuelto
             </span>
             {activeIndustry.painPointSolved}
@@ -211,7 +211,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
-              className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-950/40 transition-all cursor-pointer shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/40 transition-all cursor-pointer shrink-0"
             >
               <span>Solicitar configuración</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -226,7 +226,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
             <div className="rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl">
               <div className="flex items-center justify-between px-4 py-2.5 bg-[#16181c] border-b border-white/10 text-[11px] font-mono text-zinc-300">
                 <span>{activeIndustry.name}</span>
-                <span className="text-[10px] text-[#ea580c]">
+                <span className="text-[10px] text-[#60a5fa]">
                   PostgreSQL 16 · BCV
                 </span>
               </div>

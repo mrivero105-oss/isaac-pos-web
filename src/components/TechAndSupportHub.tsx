@@ -99,7 +99,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
       {/* Cabecera */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8">
         <div className="max-w-3xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
             07 // Ingeniería, Hardware &amp; Retorno
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
@@ -122,7 +122,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
                   onClick={() => setActiveTab(t.id)}
                   className={`flex-1 px-4 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#ea580c] text-white font-bold shadow-sm"
+                      ? "bg-[#2563eb] text-white font-bold shadow-sm"
                       : "text-zinc-400 hover:bg-white/5 hover:text-white font-medium"
                   }`}
                 >

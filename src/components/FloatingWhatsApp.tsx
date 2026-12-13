@@ -68,12 +68,12 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ className })
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={3}
-              className="w-full bg-[#111214] border border-white/15 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#ea580c] resize-none font-sans"
+              className="w-full bg-[#111214] border border-white/15 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#2563eb] resize-none font-sans"
             />
 
             <button
               onClick={handleSend}
-              className="w-full py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Enviar por WhatsApp</span>
@@ -84,7 +84,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ className })
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="p-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white border border-[#fb923c]/30 shadow-xl shadow-orange-950/50 transition-colors flex items-center justify-center cursor-pointer"
+        className="p-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white border border-[#60a5fa]/30 shadow-xl shadow-blue-950/50 transition-colors flex items-center justify-center cursor-pointer"
         aria-label="Contactar por WhatsApp"
         title="Contacto comercial WhatsApp"
       >

@@ -9,7 +9,7 @@ import { useBcvRate } from "@/lib/useBcvRate";
  * Matriz SVG nítida estilo código QR real (siempre vectorial 4K sin pixelación)
  */
 const VectorQrCode: React.FC<{ variant?: "pagomovil" | "binance" }> = ({ variant = "pagomovil" }) => {
-  const accent = variant === "binance" ? "#d97706" : "#ea580c";
+  const accent = variant === "binance" ? "#d97706" : "#2563eb";
   return (
     <svg
       viewBox="0 0 120 120"
@@ -105,7 +105,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
             onClick={() => setMode("qr")}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               mode === "qr"
-                ? "bg-[#ea580c] text-white font-semibold"
+                ? "bg-[#2563eb] text-white font-semibold"
                 : "text-zinc-300 hover:text-white"
             }`}
           >
@@ -116,7 +116,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
             onClick={() => setMode("binance")}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               mode === "binance"
-                ? "bg-[#ea580c] text-white font-semibold"
+                ? "bg-[#2563eb] text-white font-semibold"
                 : "text-zinc-300 hover:text-white"
             }`}
           >
@@ -127,7 +127,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
             onClick={() => setMode("idle")}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               mode === "idle"
-                ? "bg-[#ea580c] text-white font-semibold"
+                ? "bg-[#2563eb] text-white font-semibold"
                 : "text-zinc-300 hover:text-white"
             }`}
           >
@@ -152,7 +152,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
 
           <div className="space-y-1.5">
             <h4 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Bienvenido a <span className="text-[#ea580c]">Comercial Demo C.A.</span>
+              Bienvenido a <span className="text-[#60a5fa]">Comercial Demo C.A.</span>
             </h4>
             <p className="text-xs sm:text-sm text-zinc-400">
               Pase sus artículos por caja. Todos los montos se calculan automáticamente a tasa oficial BCV.
@@ -180,7 +180,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
               <div className="text-[10px] font-mono uppercase text-zinc-400">
                 Estado de Caja
               </div>
-              <div className="text-xs font-semibold text-[#ea580c] mt-1.5 flex items-center gap-1.5">
+              <div className="text-xs font-semibold text-[#60a5fa] mt-1.5 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 Disponible para atenderle
               </div>
@@ -204,7 +204,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
                   return (
                     <div key={idx} className="py-3 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-7 h-7 rounded-lg bg-[#ea580c]/15 text-[#ea580c] border border-[#ea580c]/30 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-[#2563eb]/15 text-[#60a5fa] border border-[#2563eb]/30 font-mono text-xs font-bold flex items-center justify-center shrink-0">
                           {item.qty}x
                         </span>
                         <div className="min-w-0">
@@ -248,14 +248,14 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
                 <span className="text-2xl sm:text-3xl font-bold font-mono text-white tabular-nums">
                   ${totalUsd.toFixed(2)}
                 </span>
-                <span className="text-sm sm:text-base font-bold font-mono text-[#ea580c] tabular-nums">
+                <span className="text-sm sm:text-base font-bold font-mono text-[#60a5fa] tabular-nums">
                   Bs. {totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#1c1e22] rounded-xl border border-[#ea580c]/30 p-4 sm:p-5 flex-1 flex flex-col items-center justify-center text-center">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#ea580c] uppercase tracking-wider mb-3">
+            <div className="bg-[#1c1e22] rounded-xl border border-[#2563eb]/30 p-4 sm:p-5 flex-1 flex flex-col items-center justify-center text-center">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#60a5fa] uppercase tracking-wider mb-3">
                 {mode === "binance" ? <QrCode className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
                 <span>{mode === "binance" ? "Binance Pay · USDT" : "Pago Móvil · Escanea y Paga"}</span>
               </div>
@@ -286,7 +286,7 @@ export const LiveCustomerDisplayPanel: React.FC<{ initialTab?: "qr" | "idle" }> 
                       <span className="text-zinc-500">RIF Comercio:</span>
                       <span className="font-semibold">J-40192837-1</span>
                     </div>
-                    <div className="flex justify-between text-[#ea580c] font-bold pt-0.5">
+                    <div className="flex justify-between text-[#60a5fa] font-bold pt-0.5">
                       <span>Monto en Bs:</span>
                       <span>Bs. {totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
@@ -333,10 +333,10 @@ export const LiveBlindAuditPanel: React.FC = () => {
     <div className="rounded-2xl bg-[#181a1e] border border-white/10 shadow-2xl overflow-hidden text-white">
       <div className="px-5 py-3.5 bg-[#111214] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-mono">
-          <Lock className="w-3.5 h-3.5 text-[#ea580c]" />
+          <Lock className="w-3.5 h-3.5 text-[#60a5fa]" />
           <span className="font-semibold">Control de Caja · Declaración Ciega de Turno</span>
         </div>
-        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ea580c]/15 border border-[#ea580c]/30 text-[#fb923c]">
+        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#60a5fa]">
           Saldo teórico oculto al cajero
         </span>
       </div>
@@ -387,7 +387,7 @@ export const LiveBlindAuditPanel: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => adjustBill(denom, 1)}
-                    className="w-6 h-6 rounded-md bg-[#ea580c] hover:bg-[#c2410c] text-xs font-bold cursor-pointer"
+                    className="w-6 h-6 rounded-md bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-bold cursor-pointer"
                     aria-label={`Sumar billete de $${denom}`}
                   >
                     +
@@ -410,14 +410,14 @@ export const LiveBlindAuditPanel: React.FC = () => {
                 setClosed(false);
                 setBsCash(Math.max(0, Number(e.target.value) || 0));
               }}
-              className="w-32 px-3 py-1.5 rounded-lg bg-[#1c1e22] border border-white/15 text-right font-mono text-xs font-bold text-white focus:outline-none focus:border-[#ea580c]"
+              className="w-32 px-3 py-1.5 rounded-lg bg-[#1c1e22] border border-white/15 text-right font-mono text-xs font-bold text-white focus:outline-none focus:border-[#2563eb]"
             />
           </div>
         </div>
 
         {/* Resumen del Arqueo (5 cols) */}
         <div className="lg:col-span-5 p-5 rounded-xl bg-[#111214] border border-white/10 space-y-4 font-mono">
-          <div className="text-[11px] uppercase tracking-wider text-[#ea580c] font-semibold">
+          <div className="text-[11px] uppercase tracking-wider text-[#60a5fa] font-semibold">
             Acta de Arqueo · Caja 1
           </div>
 
@@ -456,7 +456,7 @@ export const LiveBlindAuditPanel: React.FC = () => {
             </div>
           ) : (
             <div className="p-3 rounded-lg bg-white/[0.03] border border-white/10 text-[11px] text-zinc-400 flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
               <span>
                 Prueba cambiar los billetes y presiona cerrar turno para ver la auditoría instantánea.
               </span>
@@ -466,7 +466,7 @@ export const LiveBlindAuditPanel: React.FC = () => {
           <button
             type="button"
             onClick={() => setClosed(true)}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-sans font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-sans font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer"
           >
             {closed ? "Corte Z Sellado ✓" : "Sellar Declaración y Generar Corte Z"}
           </button>

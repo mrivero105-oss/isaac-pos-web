@@ -352,7 +352,7 @@ export const RealSystemShowcase: React.FC = () => {
               onClick={() => handlePillarChange(pillar.id)}
               className={`px-4 py-3 rounded-xl text-xs font-mono text-left transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#ea580c] text-white font-bold shadow-sm"
+                  ? "bg-[#2563eb] text-white font-bold shadow-sm"
                   : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -376,7 +376,7 @@ export const RealSystemShowcase: React.FC = () => {
                 onClick={() => setActiveSubModuleId(sub.id)}
                 className={`w-full px-3.5 py-3 rounded-xl text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${
                   isSubSelected
-                    ? "bg-[#1c1e22] text-[#ea580c] font-semibold border border-[#ea580c]/35"
+                    ? "bg-[#1c1e22] text-[#60a5fa] font-semibold border border-[#2563eb]/35"
                     : "text-zinc-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -396,7 +396,7 @@ export const RealSystemShowcase: React.FC = () => {
         <div className="lg:col-span-9 p-6 sm:p-8 bg-[#1c1e22]">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-5 space-y-4">
-              <div className="inline-flex px-2.5 py-1 rounded-full bg-[#ea580c]/15 border border-[#ea580c]/30 text-[10px] font-mono uppercase tracking-[0.14em] text-[#fb923c] font-semibold">
+              <div className="inline-flex px-2.5 py-1 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/30 text-[10px] font-mono uppercase tracking-[0.14em] text-[#60a5fa] font-semibold">
                 {activeSubModule.badge}
               </div>
               <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
@@ -433,7 +433,7 @@ export const RealSystemShowcase: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsZoomed(true)}
-                      className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#ea580c] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#60a5fa] transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" />
                       <span>Ampliar 1:1</span>
@@ -463,7 +463,7 @@ export const RealSystemShowcase: React.FC = () => {
       <div className="mt-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div className="max-w-2xl">
-            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#ea580c] font-semibold mb-1">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] font-semibold mb-1">
               Capacidades ERP, Fiscales &amp; Automatización en el Núcleo V24.04
             </div>
             <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -480,11 +480,11 @@ export const RealSystemShowcase: React.FC = () => {
           {ERP_CAPABILITIES.map((cap) => (
             <div
               key={cap.code}
-              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22]/85 hover:border-[#ea580c]/40 transition-colors flex flex-col justify-between"
+              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22]/85 hover:border-[#2563eb]/40 transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#ea580c] font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold">
                     {cap.tag}
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500">

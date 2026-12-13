@@ -113,11 +113,11 @@ export const HardwareSection: React.FC = () => {
           return (
             <div
               key={idx}
-              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22] hover:border-[#ea580c]/40 transition-colors flex flex-col justify-between"
+              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22] hover:border-[#2563eb]/40 transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#111214] border border-white/10 flex items-center justify-center text-[#ea580c]">
+                  <div className="w-10 h-10 rounded-xl bg-[#111214] border border-white/10 flex items-center justify-center text-[#60a5fa]">
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-[10px] font-mono text-zinc-400 uppercase font-medium">
@@ -129,7 +129,7 @@ export const HardwareSection: React.FC = () => {
                   {dev.name}
                 </h4>
 
-                <span className="font-mono text-[11px] text-[#fb923c] block mb-3 font-medium">
+                <span className="font-mono text-[11px] text-[#60a5fa] block mb-3 font-medium">
                   {dev.protocol}
                 </span>
 

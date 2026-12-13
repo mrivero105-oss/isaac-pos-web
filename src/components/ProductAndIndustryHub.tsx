@@ -91,7 +91,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7 space-y-3">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
                 01 // Transparencia en el Mostrador
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
@@ -115,7 +115,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                       onClick={() => setVisorMode(item.id)}
                       className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         selected
-                          ? "bg-[#ea580c] text-white shadow-sm"
+                          ? "bg-[#2563eb] text-white shadow-sm"
                           : "text-zinc-400 hover:text-white"
                       }`}
                     >
@@ -146,7 +146,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
-              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
+              <div className="text-[11px] font-mono uppercase text-[#60a5fa] font-semibold mb-1.5">
                 01 · Cero dictado de datos
               </div>
               <p className="text-xs sm:text-sm text-zinc-300">
@@ -155,7 +155,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
               </p>
             </div>
             <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
-              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
+              <div className="text-[11px] font-mono uppercase text-[#60a5fa] font-semibold mb-1.5">
                 02 · Socket.IO en tiempo real
               </div>
               <p className="text-xs sm:text-sm text-zinc-300">
@@ -164,7 +164,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
               </p>
             </div>
             <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
-              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
+              <div className="text-[11px] font-mono uppercase text-[#60a5fa] font-semibold mb-1.5">
                 03 · Pago Móvil &amp; Binance
               </div>
               <p className="text-xs sm:text-sm text-zinc-300">
@@ -181,7 +181,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7 space-y-3">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
                 02 // Blindaje de Tesorería
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
@@ -202,7 +202,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                       onClick={() => setControlView(view.id)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                         selected
-                          ? "bg-[#ea580c] border-[#ea580c] text-white shadow-sm"
+                          ? "bg-[#2563eb] border-[#2563eb] text-white shadow-sm"
                           : "bg-[#1c1e22] border-white/10 text-zinc-400 hover:text-white"
                       }`}
                     >
@@ -241,7 +241,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                   <span className="text-white font-semibold">
                     {activeControl.label}
                   </span>
-                  <span className="text-[#ea580c] uppercase">
+                  <span className="text-[#60a5fa] uppercase">
                     {activeControl.tag}
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                   </div>
                   <div className="lg:col-span-4 space-y-4">
                     <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-4 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-[#ea580c]">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#60a5fa]">
                         {controlView === "monitoreo" ? (
                           <Activity className="w-4 h-4" />
                         ) : (
@@ -283,8 +283,8 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                         ))}
                       </ul>
                     </div>
-                    <div className="rounded-xl bg-[#ea580c]/10 border border-[#ea580c]/30 p-3.5 flex items-center gap-2.5 text-xs text-zinc-200">
-                      <ShieldCheck className="w-4 h-4 text-[#ea580c] shrink-0" />
+                    <div className="rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/30 p-3.5 flex items-center gap-2.5 text-xs text-zinc-200">
+                      <ShieldCheck className="w-4 h-4 text-[#60a5fa] shrink-0" />
                       <span>
                         Cada evento se firma localmente en PostgreSQL 16 sin
                         depender de internet.
@@ -302,7 +302,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
       <div className="bg-[#16181c] border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
               03 // Arquitectura Completa POS + ERP
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
@@ -320,7 +320,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
       {/* CAPÍTULO 04: SOLUCIONES VERTICALES POR SECTOR COMERCIAL */}
       <div id="rubros" className="bg-[#111214] border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-6 border-b border-white/10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
             04 // Despliegue por Rubro Comercial
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">

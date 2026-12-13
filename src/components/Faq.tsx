@@ -50,7 +50,7 @@ export const Faq: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Columna Izquierda (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
               09 // Consultas Frecuentes
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
@@ -74,7 +74,7 @@ export const Faq: React.FC = () => {
                     className="w-full text-left flex items-start justify-between gap-4 font-semibold text-white text-sm sm:text-base focus:outline-none cursor-pointer"
                   >
                     <span>{item.q}</span>
-                    <span className="text-[#ea580c] shrink-0 mt-0.5">
+                    <span className="text-[#60a5fa] shrink-0 mt-0.5">
                       {isOpen ? (
                         <Minus className="w-4 h-4" />
                       ) : (

@@ -61,7 +61,7 @@ export const HumanSupportSection: React.FC = () => {
             className="rounded-2xl p-6 bg-[#1c1e22] border border-white/10 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#ea580c] font-semibold mb-4">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#60a5fa] font-semibold mb-4">
                 <span>FASE {item.step}</span>
                 <span className="text-zinc-400 font-normal">
                   {item.scope}
@@ -75,7 +75,7 @@ export const HumanSupportSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-[#fb923c] font-medium">
+            <div className="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-[#60a5fa] font-medium">
               {item.deliverable}
             </div>
           </div>
@@ -83,9 +83,9 @@ export const HumanSupportSection: React.FC = () => {
       </div>
 
       {/* Bloque Ejecutivo de Coordinación */}
-      <div className="rounded-2xl bg-[#111214] text-white border border-[#ea580c]/35 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xl">
+      <div className="rounded-2xl bg-[#111214] text-white border border-[#2563eb]/35 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xl">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-[#ea580c] mb-1">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-[#60a5fa] mb-1">
             Mesa de Ingeniería Comercial
           </div>
           <h4 className="font-display text-base sm:text-lg font-bold text-white">
@@ -105,7 +105,7 @@ export const HumanSupportSection: React.FC = () => {
           onClick={() =>
             trackGoogleAdsEvent("click_whatsapp", { location: "human_support" })
           }
-          className="px-5 py-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 shadow-lg shadow-orange-950/40"
+          className="px-5 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 shadow-lg shadow-blue-950/40"
         >
           <span>Solicitar diagnóstico técnico</span>
           <ArrowUpRight className="w-4 h-4" />

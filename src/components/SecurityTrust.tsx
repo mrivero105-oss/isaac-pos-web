@@ -74,10 +74,10 @@ export const SecurityTrust: React.FC = () => {
         </div>
 
         {/* Protocolo Isaac POS Carbon Pro */}
-        <div className="rounded-2xl p-6 sm:p-8 bg-[#1c1e22] text-white border border-[#ea580c]/45 flex flex-col justify-between shadow-2xl">
+        <div className="rounded-2xl p-6 sm:p-8 bg-[#1c1e22] text-white border border-[#2563eb]/45 flex flex-col justify-between shadow-2xl">
           <div>
             <div className="pb-4 mb-5 border-b border-white/10">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#ea580c] font-semibold block mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold block mb-1">
                 Estándar Isaac POS V24.04
               </span>
               <h4 className="font-display font-bold text-white text-base">
@@ -87,7 +87,7 @@ export const SecurityTrust: React.FC = () => {
 
             <div className="space-y-4 text-xs sm:text-sm text-zinc-200">
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white font-semibold block">
                     Declaración física obligatoria a ciegas:
@@ -98,7 +98,7 @@ export const SecurityTrust: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white font-semibold block">
                     Autorización mediante PIN de supervisor:
@@ -110,7 +110,7 @@ export const SecurityTrust: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white font-semibold block">
                     Persistencia atómica PostgreSQL 16:
@@ -132,7 +132,7 @@ export const SecurityTrust: React.FC = () => {
       {/* 3 Pilares de Gobernanza */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-xl p-6 bg-[#1c1e22] border border-white/10">
-          <div className="text-[11px] font-mono text-[#ea580c] mb-1.5 font-semibold">
+          <div className="text-[11px] font-mono text-[#60a5fa] mb-1.5 font-semibold">
             01 · PERMISOLOGÍA
           </div>
           <h5 className="font-display font-bold text-white text-sm mb-1">
@@ -145,7 +145,7 @@ export const SecurityTrust: React.FC = () => {
         </div>
 
         <div className="rounded-xl p-6 bg-[#1c1e22] border border-white/10">
-          <div className="text-[11px] font-mono text-[#ea580c] mb-1.5 font-semibold">
+          <div className="text-[11px] font-mono text-[#60a5fa] mb-1.5 font-semibold">
             02 · TRAZABILIDAD
           </div>
           <h5 className="font-display font-bold text-white text-sm mb-1">
@@ -158,7 +158,7 @@ export const SecurityTrust: React.FC = () => {
         </div>
 
         <div className="rounded-xl p-6 bg-[#1c1e22] border border-white/10">
-          <div className="text-[11px] font-mono text-[#ea580c] mb-1.5 font-semibold">
+          <div className="text-[11px] font-mono text-[#60a5fa] mb-1.5 font-semibold">
             03 · SOBERANÍA DE DATOS
           </div>
           <h5 className="font-display font-bold text-white text-sm mb-1">

@@ -58,9 +58,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
 
   const navItems = [
     { id: "sistema-real", label: "Plataforma", href: "#sistema-real" },
-    { id: "simulador", label: "Terminal en Vivo", href: "#simulador" },
+    { id: "simulador", label: "Terminal", href: "#simulador" },
     { id: "precios", label: "Licencias", href: "#precios" },
-    { id: "tecnologia", label: "Infraestructura", href: "#tecnologia" },
+    { id: "tecnologia", label: "Ingeniería", href: "#tecnologia" },
     { id: "testimonios", label: "Clientes", href: "#testimonios" },
     { id: "faq", label: "Preguntas", href: "#faq" },
   ];
@@ -73,11 +73,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
           : "bg-[#111214]/85 border-white/10"
       } text-[#f4f4f5]`}
     >
-      <div className="max-w-[1240px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-[1280px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Marca + Navegación */}
-        <div className="flex items-center gap-5 min-w-0">
+        <div className="flex items-center gap-6 min-w-0">
           <a href="#" className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:block w-6 h-1 bg-[#ea580c] rounded-full" />
             <Image
               src="/isaac-logo-horizontal-dark.png"
               alt="Isaac POS"
@@ -87,8 +86,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
               unoptimized
               className="h-8 w-auto object-contain"
             />
-            <span className="hidden xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">
-              V24.04 CARBON
+            <span className="hidden 2xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">
+              V24.04 PRO
             </span>
           </a>
 
@@ -101,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
                   href={item.href}
                   className={`px-3 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-white/10 text-[#ea580c] font-semibold"
+                      ? "bg-white/10 text-[#60a5fa] font-semibold"
                       : "text-zinc-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -116,20 +115,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
         <div className="flex items-center gap-3 shrink-0">
           <div
             title="Paridad oficial BCV sincronizada en tiempo real"
-            className="hidden md:flex items-center gap-4 px-3 py-1.5 rounded-lg bg-[#1c1e22] border border-white/10 text-[11px] font-mono text-zinc-400 tabular-nums"
+            className="hidden md:flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#1c1e22] border border-white/10 text-[11px] font-mono text-zinc-400 tabular-nums shrink-0"
           >
-            <span className="hidden xl:inline">
+            <span className="hidden 2xl:inline">
               MOTOR: <strong className="text-white">PGSQL 16</strong>
             </span>
             <span className="flex items-center gap-1.5">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isBcvLive ? "bg-emerald-400 animate-pulse" : "bg-[#ea580c]"
+                  isBcvLive ? "bg-emerald-400 animate-pulse" : "bg-[#2563eb]"
                 }`}
               />
               <span>
                 BCV:{" "}
-                <strong className="text-[#ea580c]">
+                <strong className="text-[#60a5fa]">
                   Bs. {bcvRate.toFixed(2)}
                 </strong>
               </span>
@@ -147,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
               });
               onOpenModal("demo_gratis");
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-950/40 transition-all cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-950/40 transition-all cursor-pointer whitespace-nowrap"
           >
             <span>Solicitar Demo</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -185,12 +184,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isBcvLive ? "bg-emerald-400" : "bg-[#ea580c]"
+                  isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
                 }`}
               />
               <span>
                 BCV:{" "}
-                <strong className="text-[#ea580c]">
+                <strong className="text-[#60a5fa]">
                   Bs. {bcvRate.toFixed(2)}
                 </strong>
               </span>
@@ -201,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
                 setMobileMenuOpen(false);
                 onOpenModal("demo_gratis");
               }}
-              className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#ea580c]"
+              className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#2563eb]"
             >
               Solicitar Demo
             </button>

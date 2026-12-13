@@ -46,7 +46,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Parámetros Operativos (7 cols) */}
         <div className="lg:col-span-7 rounded-2xl bg-[#1c1e22] border border-white/10 p-6 sm:p-8 space-y-6">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#ea580c] font-semibold pb-3 border-b border-white/10">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#60a5fa] font-semibold pb-3 border-b border-white/10">
             Variables operativas del comercio
           </div>
 
@@ -71,7 +71,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
               step="10"
               value={dailyTickets}
               onChange={(e) => setDailyTickets(Number(e.target.value))}
-              className="w-full accent-[#ea580c] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+              className="w-full accent-[#2563eb] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
             />
           </div>
 
@@ -97,7 +97,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
               step="1"
               value={terminalsCount}
               onChange={(e) => setTerminalsCount(Number(e.target.value))}
-              className="w-full accent-[#ea580c] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+              className="w-full accent-[#2563eb] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
             />
           </div>
 
@@ -122,7 +122,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
               step="1"
               value={avgTicketPrice}
               onChange={(e) => setAvgTicketPrice(Number(e.target.value))}
-              className="w-full accent-[#ea580c] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+              className="w-full accent-[#2563eb] h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
             />
           </div>
 
@@ -134,13 +134,13 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
         </div>
 
         {/* Estado de Resultados Proyectado (5 cols) */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#111214] text-white border border-[#ea580c]/35 p-6 sm:p-8 font-mono text-xs flex flex-col justify-between shadow-2xl">
+        <div className="lg:col-span-5 rounded-2xl bg-[#111214] text-white border border-[#2563eb]/35 p-6 sm:p-8 font-mono text-xs flex flex-col justify-between shadow-2xl">
           <div>
             <div className="pb-4 border-b border-white/10 flex items-center justify-between">
               <span className="font-semibold text-white uppercase tracking-wider">
                 Resumen de Impacto Mensual
               </span>
-              <span className="text-[11px] text-[#ea580c]">USD</span>
+              <span className="text-[11px] text-[#60a5fa]">USD</span>
             </div>
 
             <div className="py-4 space-y-2.5 border-b border-white/10 text-[11px]">
@@ -179,7 +179,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
                 <span className="text-zinc-400">
                   Amortización Licencia (${lifetimeInvestment})
                 </span>
-                <span className="font-semibold text-[#fb923c]">
+                <span className="font-semibold text-[#60a5fa]">
                   {paybackLabel}
                 </span>
               </div>
@@ -189,7 +189,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
           <button
             type="button"
             onClick={() => onOpenModal(recommendedPlanKey)}
-            className="mt-6 w-full py-3.5 px-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-sans font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="mt-6 w-full py-3.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-sans font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <span>
               {terminalsCount === 1

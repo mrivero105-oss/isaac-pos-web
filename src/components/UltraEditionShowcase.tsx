@@ -29,7 +29,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
         {/* Especificaciones Técnicas del Motor (5 cols) */}
         <div className="lg:col-span-5 rounded-2xl bg-[#111214] text-white border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#ea580c] block mb-1.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] block mb-1.5">
               Arquitectura de Persistencia
             </span>
             <h4 className="font-display text-lg font-bold text-white mb-3">
@@ -79,7 +79,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#1c1e22] border border-white/10">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#ea580c] font-semibold block mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold block mb-1.5">
                 Servidor Win 10/11 x64 · Cajas Win 7/8.1/10/11
               </span>
               <h4 className="font-display text-base font-bold text-white mb-2">
@@ -93,19 +93,19 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
 
               <div className="space-y-2.5 text-xs text-zinc-200">
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     Impresoras térmicas ESC/POS y fiscales SENIAT (HKA, Bixolon)
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     Balanzas por puerto COM/USB en Windows (Torrey, CAS, Toledo)
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#ea580c] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
                   <span>
                     Disparo de gaveta RJ11 + espejo cifrado en Drive/OneDrive
                   </span>
@@ -129,7 +129,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                   );
                 }
               }}
-              className="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Solicitar despliegue PC</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -181,7 +181,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                   );
                 }
               }}
-              className="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#ea580c] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#2563eb] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Consultar terminal Android</span>
               <ArrowRight className="w-3.5 h-3.5" />

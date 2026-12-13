@@ -250,7 +250,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col carbon-surface text-[#f4f4f5] selection:bg-[#ea580c]/30`}>
+      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col carbon-surface text-[#f4f4f5] selection:bg-[#2563eb]/30`}>
         <GoogleAdsTag />
         {children}
         <Analytics />

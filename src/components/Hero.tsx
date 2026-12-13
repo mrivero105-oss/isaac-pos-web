@@ -155,14 +155,14 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabecera Carbon Pro */}
         <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#ea580c]">
-            <span className="w-2 h-2 rounded-full bg-[#ea580c] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#60a5fa]">
+            <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
             <span>Alto Volumen · Minimarkets, Farmacias &amp; Ferreterías</span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-[-0.03em] leading-[1.03] text-white">
             Construido para acelerar{" "}
-            <span className="text-[#ea580c]">
+            <span className="text-[#60a5fa]">
               cuando tu tienda está al límite.
             </span>
           </h1>
@@ -183,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal("demo_gratis")}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-orange-950/50 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-blue-950/50 transition-all cursor-pointer"
             >
               <span>Solicitar Demo en Vivo</span>
               <ArrowRight className="w-4 h-4" />
@@ -194,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
               onClick={() => handleLoadChange(5)}
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs sm:text-sm font-mono uppercase tracking-wider transition-all cursor-pointer"
             >
-              <Gauge className="w-4 h-4 text-[#ea580c]" />
+              <Gauge className="w-4 h-4 text-[#60a5fa]" />
               <span>Probar Carga Extrema (5x)</span>
             </button>
 
@@ -204,7 +204,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={onOpenVideoDemo}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-current text-[#ea580c]" />
+                <Play className="w-4 h-4 fill-current text-[#60a5fa]" />
                 <span>Recorrido (40s)</span>
               </button>
             )}
@@ -227,7 +227,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mt-10 bg-[#1c1e22] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#ea580c]">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#60a5fa]">
                 Simulación referencial en LAN local (PostgreSQL 16)
               </span>
               <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-white">
@@ -245,7 +245,7 @@ export const Hero: React.FC<HeroProps> = ({
                     onClick={() => handleLoadChange(lvl)}
                     className={`px-3.5 py-2 rounded-lg transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#ea580c] text-white font-bold shadow-sm"
+                        ? "bg-[#2563eb] text-white font-bold shadow-sm"
                         : "text-zinc-400 hover:text-white"
                     }`}
                   >
@@ -268,7 +268,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#ea580c] transition-all duration-300"
+                  className="h-full bg-[#2563eb] transition-all duration-300"
                   style={{ width: currentLoad.bar1 }}
                 />
               </div>
@@ -282,7 +282,7 @@ export const Hero: React.FC<HeroProps> = ({
                   {currentLoad.statusLabel}
                 </span>
               </div>
-              <div className="mt-2 text-3xl font-bold text-[#ea580c] tabular-nums">
+              <div className="mt-2 text-3xl font-bold text-[#60a5fa] tabular-nums">
                 {currentLoad.latency}
               </div>
               <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
@@ -325,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({
                     onClick={() => setActiveView(tab.id)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                       isActive
-                        ? "bg-[#ea580c] text-white shadow-sm"
+                        ? "bg-[#2563eb] text-white shadow-sm"
                         : "text-zinc-400 hover:text-white hover:bg-white/5"
                     }`}
                   >
@@ -342,7 +342,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-zinc-400">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isBcvLive ? "bg-emerald-400" : "bg-[#ea580c]"
+                    isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
                   }`}
                 />
                 <span>BCV EN VIVO: Bs. {rateValue.toFixed(2)}</span>
@@ -352,7 +352,7 @@ export const Hero: React.FC<HeroProps> = ({
                   type="button"
                   onClick={() => setIsZoomed(true)}
                   aria-label="Ampliar captura del terminal a tamaño real"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111214] text-[11px] font-medium text-zinc-300 hover:text-[#ea580c] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111214] text-[11px] font-medium text-zinc-300 hover:text-[#60a5fa] transition-colors cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Ampliar 1:1</span>
@@ -387,7 +387,7 @@ export const Hero: React.FC<HeroProps> = ({
                       className="w-full h-auto block"
                     />
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#111214]/90 border border-white/10 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-md">
-                      <Maximize2 className="w-3 h-3 text-[#ea580c]" />
+                      <Maximize2 className="w-3 h-3 text-[#60a5fa]" />
                       <span>Ver detalle 1024px</span>
                     </div>
                   </div>
@@ -397,7 +397,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="lg:col-span-4 space-y-4">
                   <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#ea580c] font-semibold">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] font-semibold">
                         Telemetría del Núcleo
                       </span>
                       <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
@@ -409,7 +409,7 @@ export const Hero: React.FC<HeroProps> = ({
                     <div className="space-y-2.5 text-xs">
                       <div className="flex items-center justify-between py-1.5 border-b border-white/10">
                         <span className="flex items-center gap-2 text-zinc-400">
-                          <Database className="w-3.5 h-3.5 text-[#ea580c]" />
+                          <Database className="w-3.5 h-3.5 text-[#60a5fa]" />
                           Motor SQL
                         </span>
                         <span className="font-mono font-semibold text-white">
@@ -436,7 +436,7 @@ export const Hero: React.FC<HeroProps> = ({
                       </div>
                       <div className="flex items-center justify-between py-1">
                         <span className="flex items-center gap-2 text-zinc-400">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#ea580c]" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#60a5fa]" />
                           Cierre
                         </span>
                         <span className="font-mono font-semibold text-white">
@@ -507,7 +507,7 @@ export const Hero: React.FC<HeroProps> = ({
 
       {/* Notificación Toast flotante */}
       {toastMsg && (
-        <div className="fixed bottom-20 right-5 z-50 max-w-sm px-4 py-3 rounded-xl bg-[#1c1e22]/95 text-white text-xs font-medium shadow-2xl border border-[#ea580c]/40 backdrop-blur-md">
+        <div className="fixed bottom-20 right-5 z-50 max-w-sm px-4 py-3 rounded-xl bg-[#1c1e22]/95 text-white text-xs font-medium shadow-2xl border border-[#2563eb]/40 backdrop-blur-md">
           {toastMsg}
         </div>
       )}
