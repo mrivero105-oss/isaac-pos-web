@@ -132,18 +132,18 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       id="testimonios"
-      className="relative border-b border-slate-200/80 dark:border-slate-800/80 bg-[#f8fafc] dark:bg-[#0b0f17] transition-colors duration-200"
+      className="relative border-b border-white/10 bg-[#111214] text-[#f4f4f5]"
     >
-      {/* Cabecera Moderna de Clientes Verificados */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      {/* Cabecera de Clientes Verificados */}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-3">
-            Capítulo 08 · Clientes Verificados
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+            08 // Clientes Verificados
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0b0f17] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
             Establecimientos en operación con licencia auditada.
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+          <p className="text-sm text-zinc-400 mt-1.5">
             Cada testimonio publicado corresponde a un comercio real validado contra nuestro registro de licencias.
           </p>
         </div>
@@ -152,7 +152,7 @@ export const Testimonials: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowForm((prev) => !prev)}
-            className="px-4 py-2.5 rounded-xl bg-[#10439f] hover:bg-[#0d3784] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-xs inline-flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-lg shadow-orange-950/40 transition-colors cursor-pointer"
           >
             {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             <span>{showForm ? "Cerrar formulario" : "Registrar experiencia"}</span>
@@ -163,7 +163,7 @@ export const Testimonials: React.FC = () => {
       {/* Grilla de Reseñas Reales */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {isLoadingReviews ? (
-          <div className="py-8 text-center text-xs text-slate-500 font-mono">
+          <div className="py-8 text-center text-xs text-zinc-400 font-mono">
             Cargando reseñas verificadas del registro oficial...
           </div>
         ) : approvedReviews.length > 0 ? (
@@ -171,37 +171,37 @@ export const Testimonials: React.FC = () => {
             {approvedReviews.map((rev) => (
               <article
                 key={rev.id}
-                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-xs"
+                className="rounded-2xl bg-[#1c1e22] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
                     <div className="flex items-center gap-0.5">
                       {[...Array(rev.rating)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-3.5 h-3.5 text-[#10439f] dark:text-blue-400 fill-[#10439f] dark:fill-blue-400"
+                          className="w-3.5 h-3.5 text-[#ea580c] fill-[#ea580c]"
                         />
                       ))}
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                       Licencia Verificada · {rev.verifiedDate}
                     </span>
                   </div>
-                  <p className="text-[#0b0f17] dark:text-slate-100 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-zinc-100 text-sm sm:text-base leading-relaxed mb-6">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <div className="font-semibold text-[#0b0f17] dark:text-white">
+                    <div className="font-semibold text-white">
                       {rev.name}
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400">
+                    <div className="text-zinc-400">
                       {rev.role} — {rev.business}
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 shrink-0">
+                  <span className="font-mono text-[11px] text-[#fb923c] shrink-0">
                     {rev.city}, VE
                   </span>
                 </div>
@@ -209,15 +209,15 @@ export const Testimonials: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="max-w-xl space-y-1.5">
-              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#10439f] dark:text-blue-400 font-semibold">
+              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#ea580c] font-semibold">
                 Registro de Licencias Auditadas
               </div>
-              <h3 className="font-display text-lg font-bold text-[#0b0f17] dark:text-white">
+              <h3 className="font-display text-lg font-bold text-white">
                 Publicamos únicamente valoraciones verificadas contra licencia activa.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 Cada testimonio pasa por auditoría manual antes de hacerse público. Si tu comercio ya opera con Isaac POS, comparte tu evaluación operativa.
               </p>
             </div>
@@ -225,7 +225,7 @@ export const Testimonials: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
-                className="shrink-0 self-start sm:self-center px-4 py-2.5 rounded-xl border border-[#10439f]/30 dark:border-blue-400/30 bg-[#f8fafc] dark:bg-[#070a10] hover:border-[#10439f] text-[#10439f] dark:text-blue-300 font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="shrink-0 self-start sm:self-center px-4 py-2.5 rounded-xl border border-[#ea580c]/40 bg-[#111214] hover:border-[#ea580c] text-[#fb923c] font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Enviar primera valoración</span>
@@ -234,20 +234,20 @@ export const Testimonials: React.FC = () => {
           </div>
         )}
 
-        {/* Formulario Desplegable Sobrio */}
+        {/* Formulario Desplegable Carbon Pro */}
         {showForm && (
-          <div className="mt-8 max-w-3xl bg-white dark:bg-[#0d1118] border border-slate-300 dark:border-slate-800 rounded-lg p-6 sm:p-8 animate-fadeIn">
+          <div className="mt-8 max-w-3xl bg-[#1c1e22] border border-white/15 rounded-2xl p-6 sm:p-8 animate-fadeIn shadow-2xl">
             {submittedState ? (
               <div className="py-6 text-center space-y-4">
-                <div className="w-10 h-10 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center mx-auto text-slate-900 dark:text-white">
+                <div className="w-10 h-10 rounded-xl bg-[#ea580c]/15 border border-[#ea580c]/30 flex items-center justify-center mx-auto text-[#ea580c]">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
 
                 <div className="space-y-1.5 max-w-md mx-auto">
-                  <h3 className="text-lg font-semibold text-slate-950 dark:text-white">
+                  <h3 className="text-lg font-semibold text-white">
                     Reseña recibida para verificación
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                     {submittedState.message}
                   </p>
                 </div>
@@ -262,7 +262,7 @@ export const Testimonials: React.FC = () => {
                         location: "review_confirmation",
                       })
                     }
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Confirmar vía WhatsApp</span>
@@ -271,7 +271,7 @@ export const Testimonials: React.FC = () => {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="w-full sm:w-auto px-4 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-white/15 text-zinc-200 font-medium text-xs cursor-pointer"
                   >
                     Registrar otra opinión
                   </button>
@@ -279,18 +279,18 @@ export const Testimonials: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
                   <div>
-                    <h3 className="text-base font-semibold text-slate-950 dark:text-white">
+                    <h3 className="text-base font-semibold text-white">
                       Enviar valoración de establecimiento
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-zinc-400">
                       Sujeta a validación de licencia activa antes de su publicación.
                     </p>
                   </div>
 
                   <div className="flex flex-col items-end">
-                    <span className="text-[10px] font-mono uppercase text-slate-500 mb-1">
+                    <span className="text-[10px] font-mono uppercase text-zinc-400 mb-1">
                       Calificación: {activeStars}/5
                     </span>
                     <div className="flex items-center gap-0.5">
@@ -307,8 +307,8 @@ export const Testimonials: React.FC = () => {
                           <Star
                             className={`w-5 h-5 transition-colors ${
                               star <= activeStars
-                                ? "text-slate-950 dark:text-white fill-slate-950 dark:fill-white"
-                                : "text-slate-300 dark:text-slate-700"
+                                ? "text-[#ea580c] fill-[#ea580c]"
+                                : "text-zinc-700"
                             }`}
                           />
                         </button>
@@ -328,15 +328,15 @@ export const Testimonials: React.FC = () => {
                 />
 
                 {errorMsg && (
-                  <div className="p-3 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
+                  <div className="p-3 rounded-xl bg-[#111214] border border-[#ea580c]/40 text-zinc-200 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-[#ea580c] shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Nombre y Apellido *
                     </label>
                     <input
@@ -347,12 +347,12 @@ export const Testimonials: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej. José Gregorio Pérez"
-                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                      className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Cargo en el comercio
                     </label>
                     <input
@@ -361,14 +361,14 @@ export const Testimonials: React.FC = () => {
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="Ej. Propietario / Gerente"
-                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                      className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Nombre del comercio *
                     </label>
                     <input
@@ -379,12 +379,12 @@ export const Testimonials: React.FC = () => {
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
                       placeholder="Ej. Inversiones Mi Abasto"
-                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                      className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Ciudad *
                     </label>
                     <input
@@ -395,18 +395,18 @@ export const Testimonials: React.FC = () => {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Ej. Barquisimeto"
-                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                      className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Sector comercial *
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                      className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                     >
                       {BUSINESS_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -418,9 +418,9 @@ export const Testimonials: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     WhatsApp o correo de licencia *{" "}
-                    <span className="font-normal text-slate-500">
+                    <span className="font-normal text-zinc-500">
                       (Uso interno exclusivo de verificación)
                     </span>
                   </label>
@@ -432,16 +432,16 @@ export const Testimonials: React.FC = () => {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder="Ej. 0414-1234567 o correo@empresa.com"
-                    className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="block text-xs font-medium text-zinc-300">
                       Experiencia operativa con Isaac POS *
                     </label>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-zinc-500">
                       {comment.length}/600
                     </span>
                   </div>
@@ -453,12 +453,12 @@ export const Testimonials: React.FC = () => {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Describe cómo ha impactado el sistema en tu facturación, inventario o control de caja..."
-                    className="w-full px-3 py-2 rounded-md bg-slate-50 dark:bg-[#0b0e14] border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-slate-950 dark:focus:border-white resize-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#111214] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-[#ea580c] resize-none"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span>Validación manual antes de publicación.</span>
                   </div>
@@ -466,7 +466,7 @@ export const Testimonials: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2.5 rounded-md bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 text-white dark:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{isSubmitting ? "Enviando..." : "Enviar reseña"}</span>

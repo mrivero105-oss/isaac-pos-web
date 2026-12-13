@@ -32,39 +32,10 @@ export default function Home() {
   const [selectedPlan, setSelectedPlan] = useState<string>("pro_anual");
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [videoDemoOpen, setVideoDemoOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("isaac_theme");
-      if (saved === "dark") {
-        setTheme("dark");
-        document.documentElement.classList.add("dark");
-      } else {
-        setTheme("light");
-        document.documentElement.classList.remove("dark");
-      }
-    } catch {
-      // Fallback seguro a modo claro
-    }
+    document.documentElement.classList.add("dark");
   }, []);
-
-  const handleToggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      try {
-        localStorage.setItem("isaac_theme", next);
-      } catch {
-        // Ignorar si almacenamiento está restringido
-      }
-      if (next === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      return next;
-    });
-  };
 
   const handleOpenModal = (plan: string = "pro_anual") => {
     trackGoogleAdsEvent("open_checkout_modal", { plan });
@@ -91,8 +62,6 @@ export default function Home() {
       <Header
         onOpenModal={handleOpenModal}
         onOpenAiChat={handleOpenAiChat}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
       />
 
       {/* Flujo Principal Full-Bleed con Ritmo de Contraste Fintech Zafiro */}

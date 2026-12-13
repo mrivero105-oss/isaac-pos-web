@@ -146,7 +146,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       {/* Selector Horizontal en Pills */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs mb-8">
+      <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#1c1e22] border border-white/10 mb-8">
         {INDUSTRIES.map((ind) => {
           const Icon = ind.icon;
           const isSelected = ind.id === selectedId;
@@ -157,8 +157,8 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
               onClick={() => setSelectedId(ind.id)}
               className={`flex-1 min-w-[165px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#0b0f17] dark:bg-blue-600 text-white shadow-xs"
-                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#0b0f17] dark:hover:text-white"
+                  ? "bg-[#ea580c] text-white shadow-sm"
+                  : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -171,16 +171,16 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
       {/* Ficha Ejecutiva del Sector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-5 space-y-5">
-          <div className="inline-flex px-2.5 py-1 rounded-full bg-[#10439f]/10 dark:bg-blue-500/15 text-[10px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
+          <div className="inline-flex px-2.5 py-1 rounded-full bg-[#ea580c]/15 border border-[#ea580c]/30 text-[10px] font-mono uppercase tracking-wider text-[#fb923c] font-semibold">
             {activeIndustry.badge}
           </div>
 
-          <h3 className="font-display text-2xl font-bold tracking-tight text-[#0b0f17] dark:text-white leading-snug">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-white leading-snug">
             {activeIndustry.headline}
           </h3>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed shadow-xs">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold block mb-1">
+          <div className="p-4 rounded-xl bg-[#1c1e22] border border-white/10 text-xs text-zinc-300 leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#ea580c] font-semibold block mb-1">
               Desafío operativo resuelto
             </span>
             {activeIndustry.painPointSolved}
@@ -190,20 +190,20 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
             {activeIndustry.features.map((feat, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
+                className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>{feat}</span>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 block">
+              <span className="text-[10px] font-mono uppercase text-zinc-400 block">
                 Licenciamiento sugerido
               </span>
-              <span className="text-xs font-semibold text-[#0b0f17] dark:text-white">
+              <span className="text-xs font-semibold text-white">
                 {activeIndustry.recommendedPlanLabel}
               </span>
             </div>
@@ -211,7 +211,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal(activeIndustry.recommendedPlanKey)}
-              className="px-5 py-2.5 rounded-xl bg-[#10439f] hover:bg-[#0d3784] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-950/40 transition-all cursor-pointer shrink-0"
             >
               <span>Solicitar configuración</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -223,14 +223,14 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
           {activeIndustry.useLiveAudit ? (
             <LiveBlindAuditPanel />
           ) : (
-            <div className="rounded-2xl bg-[#0b0f17] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_24px_50px_-20px_rgba(11,15,23,0.22)]">
-              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-[11px] font-mono text-slate-300">
+            <div className="rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#16181c] border-b border-white/10 text-[11px] font-mono text-zinc-300">
                 <span>{activeIndustry.name}</span>
-                <span className="text-[10px] text-blue-400">
+                <span className="text-[10px] text-[#ea580c]">
                   PostgreSQL 16 · BCV
                 </span>
               </div>
-              <div className="bg-[#070a10]">
+              <div className="bg-[#0b0c0e]">
                 <Image
                   src={`${activeIndustry.image}?v=20261117`}
                   alt={activeIndustry.name}

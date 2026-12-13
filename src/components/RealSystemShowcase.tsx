@@ -341,8 +341,8 @@ export const RealSystemShowcase: React.FC = () => {
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      {/* Navegador de Pilares en Pills Limpias */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#f8fafc] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-8">
+      {/* Navegador de Pilares */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#111214] border border-white/10 mb-8">
         {PILLARS.map((pillar) => {
           const isSelected = activePillarId === pillar.id;
           return (
@@ -352,8 +352,8 @@ export const RealSystemShowcase: React.FC = () => {
               onClick={() => handlePillarChange(pillar.id)}
               className={`px-4 py-3 rounded-xl text-xs font-mono text-left transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#10439f] dark:bg-blue-600 text-white font-semibold shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:text-[#0b0f17] dark:hover:text-white"
+                  ? "bg-[#ea580c] text-white font-bold shadow-sm"
+                  : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
             >
               {pillar.name}
@@ -363,9 +363,9 @@ export const RealSystemShowcase: React.FC = () => {
       </div>
 
       {/* Selector de Sub-Módulo + Ficha Técnica + Vista Nítida */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f17] shadow-[0_20px_50px_-20px_rgba(11,15,23,0.1)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-white/10 bg-[#1c1e22] shadow-2xl overflow-hidden">
         {/* Índice Lateral de Sub-Módulos (3 cols) */}
-        <div className="lg:col-span-3 bg-[#f8fafc] dark:bg-slate-900/70 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-2 space-y-1">
+        <div className="lg:col-span-3 bg-[#111214] border-b lg:border-b-0 lg:border-r border-white/10 p-2 space-y-1">
           {activePillar.subModules.map((sub, idx) => {
             const isSubSelected = activeSubModuleId === sub.id;
             const Icon = sub.icon;
@@ -376,8 +376,8 @@ export const RealSystemShowcase: React.FC = () => {
                 onClick={() => setActiveSubModuleId(sub.id)}
                 className={`w-full px-3.5 py-3 rounded-xl text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${
                   isSubSelected
-                    ? "bg-white dark:bg-slate-800 text-[#10439f] dark:text-blue-400 font-semibold shadow-xs border border-slate-200/80 dark:border-slate-700"
-                    : "text-slate-600 dark:text-slate-400 hover:bg-white/70 dark:hover:bg-slate-800/50 hover:text-[#0b0f17] dark:hover:text-white"
+                    ? "bg-[#1c1e22] text-[#ea580c] font-semibold border border-[#ea580c]/35"
+                    : "text-zinc-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 <span className="flex items-center gap-2.5 text-xs">
@@ -393,26 +393,26 @@ export const RealSystemShowcase: React.FC = () => {
         </div>
 
         {/* Detalle y Pantalla Real (9 cols) */}
-        <div className="lg:col-span-9 p-6 sm:p-8 bg-white dark:bg-[#0b0f17]">
+        <div className="lg:col-span-9 p-6 sm:p-8 bg-[#1c1e22]">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-5 space-y-4">
-              <div className="inline-flex px-2.5 py-1 rounded-full bg-[#10439f]/10 dark:bg-blue-500/15 text-[10px] font-mono uppercase tracking-[0.14em] text-[#10439f] dark:text-blue-400 font-semibold">
+              <div className="inline-flex px-2.5 py-1 rounded-full bg-[#ea580c]/15 border border-[#ea580c]/30 text-[10px] font-mono uppercase tracking-[0.14em] text-[#fb923c] font-semibold">
                 {activeSubModule.badge}
               </div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0b0f17] dark:text-white leading-snug">
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
                 {activeSubModule.title}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 {activeSubModule.description}
               </p>
 
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="pt-3 border-t border-white/10 space-y-2.5">
                 {activeSubModule.highlights.map((point, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200"
+                    className="flex items-start gap-2.5 text-xs text-zinc-200"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                     <span>{point}</span>
                   </div>
                 ))}
@@ -427,20 +427,20 @@ export const RealSystemShowcase: React.FC = () => {
               ) : activeSubModule.liveMode === "arqueo" ? (
                 <LiveBlindAuditPanel />
               ) : (
-                <div className="rounded-xl bg-[#070a10] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg">
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 text-[11px] font-mono text-slate-300">
+                <div className="rounded-xl bg-[#0b0c0e] border border-white/10 overflow-hidden shadow-xl">
+                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#111214] border-b border-white/10 text-[11px] font-mono text-zinc-300">
                     <span>{activeSubModule.name}</span>
                     <button
                       type="button"
                       onClick={() => setIsZoomed(true)}
-                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#ea580c] transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" />
                       <span>Ampliar 1:1</span>
                     </button>
                   </div>
                   <div
-                    className="cursor-zoom-in bg-[#070a10]"
+                    className="cursor-zoom-in bg-[#0b0c0e]"
                     onClick={() => setIsZoomed(true)}
                   >
                     <Image
@@ -459,19 +459,19 @@ export const RealSystemShowcase: React.FC = () => {
         </div>
       </div>
 
-      {/* Grilla Moderna de Capacidades ERP, Fiscales & Bot IA */}
+      {/* Grilla de Capacidades ERP, Fiscales & Bot IA */}
       <div className="mt-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div className="max-w-2xl">
-            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-1">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#ea580c] font-semibold mb-1">
               Capacidades ERP, Fiscales &amp; Automatización en el Núcleo V24.04
             </div>
-            <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0b0f17] dark:text-white">
+            <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
               Mucho más que un punto de venta: infraestructura administrativa
               integral.
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+          <span className="text-[11px] font-mono text-zinc-400 shrink-0">
             PostgreSQL 16 · POS Offline + Módulos IA Opcionales
           </span>
         </div>
@@ -480,21 +480,21 @@ export const RealSystemShowcase: React.FC = () => {
           {ERP_CAPABILITIES.map((cap) => (
             <div
               key={cap.code}
-              className="rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-900/60 hover:border-[#10439f]/40 dark:hover:border-blue-500/40 transition-colors flex flex-col justify-between shadow-xs"
+              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22]/85 hover:border-[#ea580c]/40 transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#10439f] dark:text-blue-400 font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#ea580c] font-semibold">
                     {cap.tag}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-zinc-500">
                     {cap.code}
                   </span>
                 </div>
-                <h4 className="font-display text-base font-bold text-[#0b0f17] dark:text-white mb-2">
+                <h4 className="font-display text-base font-bold text-white mb-2">
                   {cap.title}
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-zinc-400 leading-relaxed">
                   {cap.desc}
                 </p>
               </div>
@@ -503,24 +503,24 @@ export const RealSystemShowcase: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal de Inspección en Alta Resolución (acotado 1:1 max 1024px) */}
+      {/* Modal de Inspección 1:1 (max 1024px) */}
       {isZoomed && activeSubModule.image && (
         <div
-          className="fixed inset-0 z-50 bg-[#070a10]/92 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-50 bg-[#111214]/92 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center"
           onClick={() => setIsZoomed(false)}
         >
           <div
-            className="relative max-w-[1024px] w-full max-h-[90vh] overflow-auto rounded-2xl border border-slate-700 shadow-2xl bg-[#0b0f17]"
+            className="relative max-w-[1024px] w-full max-h-[90vh] overflow-auto rounded-2xl border border-white/15 shadow-2xl bg-[#1c1e22]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center px-4 py-3 text-xs font-mono text-slate-300 border-b border-slate-800">
+            <div className="flex justify-between items-center px-4 py-3 text-xs font-mono text-zinc-300 border-b border-white/10">
               <span className="text-white font-semibold">
                 {activeSubModule.title}
               </span>
               <button
                 type="button"
                 onClick={() => setIsZoomed(false)}
-                className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white cursor-pointer"
               >
                 <span>Cerrar [ESC]</span>
                 <X className="w-3.5 h-3.5" />

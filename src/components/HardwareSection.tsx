@@ -97,10 +97,10 @@ export const HardwareSection: React.FC = () => {
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="max-w-2xl mb-8">
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b0f17] dark:text-white tracking-tight mb-2">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
           Compatibilidad abierta con periféricos estándar de la industria.
         </h3>
-        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+        <p className="text-zinc-400 text-sm leading-relaxed">
           Opera con el equipamiento que ya posees sin ataduras a contratos de
           hardware propietario. Nuestro equipo calibra tus puertos durante la
           instalación remota.
@@ -113,36 +113,36 @@ export const HardwareSection: React.FC = () => {
           return (
             <div
               key={idx}
-              className="rounded-2xl p-6 border border-slate-200 dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-900/70 hover:border-[#10439f]/40 dark:hover:border-blue-500/40 transition-colors flex flex-col justify-between shadow-xs"
+              className="rounded-2xl p-6 border border-white/10 bg-[#1c1e22] hover:border-[#ea580c]/40 transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#10439f] dark:text-blue-400 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-[#111214] border border-white/10 flex items-center justify-center text-[#ea580c]">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-medium">
+                  <span className="text-[10px] font-mono text-zinc-400 uppercase font-medium">
                     {dev.category}
                   </span>
                 </div>
 
-                <h4 className="font-display text-base font-bold text-[#0b0f17] dark:text-white mb-1">
+                <h4 className="font-display text-base font-bold text-white mb-1">
                   {dev.name}
                 </h4>
 
-                <span className="font-mono text-[11px] text-[#10439f] dark:text-blue-400 block mb-3 font-medium">
+                <span className="font-mono text-[11px] text-[#fb923c] block mb-3 font-medium">
                   {dev.protocol}
                 </span>
 
-                <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-5">
+                <p className="text-zinc-300 text-xs leading-relaxed mb-5">
                   {dev.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <div className="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
                 {dev.compatibility.map((c, cIdx) => (
                   <span
                     key={cIdx}
-                    className="text-[11px] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700"
+                    className="text-[11px] bg-[#111214] text-zinc-300 px-2.5 py-1 rounded-lg border border-white/10"
                   >
                     {c}
                   </span>

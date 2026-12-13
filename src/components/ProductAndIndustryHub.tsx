@@ -86,26 +86,26 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
 
   return (
     <section id="sistema-real" className="relative">
-      {/* CAPÍTULO 01: EL MOSTRADOR DUAL Y VISOR QR (Sobre Perla Limpio #f8fafc) */}
-      <div className="bg-[#f8fafc] dark:bg-[#0b0f17] border-b border-slate-200/80 dark:border-slate-800/80">
+      {/* CAPÍTULO 01: EL MOSTRADOR DUAL Y VISOR QR */}
+      <div className="bg-[#16181c] border-b border-white/10 text-[#f4f4f5]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold">
-                Capítulo 01 · Transparencia en el Mostrador
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+                01 // Transparencia en el Mostrador
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#0b0f17] dark:text-white">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
                 Segunda pantalla orientada al cliente con QR exacto de Pago Móvil.
               </h2>
             </div>
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                 Conecta cualquier monitor HDMI/VGA o tablet Android vía red
                 local. El comprador sigue cada producto escaneado y al pagar
                 escanea el QR dinámico con tu banco, RIF y monto exacto en
                 Bolívares o Binance Pay.
               </p>
-              <div className="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div className="inline-flex p-1 rounded-xl bg-[#111214] border border-white/10">
                 {VISOR_STATES.map((item) => {
                   const selected = visorMode === item.id;
                   return (
@@ -115,8 +115,8 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                       onClick={() => setVisorMode(item.id)}
                       className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         selected
-                          ? "bg-[#10439f] dark:bg-blue-600 text-white shadow-xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-[#0b0f17] dark:hover:text-white"
+                          ? "bg-[#ea580c] text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white"
                       }`}
                     >
                       <span className="font-mono text-[10px] mr-1.5 opacity-75">
@@ -130,8 +130,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
             </div>
           </div>
 
-          {/* Pantalla Vectorial HD Interactiva del Visor QR (Cero pixelación) */}
-          <div className="rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(11,15,23,0.14)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)]">
+          <div className="rounded-2xl overflow-hidden shadow-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={visorMode}
@@ -145,31 +144,30 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* Tres Beneficios Operativos en Tarjetas Limpias */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
-              <div className="text-[11px] font-mono uppercase text-[#10439f] dark:text-blue-400 font-semibold mb-1.5">
+            <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
+              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
                 01 · Cero dictado de datos
               </div>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-xs sm:text-sm text-zinc-300">
                 Elimina filas causadas por dictar cédula, banco y teléfono en
                 hora pico.
               </p>
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
-              <div className="text-[11px] font-mono uppercase text-[#10439f] dark:text-blue-400 font-semibold mb-1.5">
+            <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
+              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
                 02 · Socket.IO en tiempo real
               </div>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-xs sm:text-sm text-zinc-300">
                 Funciona en segundo monitor físico o tablet Android en tu WiFi
                 LAN.
               </p>
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
-              <div className="text-[11px] font-mono uppercase text-[#10439f] dark:text-blue-400 font-semibold mb-1.5">
+            <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-5">
+              <div className="text-[11px] font-mono uppercase text-[#ea580c] font-semibold mb-1.5">
                 03 · Pago Móvil &amp; Binance
               </div>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-xs sm:text-sm text-zinc-300">
                 Proyección automática en Bolívares a tasa BCV y soporte QR para
                 USDT.
               </p>
@@ -178,20 +176,20 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         </div>
       </div>
 
-      {/* CAPÍTULO 02: BLINDAJE DE CAJA Y AUDITORÍA (Bloque Inmersivo Carbón Profundo #070a10) */}
-      <div className="bg-[#070a10] text-slate-100 border-b border-slate-800">
+      {/* CAPÍTULO 02: BLINDAJE DE CAJA Y AUDITORÍA */}
+      <div className="bg-[#111214] text-[#f4f4f5] border-b border-white/10">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-blue-400 font-semibold">
-                Capítulo 02 · Blindaje de Tesorería
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+                02 // Blindaje de Tesorería
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
                 Cierre ciego por denominación de billetes y auditoría inmutable.
               </h2>
             </div>
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                 {activeControl.caption}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -204,8 +202,8 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                       onClick={() => setControlView(view.id)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                         selected
-                          ? "bg-[#10439f] border-blue-500 text-white shadow-sm"
-                          : "bg-slate-900/90 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                          ? "bg-[#ea580c] border-[#ea580c] text-white shadow-sm"
+                          : "bg-[#1c1e22] border-white/10 text-zinc-400 hover:text-white"
                       }`}
                     >
                       <span className="font-mono text-[10px] mr-1.5 opacity-75">
@@ -237,20 +235,19 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0.6 }}
                 transition={{ duration: 0.18 }}
-                className="rounded-2xl bg-[#0b0f17] border border-slate-800 overflow-hidden shadow-2xl"
+                className="rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl"
               >
-                <div className="px-5 py-3 bg-slate-900/80 border-b border-slate-800 flex items-center justify-between text-[11px] font-mono">
+                <div className="px-5 py-3 bg-[#16181c] border-b border-white/10 flex items-center justify-between text-[11px] font-mono">
                   <span className="text-white font-semibold">
                     {activeControl.label}
                   </span>
-                  <span className="text-blue-400 uppercase">
+                  <span className="text-[#ea580c] uppercase">
                     {activeControl.tag}
                   </span>
                 </div>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-6">
-                  {/* Imagen acotada a <= 730px para nitidez absoluta sin upscaling */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-6 bg-[#111214]">
                   <div className="lg:col-span-8">
-                    <div className="max-w-[730px] mx-auto rounded-xl overflow-hidden border border-slate-800 bg-[#070a10] shadow-lg">
+                    <div className="max-w-[730px] mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#0b0c0e] shadow-lg">
                       <Image
                         src={activeControl.image!}
                         alt={activeControl.label}
@@ -261,10 +258,9 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                       />
                     </div>
                   </div>
-                  {/* Panel lateral nativo HD en código */}
                   <div className="lg:col-span-4 space-y-4">
-                    <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
+                    <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-4 space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#ea580c]">
                         {controlView === "monitoreo" ? (
                           <Activity className="w-4 h-4" />
                         ) : (
@@ -272,14 +268,14 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                         )}
                         <span>Arquitectura de Control</span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">
+                      <p className="text-xs text-zinc-300 leading-relaxed">
                         {activeControl.caption}
                       </p>
-                      <ul className="space-y-2 pt-2 border-t border-slate-800">
+                      <ul className="space-y-2 pt-2 border-t border-white/10">
                         {activeControl.highlights.map((h) => (
                           <li
                             key={h}
-                            className="flex items-start gap-2 text-xs text-slate-200"
+                            className="flex items-start gap-2 text-xs text-zinc-200"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                             <span>{h}</span>
@@ -287,8 +283,8 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
                         ))}
                       </ul>
                     </div>
-                    <div className="rounded-xl bg-[#10439f]/15 border border-blue-500/30 p-3.5 flex items-center gap-2.5 text-xs text-blue-200">
-                      <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0" />
+                    <div className="rounded-xl bg-[#ea580c]/10 border border-[#ea580c]/30 p-3.5 flex items-center gap-2.5 text-xs text-zinc-200">
+                      <ShieldCheck className="w-4 h-4 text-[#ea580c] shrink-0" />
                       <span>
                         Cada evento se firma localmente en PostgreSQL 16 sin
                         depender de internet.
@@ -302,18 +298,18 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         </div>
       </div>
 
-      {/* CAPÍTULO 03: CATÁLOGO TÉCNICO DE MÓDULOS + SUITE ERP & FISCAL SENIAT (Blanco Puro) */}
-      <div className="bg-white dark:bg-[#070a10] border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      {/* CAPÍTULO 03: CATÁLOGO TÉCNICO DE MÓDULOS + SUITE ERP & FISCAL SENIAT */}
+      <div className="bg-[#16181c] border-b border-white/10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f8fafc] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-3">
-              Capítulo 03 · Arquitectura Completa POS + ERP
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+              03 // Arquitectura Completa POS + ERP
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0b0f17] dark:text-white leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
               Cada módulo del sistema real, documentado con su interfaz operativa.
             </h2>
           </div>
-          <span className="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
+          <span className="text-xs font-mono text-zinc-400 shrink-0">
             13 vistas operativas + 6 módulos ERP &amp; IA
           </span>
         </div>
@@ -321,16 +317,13 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         <RealSystemShowcase />
       </div>
 
-      {/* CAPÍTULO 04: SOLUCIONES VERTICALES POR SECTOR COMERCIAL (Perla #f8fafc) */}
-      <div
-        id="rubros"
-        className="bg-[#f8fafc] dark:bg-[#0b0f17] border-b border-slate-200/80 dark:border-slate-800/80"
-      >
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-6 border-b border-slate-200 dark:border-slate-800">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold mb-3">
-            Capítulo 04 · Despliegue por Rubro Comercial
+      {/* CAPÍTULO 04: SOLUCIONES VERTICALES POR SECTOR COMERCIAL */}
+      <div id="rubros" className="bg-[#111214] border-b border-white/10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-6 border-b border-white/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold mb-2">
+            04 // Despliegue por Rubro Comercial
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0b0f17] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
             Configurado para la realidad física de tu mostrador.
           </h2>
         </div>
@@ -338,11 +331,8 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
         <IndustrySolutions onOpenModal={onOpenModal} />
       </div>
 
-      {/* CAPÍTULO 05: TERMINAL INTERACTIVA EN VIVO (Blanco Puro) */}
-      <div
-        id="simulador"
-        className="bg-white dark:bg-[#070a10] border-b border-slate-200/80 dark:border-slate-800/80"
-      >
+      {/* CAPÍTULO 05: TERMINAL INTERACTIVA EN VIVO */}
+      <div id="simulador" className="bg-[#16181c] border-b border-white/10">
         <InteractivePosDemo onOpenModal={onOpenModal} />
       </div>
     </section>

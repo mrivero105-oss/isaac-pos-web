@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #0b0f17;
-  --card-bg: #ffffff;
-  --card-border: #e2e8f0;
-  color-scheme: light;
+  --background: #111214;
+  --foreground: #f4f4f5;
+  --card-bg: #1c1e22;
+  --card-border: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
 }
 
 html.dark {
-  --background: #070a10;
-  --foreground: #f8fafc;
-  --card-bg: #0f1522;
-  --card-border: #1e293b;
+  --background: #111214;
+  --foreground: #f4f4f5;
+  --card-bg: #1c1e22;
+  --card-border: rgba(255, 255, 255, 0.1);
   color-scheme: dark;
 }
 
@@ -25,41 +25,34 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Custom Scrollbar */
+.carbon-surface {
+  background:
+    radial-gradient(circle at 82% 0%, rgba(234, 88, 12, 0.14), transparent 45%),
+    radial-gradient(circle at 12% 95%, rgba(234, 88, 12, 0.06), transparent 40%),
+    #111214;
+}
+
+/* Custom Scrollbar Carbon Pro */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
-}
-html.dark ::-webkit-scrollbar-track {
-  background: #070a10;
+  background: #111214;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #27272a;
   border-radius: 9999px;
 }
-html.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: #10439f;
-}
-html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #ea580c;
 }
 
 /* Selection */
 ::selection {
-  background-color: rgba(16, 67, 159, 0.14);
-  color: #0b0f17;
-}
-html.dark ::selection {
-  background-color: rgba(37, 99, 235, 0.32);
+  background-color: rgba(234, 88, 12, 0.28);
   color: #ffffff;
 }
 

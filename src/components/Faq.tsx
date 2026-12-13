@@ -44,26 +44,26 @@ export const Faq: React.FC = () => {
   return (
     <section
       id="faq"
-      className="relative bg-white dark:bg-[#070a10] transition-colors duration-200"
+      className="relative bg-[#16181c] text-[#f4f4f5]"
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Columna Izquierda (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f8fafc] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-[0.16em] text-[#10439f] dark:text-blue-400 font-semibold">
-              Capítulo 09 · Consultas Frecuentes
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ea580c] font-semibold">
+              09 // Consultas Frecuentes
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0b0f17] dark:text-white leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
               Especificaciones operativas y dudas antes de implementar.
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-zinc-400 leading-relaxed">
               Respuestas directas sobre autonomía offline, periféricos
               compatibles, modalidades de licencia y migración.
             </p>
           </div>
 
-          {/* Columna Derecha Acordeón Moderno (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl bg-[#f8fafc] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 px-6 sm:px-8 shadow-xs">
+          {/* Columna Derecha Acordeón Carbon Pro (8 cols) */}
+          <div className="lg:col-span-8 rounded-2xl bg-[#1c1e22] border border-white/10 divide-y divide-white/10 px-6 sm:px-8 shadow-xl">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -71,10 +71,10 @@ export const Faq: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-[#0b0f17] dark:text-slate-100 text-sm sm:text-base focus:outline-none cursor-pointer"
+                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-white text-sm sm:text-base focus:outline-none cursor-pointer"
                   >
                     <span>{item.q}</span>
-                    <span className="text-[#10439f] dark:text-blue-400 shrink-0 mt-0.5">
+                    <span className="text-[#ea580c] shrink-0 mt-0.5">
                       {isOpen ? (
                         <Minus className="w-4 h-4" />
                       ) : (
@@ -83,7 +83,7 @@ export const Faq: React.FC = () => {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pt-3 pr-8 text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+                    <div className="pt-3 pr-8 text-zinc-300 text-xs sm:text-sm leading-relaxed">
                       {item.a}
                     </div>
                   )}
