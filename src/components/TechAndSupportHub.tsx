@@ -97,10 +97,10 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
       />
 
       {/* Cabecera */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-6">
         <div className="max-w-3xl">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
-            07 // Ingeniería, Hardware &amp; Retorno
+            03 // Ingeniería, Hardware &amp; Retorno
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
             Especificaciones de hardware abierto, arquitectura local y despliegue

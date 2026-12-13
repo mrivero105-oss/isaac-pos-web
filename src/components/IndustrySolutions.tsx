@@ -144,7 +144,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
       {/* Selector Horizontal en Pills */}
       <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#1c1e22] border border-white/10 mb-8">
         {INDUSTRIES.map((ind) => {

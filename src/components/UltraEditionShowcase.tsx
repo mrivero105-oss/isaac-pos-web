@@ -12,7 +12,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
   onOpenModal,
 }) => {
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div className="max-w-2xl mb-8">
         <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
           Motor PostgreSQL 16 local en servidor y SQLite WAL en cajas móviles.

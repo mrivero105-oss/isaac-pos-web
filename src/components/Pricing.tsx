@@ -199,12 +199,12 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
       id="precios"
       className="relative border-b border-white/10 bg-[#111214] text-[#f4f4f5]"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* Cabecera de Licenciamiento */}
-        <div className="pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
-              06 // Licenciamiento Corporativo
+              02 // Licenciamiento Corporativo
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
               Estructura transparente en suscripción o propiedad perpetua.

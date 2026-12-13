@@ -46,12 +46,12 @@ export const Faq: React.FC = () => {
       id="faq"
       className="relative bg-[#16181c] text-[#f4f4f5]"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Columna Izquierda (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
-              09 // Consultas Frecuentes
+              05 // Consultas Frecuentes
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
               Especificaciones operativas y dudas antes de implementar.

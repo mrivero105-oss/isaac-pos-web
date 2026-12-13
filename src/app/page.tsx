@@ -26,12 +26,20 @@ const VideoDemoModal = dynamic(
   () => import("@/components/VideoDemoModal").then((m) => m.VideoDemoModal),
   { ssr: false }
 );
+const InteractivePosDemoModal = dynamic(
+  () =>
+    import("@/components/InteractivePosDemo").then(
+      (m) => m.InteractivePosDemoModal
+    ),
+  { ssr: false }
+);
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string>("pro_anual");
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [videoDemoOpen, setVideoDemoOpen] = useState(false);
+  const [terminalModalOpen, setTerminalModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.add("dark");
@@ -64,28 +72,36 @@ export default function Home() {
         onOpenAiChat={handleOpenAiChat}
       />
 
-      {/* Flujo Principal Full-Bleed con Ritmo de Contraste Fintech Zafiro */}
+      {/* Flujo Principal Ejecutivo de 5 Secciones */}
       <main className="flex-1 relative z-10 w-full">
-        {/* Portada Ejecutiva Full-Bleed en Azul Marino Profundo */}
+        {/* 1. Hero Unificado */}
         <Hero
           onOpenModal={handleOpenModal}
           onOpenAiChat={handleOpenAiChat}
           onOpenVideoDemo={() => setVideoDemoOpen(true)}
+          onOpenTerminal={() => {
+            trackGoogleAdsEvent("open_pos_simulator", { source: "hero" });
+            setTerminalModalOpen(true);
+          }}
         />
 
-        {/* 01. Plataforma Operativa: Módulos | Sectores | Terminal en Vivo */}
-        <ProductAndIndustryHub onOpenModal={handleOpenModal} />
+        {/* 2. Plataforma Operativa: Módulos, ERP & Rubros + Lanzador Terminal */}
+        <ProductAndIndustryHub
+          onOpenModal={handleOpenModal}
+          onOpenTerminal={() => {
+            trackGoogleAdsEvent("open_pos_simulator", { source: "hub" });
+            setTerminalModalOpen(true);
+          }}
+        />
 
-        {/* 02. Licenciamiento Corporativo */}
+        {/* 3. Licenciamiento Corporativo */}
         <Pricing onOpenModal={handleOpenModal} />
 
-        {/* 03. Bloque de Contraste Azul Marino: Infraestructura, Arqueo, Hardware y Soporte */}
+        {/* 4. Ingeniería, Arqueo, Hardware, ROI y Soporte */}
         <TechAndSupportHub onOpenModal={handleOpenModal} />
 
-        {/* 04. Clientes Verificados */}
+        {/* 5. Clientes Verificados y Preguntas Frecuentes */}
         <Testimonials />
-
-        {/* 05. Consultas Frecuentes */}
         <Faq />
       </main>
 
@@ -116,6 +132,13 @@ export default function Home() {
       <VideoDemoModal
         isOpen={videoDemoOpen}
         onClose={() => setVideoDemoOpen(false)}
+        onOpenCheckoutModal={handleOpenModal}
+      />
+
+      {/* Modal de Terminal Interactiva en Vivo */}
+      <InteractivePosDemoModal
+        isOpen={terminalModalOpen}
+        onClose={() => setTerminalModalOpen(false)}
         onOpenCheckoutModal={handleOpenModal}
       />
     </div>

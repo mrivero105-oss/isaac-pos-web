@@ -5,7 +5,7 @@ import { Check, Minus } from "lucide-react";
 
 export const SecurityTrust: React.FC = () => {
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div className="max-w-2xl mb-8">
         <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
           Protocolo bancario de arqueo ciego para blindar el efectivo en caja.
