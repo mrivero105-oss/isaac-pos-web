@@ -42,22 +42,21 @@ export const Faq: React.FC = () => {
   };
 
   return (
-    <div id="faq" className="scroll-mt-20 text-[#f4f4f5] space-y-6">
-      <div className="pb-5 border-b border-white/10 space-y-1.5">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
+    <div id="faq" className="scroll-mt-20 text-[#0c1829] dark:text-slate-100 space-y-6">
+      <div className="pb-5 border-b border-blue-200/70 dark:border-slate-800 space-y-1.5">
+        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1d4ed8] dark:text-blue-400 font-semibold">
           05 // Consultas Frecuentes
         </div>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0c1829] dark:text-white">
           Especificaciones y dudas operativas.
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           Autonomía offline, periféricos compatibles, modalidades de licencia y
           migración.
         </p>
       </div>
 
-      {/* Acordeón Carbon Pro */}
-      <div className="rounded-2xl bg-[#1c1e22] border border-white/10 divide-y divide-white/10 px-5 sm:px-7 shadow-xl">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 divide-y divide-blue-100 dark:divide-slate-800 px-5 sm:px-7 shadow-sm">
         {FAQ_ITEMS.map((item, idx) => {
           const isOpen = openIdx === idx;
           return (
@@ -65,10 +64,10 @@ export const Faq: React.FC = () => {
               <button
                 type="button"
                 onClick={() => toggle(idx)}
-                className="w-full text-left flex items-start justify-between gap-4 font-semibold text-white text-xs sm:text-sm focus:outline-none cursor-pointer"
+                className="w-full text-left flex items-start justify-between gap-4 font-semibold text-[#0c1829] dark:text-white text-xs sm:text-sm focus:outline-none cursor-pointer"
               >
                 <span>{item.q}</span>
-                <span className="text-[#60a5fa] shrink-0 mt-0.5">
+                <span className="text-[#1d4ed8] dark:text-blue-400 shrink-0 mt-0.5">
                   {isOpen ? (
                     <Minus className="w-4 h-4" />
                   ) : (
@@ -77,7 +76,7 @@ export const Faq: React.FC = () => {
                 </span>
               </button>
               {isOpen && (
-                <div className="pt-2.5 pr-6 text-zinc-300 text-xs sm:text-[13px] leading-relaxed">
+                <div className="pt-2.5 pr-6 text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed">
                   {item.a}
                 </div>
               )}

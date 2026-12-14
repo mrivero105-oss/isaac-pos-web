@@ -197,33 +197,33 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
   return (
     <section
       id="precios"
-      className="relative border-b border-white/10 bg-[#111214] text-[#f4f4f5]"
+      className="relative border-b border-blue-100 dark:border-slate-800 bg-white dark:bg-[#0b1120] text-[#0c1829] dark:text-slate-100 transition-colors duration-200"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-12">
         {/* Cabecera de Licenciamiento */}
         <div className="pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1d4ed8] dark:text-blue-400 font-semibold mb-2">
               02 // Licenciamiento Corporativo
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-[-0.03em] text-[#0c1829] dark:text-white leading-tight">
               Estructura transparente en suscripción o propiedad perpetua.
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 mt-3">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
               Liquidación en divisas o en bolívares a tasa oficial BCV, sin
               comisiones ni porcentajes sobre tu facturación.
             </p>
           </div>
 
           {/* Selector de Ciclo */}
-          <div className="inline-flex items-center bg-[#1c1e22] p-1 rounded-xl border border-white/10 self-start lg:self-auto">
+          <div className="inline-flex items-center bg-[#f0f7ff] dark:bg-slate-900 p-1 rounded-xl border border-blue-200/80 dark:border-slate-800 self-start lg:self-auto">
             <button
               type="button"
               onClick={() => setBillingCycle("monthly")}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-[#2563eb] text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[#1d4ed8] text-white shadow-sm"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white"
               }`}
             >
               Mensual
@@ -233,12 +233,12 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => setBillingCycle("yearly")}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 billingCycle === "yearly"
-                  ? "bg-[#2563eb] text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[#1d4ed8] text-white shadow-sm"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white"
               }`}
             >
               <span>Anual</span>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-[#059669] dark:text-emerald-300 font-bold">
                 -17%
               </span>
             </button>
@@ -248,48 +248,48 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         {/* 4 Tarjetas Panorámicas de Licenciamiento */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
           {/* Plan 1: Emprendedor */}
-          <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[#f0f7ff]/60 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
                   Plan Emprendedor
                 </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 bg-[#111214] border border-white/10 px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 border border-blue-100 dark:border-slate-700 px-2.5 py-1 rounded-full font-semibold">
                   1 Terminal
                 </span>
               </div>
 
-              <div className="pb-6 mb-6 border-b border-white/10">
+              <div className="pb-6 mb-6 border-b border-blue-200/60 dark:border-slate-800">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
+                  <span className="text-4xl font-bold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
                     ${billingCycle === "yearly" ? "9.90" : "12"}
                   </span>
-                  <span className="text-zinc-400 text-xs font-mono">
+                  <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
                     USD / mes
                   </span>
                 </div>
-                <div className="text-xs text-zinc-400 mt-1.5 font-mono">
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 font-mono">
                   {billingCycle === "yearly"
                     ? "Facturado anualmente ($99 USD/año)"
                     : "Facturación mensual sin permanencia"}
                 </div>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
+              <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>1 terminal activa en Windows o Android</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Facturación dual USD / Bs. a tasa BCV</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Operación 100% offline e impresión ESC/POS</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Catálogo ilimitado y reportes de corte X/Z</span>
                 </div>
               </div>
@@ -302,55 +302,55 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   billingCycle === "yearly" ? "basico_anual" : "basico_mensual"
                 )
               }
-              className="mt-8 w-full py-3 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#2563eb] hover:text-[#60a5fa] text-white font-semibold text-xs transition-all cursor-pointer"
+              className="mt-8 w-full py-3 px-4 rounded-xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#1d4ed8] hover:text-[#1d4ed8] dark:hover:text-white text-[#0c1829] dark:text-white font-semibold text-xs transition-all cursor-pointer shadow-xs"
             >
               Seleccionar Emprendedor
             </button>
           </div>
 
-          {/* Plan 2: Profesional (Protagonista Cobre) */}
-          <div className="rounded-2xl bg-[#181a1e] text-white border-2 border-[#2563eb]/70 p-7 sm:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-950/25">
+          {/* Plan 2: Profesional (Destacado Azul Rey + Esmeralda) */}
+          <div className="rounded-2xl bg-white dark:bg-slate-900 text-[#0c1829] dark:text-white border-2 border-[#1d4ed8] p-6 sm:p-7 flex flex-col justify-between relative shadow-[0_20px_50px_-15px_rgba(29,78,216,0.18)]">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
                   Plan Profesional
                 </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] bg-[#2563eb]/15 border border-[#2563eb]/40 px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-300 bg-[#f0f7ff] dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-1 rounded-full font-semibold">
                   Hasta 3 Cajas
                 </span>
               </div>
 
-              <div className="pb-6 mb-6 border-b border-white/10">
+              <div className="pb-6 mb-6 border-b border-blue-100 dark:border-slate-800">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
+                  <span className="text-4xl font-bold text-[#1d4ed8] dark:text-white font-mono tabular-nums tracking-tight">
                     ${billingCycle === "yearly" ? "19" : "24"}
                   </span>
-                  <span className="text-zinc-400 text-xs font-mono">
+                  <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
                     USD / mes
                   </span>
                 </div>
-                <div className="text-xs text-[#60a5fa] mt-1.5 font-mono">
+                <div className="text-xs text-[#059669] dark:text-emerald-400 mt-1.5 font-mono font-semibold">
                   {billingCycle === "yearly"
                     ? "Facturado anualmente ($190 USD/año)"
                     : "Suscripción corporativa multi-terminal"}
                 </div>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
+              <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Hasta 3 cajas en red local + balanzas serial/USB</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Protocolo de Arqueo Ciego anti-faltantes</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Visor secundario con QR dinámico de Pago Móvil</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Inventario multialmacén + despliegue AnyDesk</span>
                 </div>
               </div>
@@ -363,21 +363,21 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   billingCycle === "yearly" ? "pro_anual" : "pro_mensual"
                 )
               }
-              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/50 transition-all cursor-pointer"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
             >
               <span>Seleccionar Profesional</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Plan 3: Licencia Perpetua */}
-          <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
+          {/* Plan 3: Licencia Perpetua (Azul Marino Institucional del Logo) */}
+          <div className="rounded-2xl bg-[#0c1829] text-white border border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-xl">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
                 <h3 className="font-display text-lg font-bold text-white">
                   Licencia Perpetua
                 </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full font-semibold">
                   Pago Único
                 </span>
               </div>
@@ -387,36 +387,36 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   <span className="text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
                     $199
                   </span>
-                  <span className="text-zinc-400 text-xs font-mono">
+                  <span className="text-slate-400 text-xs font-mono">
                     USD definitivo
                   </span>
                 </div>
-                <div className="text-xs text-zinc-400 mt-1.5 font-mono">
+                <div className="text-xs text-blue-300 mt-1.5 font-mono">
                   Propiedad perpetua sin cargos recurrentes
                 </div>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-zinc-200">
+              <div className="space-y-3 text-xs sm:text-sm text-slate-200">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>
                     1 Administrador + 1 Caja perpetua (+$49/caja extra)
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>
                     Suite POS + ERP completa (Fiscal SENIAT, Arqueo, QR, BI)
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>
                     Base de datos PostgreSQL 16 local bajo custodia propia
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>Puesta en marcha AnyDesk y migración desde Excel</span>
                 </div>
               </div>
@@ -425,50 +425,50 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal("vitalicia")}
-              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-white hover:bg-zinc-200 text-[#111214] font-bold text-xs transition-all cursor-pointer"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs transition-all cursor-pointer shadow-md"
             >
               Adquirir Licencia Perpetua
             </button>
           </div>
 
           {/* Bloque 4: Despliegue Multi-Sede & Garantía */}
-          <div className="rounded-2xl bg-[#16181c] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
                   Proyecto Multi-Sede
                 </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] bg-[#2563eb]/15 border border-[#2563eb]/35 px-2.5 py-1 rounded-full font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-400 bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 px-2.5 py-1 rounded-full font-semibold">
                   A Medida
                 </span>
               </div>
 
-              <div className="pb-6 mb-6 border-b border-white/10">
+              <div className="pb-6 mb-6 border-b border-blue-200/60 dark:border-slate-800">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl font-bold text-white font-mono tracking-tight">
+                  <span className="text-3xl font-bold text-[#0c1829] dark:text-white font-mono tracking-tight">
                     4+ Cajas
                   </span>
                 </div>
-                <div className="text-xs text-zinc-400 mt-1.5 font-mono">
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 font-mono">
                   Cadenas, supermercados y almacenes en red
                 </div>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-zinc-300">
+              <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Garantía comercial de 30 días sin riesgo</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Instalación remota 1 a 1 vía AnyDesk</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Migración inicial de catálogo Excel incluida</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Pago Móvil BCV · Transferencia · Zelle · USDT</span>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal("demo_gratis")}
-              className="mt-8 w-full py-3.5 px-4 rounded-xl border border-[#2563eb]/50 bg-[#2563eb]/15 hover:bg-[#2563eb] text-white font-semibold text-xs transition-all cursor-pointer"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl border border-blue-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#1d4ed8] hover:text-white hover:border-[#1d4ed8] text-[#1d4ed8] dark:text-white font-semibold text-xs transition-all cursor-pointer shadow-xs"
             >
               Cotizar Multi-Terminal
             </button>
@@ -485,20 +485,22 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         </div>
 
         {/* Garantía + Medios de Pago + Matriz Desplegable */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400">
+        <div className="mt-8 pt-6 border-t border-blue-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#60a5fa] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#059669] shrink-0" />
               <span>
-                <strong className="text-white font-semibold">
+                <strong className="text-[#0c1829] dark:text-white font-semibold">
                   Garantía comercial de 30 días:
                 </strong>{" "}
                 reembolso íntegro de conformidad.
               </span>
             </span>
-            <span className="hidden xl:inline text-white/15">|</span>
+            <span className="hidden xl:inline text-blue-200 dark:text-slate-700">
+              |
+            </span>
             <span className="flex items-center gap-2 font-mono text-[11px]">
-              <CreditCard className="w-3.5 h-3.5 shrink-0" />
+              <CreditCard className="w-3.5 h-3.5 shrink-0 text-[#1d4ed8] dark:text-blue-400" />
               <span>Pago Móvil BCV · Transferencia · Zelle · USDT</span>
             </span>
           </div>
@@ -506,7 +508,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           <button
             type="button"
             onClick={() => setShowMatrix(!showMatrix)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1c1e22] border border-white/10 text-xs font-semibold text-[#60a5fa] hover:border-[#2563eb]/50 cursor-pointer self-start md:self-auto shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200 dark:border-slate-800 text-xs font-semibold text-[#1d4ed8] dark:text-blue-400 hover:border-[#1d4ed8] cursor-pointer self-start md:self-auto shrink-0 transition-colors"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>
@@ -523,45 +525,48 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         </div>
 
         {showMatrix && (
-          <div className="mt-6 rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl">
+          <div className="mt-6 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 overflow-hidden shadow-lg">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 bg-[#111214] text-[11px] font-mono font-semibold text-zinc-400 uppercase tracking-wider">
+                  <tr className="border-b border-blue-100 dark:border-slate-800 bg-[#f0f7ff] dark:bg-slate-950 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     <th className="py-3.5 px-5 w-2/5">Capacidad / Módulo</th>
-                    <th className="py-3.5 px-5 w-1/5 text-center text-white">
+                    <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
                       Emprendedor
                     </th>
-                    <th className="py-3.5 px-5 w-1/5 text-center text-[#60a5fa] bg-[#2563eb]/10">
+                    <th className="py-3.5 px-5 w-1/5 text-center text-[#1d4ed8] dark:text-blue-300 bg-blue-100/50 dark:bg-blue-950/30">
                       Profesional
                     </th>
-                    <th className="py-3.5 px-5 w-1/5 text-center text-white">
+                    <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
                       Perpetua
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-xs">
+                <tbody className="divide-y divide-blue-50 dark:divide-slate-800 text-xs">
                   {comparisonCategories.map((category, catIndex) => (
                     <React.Fragment key={catIndex}>
-                      <tr className="bg-[#16181c] border-t border-white/10">
+                      <tr className="bg-[#f8fbff] dark:bg-slate-900/80 border-t border-blue-100 dark:border-slate-800">
                         <td
                           colSpan={4}
-                          className="py-2.5 px-5 font-semibold text-[11px] text-zinc-200 uppercase font-mono tracking-wider"
+                          className="py-2.5 px-5 font-semibold text-[11px] text-[#0c1829] dark:text-slate-200 uppercase font-mono tracking-wider"
                         >
                           {category.name}
                         </td>
                       </tr>
                       {category.features.map((feat, fIndex) => (
-                        <tr key={fIndex} className="hover:bg-white/[0.02]">
-                          <td className="py-3 px-5 text-zinc-200">
+                        <tr
+                          key={fIndex}
+                          className="hover:bg-[#f0f7ff]/50 dark:hover:bg-slate-800/30"
+                        >
+                          <td className="py-3 px-5 text-[#0c1829] dark:text-slate-200">
                             {feat.name}
                           </td>
-                          <td className="py-3 px-5 text-center text-zinc-400">
+                          <td className="py-3 px-5 text-center text-slate-600 dark:text-slate-400">
                             {typeof feat.emprendedor === "boolean" ? (
                               feat.emprendedor ? (
-                                <Check className="w-3.5 h-3.5 text-[#60a5fa] mx-auto" />
+                                <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
-                                <XIcon className="w-3.5 h-3.5 text-zinc-700 mx-auto" />
+                                <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
                               <span className="font-medium">
@@ -569,23 +574,23 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                               </span>
                             )}
                           </td>
-                          <td className="py-3 px-5 text-center text-white bg-[#2563eb]/5 font-medium">
+                          <td className="py-3 px-5 text-center text-[#0c1829] dark:text-white bg-blue-50/40 dark:bg-blue-950/15 font-medium">
                             {typeof feat.profesional === "boolean" ? (
                               feat.profesional ? (
-                                <Check className="w-3.5 h-3.5 text-[#60a5fa] mx-auto" />
+                                <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
-                                <XIcon className="w-3.5 h-3.5 text-zinc-700 mx-auto" />
+                                <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
                               <span>{feat.profesional}</span>
                             )}
                           </td>
-                          <td className="py-3 px-5 text-center text-white font-medium">
+                          <td className="py-3 px-5 text-center text-[#0c1829] dark:text-white font-medium">
                             {typeof feat.vitalicia === "boolean" ? (
                               feat.vitalicia ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400 mx-auto" />
+                                <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
-                                <XIcon className="w-3.5 h-3.5 text-zinc-700 mx-auto" />
+                                <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
                               <span>{feat.vitalicia}</span>
@@ -599,15 +604,15 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               </table>
             </div>
 
-            <div className="px-5 py-4 bg-[#111214] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-zinc-400">
+            <div className="px-5 py-4 bg-[#f0f7ff] dark:bg-slate-950 border-t border-blue-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-xs text-slate-600 dark:text-slate-400">
                 ¿Operación multi-sucursal o despliegues superiores a 3
                 terminales?
               </span>
               <button
                 type="button"
                 onClick={() => onOpenModal("demo_gratis")}
-                className="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-semibold cursor-pointer transition-colors"
               >
                 Consultar proyecto corporativo
               </button>

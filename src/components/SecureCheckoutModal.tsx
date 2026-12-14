@@ -295,20 +295,20 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#111214]/85 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#1c1e22] border border-white/15 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-zinc-100 scrollbar-thin">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0c1829]/75 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-800 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-[#0c1829] dark:text-slate-100 scrollbar-thin">
         {/* Botón de Cerrar */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-10 cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors z-10 cursor-pointer"
           aria-label="Cerrar ventana"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Encabezado Carbon Pro del Modal */}
-        <div className="p-6 sm:px-7 sm:py-6 bg-[#111214] text-white border-b border-white/10">
-          <div className="flex items-center gap-2 text-[#60a5fa] text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
+        {/* Encabezado Azul Marino del Modal */}
+        <div className="p-6 sm:px-7 sm:py-6 bg-[#0c1829] text-white border-b border-slate-800">
+          <div className="flex items-center gap-2 text-emerald-400 text-[11px] font-mono uppercase tracking-[0.14em] mb-1.5">
             <Lock className="w-3.5 h-3.5" />
             <span>Atención Comercial y Activación Oficial</span>
           </div>
@@ -635,7 +635,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setExtraBoxes((prev) => Math.min(8, prev + 1))}
-                            className="w-8 h-8 rounded-lg bg-[#2563eb] text-white font-black text-sm hover:bg-[#1d4ed8] cursor-pointer"
+                            className="w-8 h-8 rounded-lg bg-[#1d4ed8] text-white font-black text-sm hover:bg-[#1e40af] cursor-pointer"
                             aria-label="Sumar caja adicional"
                           >
                             +
@@ -815,7 +815,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                         type="button"
                         onClick={handleGenerateCheckoutOrder}
                         disabled={isGeneratingOrder}
-                        className="w-full py-4 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-black text-sm sm:text-base shadow-lg shadow-blue-950/50 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50"
+                        className="w-full py-4 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50"
                       >
                         {isGeneratingOrder ? (
                           <>
@@ -979,7 +979,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-black text-sm shadow-lg shadow-blue-950/50 flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2 cursor-pointer"
+                    className="w-full py-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2 cursor-pointer"
                   >
                     {isLoading ? (
                       <>

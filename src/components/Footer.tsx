@@ -8,7 +8,7 @@ import { trackGoogleAdsEvent } from "@/lib/gtag";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 bg-[#111214] border-t border-white/10 text-zinc-400 text-xs">
+    <footer className="relative z-10 bg-[#0c1829] border-t border-slate-800 text-slate-400 text-xs">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-12 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Columna Institucional (5 cols) */}

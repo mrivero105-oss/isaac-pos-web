@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen carbon-surface text-[#f4f4f5]">
+    <div className="min-h-screen ice-surface text-[#0c1829] dark:text-slate-100">
       {/* Cabecera Institucional */}
-      <header className="bg-[#111214] text-white border-b border-white/10">
+      <header className="bg-[#0c1829] text-white border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <Image
@@ -38,23 +38,23 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] mb-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-emerald-400 mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Documentación Legal · Isaac Ventas</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Política de Privacidad
           </h1>
-          <p className="text-sm text-zinc-400 mt-2">
+          <p className="text-sm text-slate-300 mt-2">
             Última actualización: Diciembre 2026 · Portal oficial{" "}
-            <span className="font-mono text-[#60a5fa]">isaacventas.com</span>
+            <span className="font-mono text-blue-300">isaacventas.com</span>
           </p>
         </div>
       </header>
 
       {/* Contenido Legal */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="bg-[#1c1e22] border border-white/10 rounded-2xl p-6 sm:p-10 space-y-8 text-sm text-zinc-300 leading-relaxed shadow-2xl">
+        <div className="bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-10 space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed shadow-sm">
           <section className="space-y-2.5">
             <h2 className="font-display text-lg font-bold text-[#071226] dark:text-white">
               1. Responsable del tratamiento

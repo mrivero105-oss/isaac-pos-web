@@ -254,11 +254,11 @@ Puedo orientarte con precisión sobre:
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-[#111214]/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#1c1e22] border border-white/15 rounded-2xl w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:items-end sm:justify-end p-2 sm:p-6 bg-[#0c1829]/70 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-800 rounded-2xl w-full max-w-lg h-[92vh] sm:h-[620px] flex flex-col shadow-2xl overflow-hidden relative text-[#0c1829] dark:text-white">
         
-        {/* Cabecera Ejecutiva Carbon Pro */}
-        <div className="bg-[#111214] p-4 border-b border-white/10 flex items-center justify-between text-white">
+        {/* Cabecera Ejecutiva Azul Marino */}
+        <div className="bg-[#0c1829] p-4 border-b border-slate-800 flex items-center justify-between text-white">
           <div className="flex items-center gap-3">
             <div className="relative w-9 h-9 rounded-xl bg-white border border-white/20 p-0.5 flex items-center justify-center shrink-0">
               <Image
@@ -268,7 +268,7 @@ Puedo orientarte con precisión sobre:
                 height={36}
                 className="w-full h-full object-contain"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#111214]"></span>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#0c1829]"></span>
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -304,14 +304,14 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Franja Sobria de Contacto Directo */}
-        <div className="bg-[#16181c] border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs text-zinc-300">
+        <div className="bg-[#f0f7ff] dark:bg-[#0b1120] border-b border-blue-100 dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-[#0c1829] dark:text-slate-300">
           <span className="truncate pr-2">¿Deseas atención con un especialista comercial?</span>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoogleAdsEvent("click_whatsapp", { location: "ai_chat_header" })}
-            className="text-[11px] font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] px-3 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-colors"
+            className="text-[11px] font-semibold text-white bg-[#059669] hover:bg-[#047857] px-3 py-1 rounded-lg shrink-0 flex items-center gap-1 transition-colors"
           >
             <span>WhatsApp</span>
             <Share2 className="w-3 h-3" />
@@ -319,7 +319,7 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Lista de Mensajes con Scroll */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-[#111214]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin text-xs sm:text-sm bg-white dark:bg-slate-900">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -330,8 +330,8 @@ Puedo orientarte con precisión sobre:
               <div
                 className={`max-w-[88%] rounded-xl p-3.5 leading-relaxed ${
                   msg.sender === "user"
-                    ? "bg-[#2563eb] text-white"
-                    : "bg-[#1c1e22] border border-white/10 text-zinc-200"
+                    ? "bg-[#1d4ed8] text-white"
+                    : "bg-[#f0f7ff] dark:bg-[#0b1120] border border-blue-100 dark:border-slate-800 text-[#0c1829] dark:text-slate-200"
                 }`}
               >
                 {/* Formateo limpio de Markdown (negritas, viñetas y enlaces) */}
@@ -378,10 +378,10 @@ Puedo orientarte con precisión sobre:
                           handleSend(sug);
                         }
                       }}
-                      className="px-2.5 py-1 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 hover:border-[#2563eb] text-[11px] text-zinc-200 hover:text-white transition-all flex items-center gap-1 group text-left shadow-sm"
+                      className="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 hover:bg-[#f0f7ff] dark:hover:bg-slate-700 border border-blue-200 dark:border-slate-700 hover:border-[#1d4ed8] text-[11px] text-[#0c1829] dark:text-slate-200 transition-all flex items-center gap-1 group text-left shadow-xs"
                     >
                       <span>{sug}</span>
-                      <ArrowRight className="w-3 h-3 text-[#60a5fa] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3 h-3 text-[#1d4ed8] dark:text-blue-400 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </button>
                   ))}
                 </div>
@@ -390,7 +390,7 @@ Puedo orientarte con precisión sobre:
           ))}
 
           {isLoading && (
-            <div className="flex items-center gap-2 text-xs text-[#60a5fa] bg-[#1c1e22] p-3 rounded-2xl rounded-tl-none max-w-[70%] border border-white/10">
+            <div className="flex items-center gap-2 text-xs text-[#1d4ed8] dark:text-blue-400 bg-[#f0f7ff] dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[70%] border border-blue-100 dark:border-slate-700">
               <Loader2 className="w-4 h-4 animate-spin shrink-0" />
               <span>Analizando y preparando respuesta...</span>
             </div>
@@ -400,7 +400,7 @@ Puedo orientarte con precisión sobre:
         </div>
 
         {/* Input y Botón de Envío */}
-        <div className="p-3 bg-[#16181c] border-t border-white/10">
+        <div className="p-3 bg-[#f0f7ff] dark:bg-slate-950 border-t border-blue-100 dark:border-slate-800">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -414,12 +414,12 @@ Puedo orientarte con precisión sobre:
               onChange={(e) => setInput(e.target.value)}
               placeholder="Pregúntale a nuestro asesor (ej. ¿Qué balanzas soporta?)..."
               disabled={isLoading}
-              className="flex-1 bg-[#111214] border border-white/15 rounded-2xl px-4 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#2563eb] transition-colors shadow-sm"
+              className="flex-1 bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#0c1829] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#1d4ed8] transition-colors shadow-xs"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="p-3 rounded-2xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-40 text-white font-bold transition-all shadow-md shadow-blue-950/40 shrink-0 cursor-pointer"
+              className="p-3 rounded-2xl bg-[#1d4ed8] hover:bg-[#1e40af] disabled:opacity-40 text-white font-bold transition-all shadow-sm shrink-0 cursor-pointer"
               aria-label="Enviar pregunta"
             >
               <Send className="w-4 h-4" />

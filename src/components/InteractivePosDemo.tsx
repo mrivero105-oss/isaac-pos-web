@@ -100,16 +100,16 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
 }) => {
   return (
     <div id="simulador" className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-4 pb-0">
-      <div className="rounded-2xl bg-[#111214] border border-white/15 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xl">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#60a5fa] font-semibold">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#1d4ed8] dark:text-blue-400 font-semibold">
             <MonitorPlay className="w-3.5 h-3.5" />
             <span>Terminal Interactiva en Vivo</span>
           </div>
-          <h3 className="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#0c1829] dark:text-white tracking-tight">
             ¿Quieres operar la caja bimonetaria directamente en tu navegador?
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-400">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             Escanea artículos del catálogo, prueba la tasa BCV en vivo y ejecuta
             cobros mixtos sin saturar la pantalla principal.
           </p>
@@ -120,7 +120,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
             <button
               type="button"
               onClick={onOpenTerminal}
-              className="px-5 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg shadow-blue-950/40 transition-colors cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
             >
               <span>Abrir Terminal en Vivo</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal("demo_gratis")}
-              className="px-4 py-3 rounded-xl border border-white/15 bg-[#1c1e22] hover:border-[#2563eb] text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="px-4 py-3 rounded-xl border border-blue-200 dark:border-slate-700 bg-[#f0f7ff] dark:bg-slate-800 hover:border-[#1d4ed8] text-xs font-semibold text-[#0c1829] dark:text-white transition-colors cursor-pointer"
             >
               Agendar Demo Guiada
             </button>

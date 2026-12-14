@@ -115,7 +115,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#111214",
+  themeColor: "#ffffff",
 };
 
 const jsonLd = {
@@ -243,14 +243,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("isaac_theme");if(t==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col carbon-surface text-[#f4f4f5] selection:bg-[#2563eb]/30`}>
+      <body className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-white dark:bg-[#0b1120] text-[#0c1829] dark:text-slate-100 selection:bg-[#1d4ed8]/15 dark:selection:bg-[#2563eb]/30 transition-colors duration-200`}>
         <GoogleAdsTag />
         {children}
         <Analytics />

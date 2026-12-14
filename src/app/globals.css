@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --background: #111214;
-  --foreground: #f4f4f5;
-  --card-bg: #1c1e22;
-  --card-border: rgba(255, 255, 255, 0.1);
-  color-scheme: dark;
+  --background: #ffffff;
+  --foreground: #0c1829;
+  --card-bg: #ffffff;
+  --card-border: #dbeafe;
+  color-scheme: light;
 }
 
 html.dark {
-  --background: #111214;
-  --foreground: #f4f4f5;
-  --card-bg: #1c1e22;
-  --card-border: rgba(255, 255, 255, 0.1);
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
   color-scheme: dark;
 }
 
@@ -25,34 +25,52 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.carbon-surface {
+.ice-surface {
   background:
-    radial-gradient(circle at 82% 0%, rgba(37, 99, 235, 0.14), transparent 45%),
-    radial-gradient(circle at 12% 95%, rgba(37, 99, 235, 0.06), transparent 40%),
-    #111214;
+    radial-gradient(circle at 86% 0%, rgba(29, 78, 216, 0.08), transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(5, 150, 105, 0.07), transparent 42%),
+    #ffffff;
 }
 
-/* Custom Scrollbar Carbon Pro */
+html.dark .ice-surface {
+  background:
+    radial-gradient(circle at 86% 0%, rgba(37, 99, 235, 0.14), transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(16, 185, 129, 0.08), transparent 42%),
+    #0b1120;
+}
+
+/* Custom Scrollbar Azul Hielo & Esmeralda */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #111214;
+  background: #f0f7ff;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0b1120;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 /* Selection */
 ::selection {
-  background-color: rgba(37, 99, 235, 0.28);
+  background-color: rgba(29, 78, 216, 0.14);
+  color: #0c1829;
+}
+html.dark ::selection {
+  background-color: rgba(37, 99, 235, 0.32);
   color: #ffffff;
 }
 

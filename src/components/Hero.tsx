@@ -145,27 +145,27 @@ export const Hero: React.FC<HeroProps> = ({
   const currentLoad = CARBON_LOAD_PROFILES[loadLevel];
 
   return (
-    <section className="relative pt-24 pb-10 sm:pb-12 carbon-surface text-[#f4f4f5] border-b border-white/10 overflow-hidden">
+    <section className="relative pt-24 pb-10 sm:pb-12 ice-surface text-[#0c1829] dark:text-slate-100 border-b border-blue-100 dark:border-slate-800 overflow-hidden">
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* LAYOUT PANORÁMICO SPLIT: Izquierda Propuesta + Telemetría | Derecha Escenario Interactivo */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
-          {/* COLUMNA IZQUIERDA (4 cols en 2xl/xl: Titular, CTAs, Núcleo Técnico) */}
+          {/* COLUMNA IZQUIERDA (4 cols) */}
           <div className="xl:col-span-4 space-y-5 pt-2">
-            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#60a5fa]">
-              <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-700 font-mono text-[11px] uppercase tracking-[0.16em] text-[#1d4ed8] dark:text-blue-400 font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
               <span>Alto Volumen · Comercios &amp; Cadenas</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl xl:text-[2.85rem] 2xl:text-[3.3rem] font-bold tracking-[-0.03em] leading-[1.04] text-white">
+            <h1 className="font-display text-3xl sm:text-5xl xl:text-[2.85rem] 2xl:text-[3.3rem] font-bold tracking-[-0.03em] leading-[1.04] text-[#0c1829] dark:text-white">
               Construido para acelerar{" "}
-              <span className="text-[#60a5fa]">
+              <span className="text-[#1d4ed8] dark:text-blue-400">
                 cuando tu tienda está al límite.
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Sistema POS y ERP sobre{" "}
-              <strong className="text-zinc-200 font-semibold">
+              <strong className="text-[#0c1829] dark:text-white font-semibold">
                 PostgreSQL 16 local
               </strong>
               . Factura en USD y Bolívares a tasa BCV, imprime en fiscales
@@ -173,12 +173,12 @@ export const Hero: React.FC<HeroProps> = ({
               arqueo ciego, incluso sin internet.
             </p>
 
-            {/* Botones de Acción */}
+            {/* Botones de Acción (Azul Rey + Esmeralda) */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenModal("demo_gratis")}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-blue-950/50 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
               >
                 <span>Solicitar Demo en Vivo</span>
                 <ArrowRight className="w-4 h-4" />
@@ -188,29 +188,29 @@ export const Hero: React.FC<HeroProps> = ({
                 <button
                   type="button"
                   onClick={onOpenTerminal}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#f0f7ff] dark:hover:bg-slate-800 border border-blue-200 dark:border-slate-700 text-[#0c1829] dark:text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer"
                 >
-                  <MonitorPlay className="w-4 h-4 text-[#60a5fa]" />
+                  <MonitorPlay className="w-4 h-4 text-[#1d4ed8] dark:text-blue-400" />
                   <span>Abrir Terminal</span>
                 </button>
               ) : (
                 <a
                   href="#simulador"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#f0f7ff] dark:hover:bg-slate-800 border border-blue-200 dark:border-slate-700 text-[#0c1829] dark:text-white text-xs sm:text-sm font-semibold shadow-xs transition-all"
                 >
-                  <MonitorPlay className="w-4 h-4 text-[#60a5fa]" />
+                  <MonitorPlay className="w-4 h-4 text-[#1d4ed8] dark:text-blue-400" />
                   <span>Abrir Terminal</span>
                 </a>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-zinc-400">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400">
               <span>Desde $12/mes o $199 Perpetua</span>
               {onOpenVideoDemo && (
                 <button
                   type="button"
                   onClick={onOpenVideoDemo}
-                  className="inline-flex items-center gap-1.5 text-[#60a5fa] hover:text-white transition-colors cursor-pointer font-semibold"
+                  className="inline-flex items-center gap-1.5 text-[#1d4ed8] dark:text-blue-400 hover:underline transition-colors cursor-pointer font-semibold"
                 >
                   <Play className="w-3 h-3 fill-current" />
                   <span>Recorrido técnico (40s)</span>
@@ -218,55 +218,55 @@ export const Hero: React.FC<HeroProps> = ({
               )}
             </div>
 
-            {/* Tarjeta Compacta de Telemetría del Núcleo (aprovecha el lateral izquierdo) */}
-            <div className="rounded-2xl bg-[#1c1e22]/90 border border-white/10 p-4 space-y-3">
+            {/* Tarjeta de Especificaciones de Mostrador */}
+            <div className="rounded-2xl bg-[#f0f7ff] dark:bg-slate-900/80 border border-blue-200/80 dark:border-slate-800 p-4 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#1d4ed8] dark:text-blue-400 font-semibold">
                   Especificaciones de Mostrador
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#059669] dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
                   OFFLINE / LAN
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
-                    <Database className="w-3 h-3 text-[#60a5fa]" />
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0b1120] border border-blue-100 dark:border-slate-800">
+                  <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                    <Database className="w-3 h-3 text-[#1d4ed8] dark:text-blue-400" />
                     <span>Motor SQL</span>
                   </div>
-                  <div className="mt-1 font-mono font-bold text-white">
+                  <div className="mt-1 font-mono font-bold text-[#0c1829] dark:text-white">
                     PostgreSQL 16
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
-                    <Zap className="w-3 h-3 text-amber-400" />
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0b1120] border border-blue-100 dark:border-slate-800">
+                  <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                    <Zap className="w-3 h-3 text-amber-500" />
                     <span>Tasa BCV</span>
                   </div>
-                  <div className="mt-1 font-mono font-bold text-white tabular-nums">
+                  <div className="mt-1 font-mono font-bold text-[#059669] dark:text-emerald-400 tabular-nums">
                     Bs. {rateValue.toFixed(2)}
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
-                    <Printer className="w-3 h-3 text-emerald-400" />
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0b1120] border border-blue-100 dark:border-slate-800">
+                  <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                    <Printer className="w-3 h-3 text-[#059669]" />
                     <span>Fiscales</span>
                   </div>
-                  <div className="mt-1 font-mono font-bold text-white">
+                  <div className="mt-1 font-mono font-bold text-[#0c1829] dark:text-white">
                     HKA / Bixolon / ESC
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
-                    <ShieldCheck className="w-3 h-3 text-[#60a5fa]" />
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#0b1120] border border-blue-100 dark:border-slate-800">
+                  <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                    <ShieldCheck className="w-3 h-3 text-[#1d4ed8] dark:text-blue-400" />
                     <span>Cierre</span>
                   </div>
-                  <div className="mt-1 font-mono font-bold text-white">
+                  <div className="mt-1 font-mono font-bold text-[#0c1829] dark:text-white">
                     Arqueo Ciego X/Z
                   </div>
                 </div>
@@ -274,9 +274,9 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* COLUMNA DERECHA (8 cols: Escenario Interactivo Unificado de 4 Pestañas) */}
-          <div className="xl:col-span-8 rounded-2xl border border-white/10 bg-[#1c1e22] shadow-2xl overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#16181c]">
+          {/* COLUMNA DERECHA (8 cols): Escenario Interactivo Unificado de 4 Pestañas */}
+          <div className="xl:col-span-8 rounded-2xl border border-blue-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_24px_60px_-15px_rgba(12,24,41,0.12)] dark:shadow-2xl overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-blue-100 dark:border-slate-800 bg-[#f0f7ff]/80 dark:bg-slate-950/60">
               <div className="flex flex-wrap items-center gap-1.5">
                 {STAGE_TABS.map((tab) => {
                   const isActive = tab.id === activeView;
@@ -287,8 +287,8 @@ export const Hero: React.FC<HeroProps> = ({
                       onClick={() => setActiveView(tab.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                         isActive
-                          ? "bg-[#2563eb] text-white shadow-sm"
-                          : "text-zinc-400 hover:text-white hover:bg-white/5"
+                          ? "bg-[#1d4ed8] text-white shadow-sm"
+                          : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white hover:bg-white dark:hover:bg-slate-800"
                       }`}
                     >
                       <span className="font-mono text-[10px] opacity-80">
@@ -301,10 +301,10 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+                <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
+                      isBcvLive ? "bg-[#059669]" : "bg-amber-500"
                     }`}
                   />
                   <span>BCV: Bs. {rateValue.toFixed(2)}</span>
@@ -314,7 +314,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={() => setIsZoomed(true)}
                     aria-label="Ampliar captura del terminal a tamaño real"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111214] text-[11px] font-medium text-zinc-300 hover:text-[#60a5fa] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:text-[#1d4ed8] dark:hover:text-blue-400 transition-colors cursor-pointer"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Ampliar 1:1</span>
@@ -331,13 +331,12 @@ export const Hero: React.FC<HeroProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="p-4 sm:p-5 bg-[#111214] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+                  className="p-4 sm:p-5 bg-[#f8fbff] dark:bg-[#0b1120] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
                 >
-                  {/* Captura Real acotada <= 720px para nitidez absoluta */}
                   <div className="lg:col-span-9">
                     <div
                       onClick={() => setIsZoomed(true)}
-                      className="group relative max-w-[720px] mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#0b0c0e] shadow-2xl cursor-zoom-in"
+                      className="group relative max-w-[720px] mx-auto rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-[#0c1829] shadow-lg cursor-zoom-in"
                     >
                       <Image
                         src="/real-system/v24_pos_terminal.png?v=20261117"
@@ -348,30 +347,29 @@ export const Hero: React.FC<HeroProps> = ({
                         unoptimized
                         className="w-full h-auto block"
                       />
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#111214]/90 border border-white/10 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-md">
-                        <Maximize2 className="w-3 h-3 text-[#60a5fa]" />
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#0c1829]/90 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-md">
+                        <Maximize2 className="w-3 h-3 text-blue-400" />
                         <span>Ver detalle 1024px</span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Checklist rápido lateral */}
                   <div className="lg:col-span-3 space-y-2.5">
-                    <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-3.5 space-y-2">
-                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold">
+                    <div className="rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800 p-3.5 space-y-2 shadow-xs">
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-400 font-semibold">
                         Flujo de Caja
                       </p>
-                      <ul className="space-y-2 text-xs text-zinc-300">
+                      <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                           <span>Código de barras y balanza USB</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                           <span>Cobro mixto USD + Bs + Pago Móvil</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                           <span>2da pantalla QR y Corte Z</span>
                         </li>
                       </ul>
@@ -380,10 +378,10 @@ export const Hero: React.FC<HeroProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveView("estres")}
-                      className="w-full py-2.5 px-3 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 text-[11px] font-mono text-zinc-300 hover:text-white flex items-center justify-between transition-colors cursor-pointer"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#f0f7ff] dark:hover:bg-slate-800 border border-blue-200 dark:border-slate-700 text-[11px] font-mono text-[#0c1829] dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-xs"
                     >
                       <span>Probar Estrés 5x</span>
-                      <ArrowRight className="w-3 h-3 text-[#60a5fa]" />
+                      <ArrowRight className="w-3 h-3 text-[#1d4ed8] dark:text-blue-400" />
                     </button>
                   </div>
                 </motion.div>
@@ -396,7 +394,7 @@ export const Hero: React.FC<HeroProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="p-4 sm:p-5 bg-[#111214]"
+                  className="p-4 sm:p-5 bg-[#f8fbff] dark:bg-[#0b1120]"
                 >
                   <LiveCustomerDisplayPanel initialTab="qr" />
                 </motion.div>
@@ -409,7 +407,7 @@ export const Hero: React.FC<HeroProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="p-4 sm:p-5 bg-[#111214]"
+                  className="p-4 sm:p-5 bg-[#f8fbff] dark:bg-[#0b1120]"
                 >
                   <LiveBlindAuditPanel />
                 </motion.div>
@@ -422,19 +420,19 @@ export const Hero: React.FC<HeroProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="p-5 sm:p-7 bg-[#111214]"
+                  className="p-5 sm:p-7 bg-[#f8fbff] dark:bg-[#0b1120]"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-blue-100 dark:border-slate-800">
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#60a5fa]">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#1d4ed8] dark:text-blue-400 font-semibold">
                         Simulación referencial en LAN local (PostgreSQL 16)
                       </span>
-                      <h3 className="mt-1 font-display text-xl font-bold text-white">
+                      <h3 className="mt-1 font-display text-xl font-bold text-[#0c1829] dark:text-white">
                         Prueba de Estrés en Hora Pico
                       </h3>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 bg-[#1c1e22] p-1.5 rounded-xl border border-white/10 font-mono text-xs self-start sm:self-auto">
+                    <div className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-blue-100 dark:border-slate-800 font-mono text-xs self-start sm:self-auto">
                       {([1, 3, 5] as LoadLevel[]).map((lvl) => {
                         const isSelected = loadLevel === lvl;
                         return (
@@ -444,8 +442,8 @@ export const Hero: React.FC<HeroProps> = ({
                             onClick={() => setLoadLevel(lvl)}
                             className={`px-3.5 py-2 rounded-lg transition cursor-pointer ${
                               isSelected
-                                ? "bg-[#2563eb] text-white font-bold shadow-sm"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-[#1d4ed8] text-white font-bold shadow-sm"
+                                : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white"
                             }`}
                           >
                             {CARBON_LOAD_PROFILES[lvl].badge}
@@ -456,53 +454,51 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
-                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                    <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-blue-100 dark:border-slate-800 shadow-xs">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 uppercase">
                         <span>Cajas Simultáneas</span>
-                        <span className="text-zinc-500">
-                          {currentLoad.planTag}
-                        </span>
+                        <span>{currentLoad.planTag}</span>
                       </div>
-                      <div className="mt-2 text-3xl font-bold text-white tabular-nums">
+                      <div className="mt-2 text-3xl font-bold text-[#0c1829] dark:text-white tabular-nums">
                         {currentLoad.cajas}
                       </div>
-                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                      <div className="mt-4 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#2563eb] transition-all duration-300"
+                          className="h-full bg-[#1d4ed8] transition-all duration-300"
                           style={{ width: currentLoad.bar1 }}
                         />
                       </div>
                     </div>
 
-                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                    <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-blue-100 dark:border-slate-800 shadow-xs">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 uppercase">
                         <span>Emisión Local</span>
-                        <span className="text-emerald-400 font-semibold">
+                        <span className="text-[#059669] dark:text-emerald-400 font-semibold">
                           {currentLoad.statusLabel}
                         </span>
                       </div>
-                      <div className="mt-2 text-3xl font-bold text-[#60a5fa] tabular-nums">
+                      <div className="mt-2 text-3xl font-bold text-[#059669] dark:text-emerald-400 tabular-nums">
                         {currentLoad.latency}
                       </div>
-                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                      <div className="mt-4 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-emerald-400 transition-all duration-300"
+                          className="h-full bg-[#059669] transition-all duration-300"
                           style={{ width: currentLoad.bar2 }}
                         />
                       </div>
                     </div>
 
-                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                    <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-blue-100 dark:border-slate-800 shadow-xs">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 uppercase">
                         <span>Capacidad Estimada</span>
-                        <span className="text-zinc-500">OFFLINE LAN</span>
+                        <span>OFFLINE LAN</span>
                       </div>
-                      <div className="mt-2 text-3xl font-bold text-white tabular-nums">
+                      <div className="mt-2 text-3xl font-bold text-[#0c1829] dark:text-white tabular-nums">
                         {currentLoad.throughput}
                       </div>
-                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                      <div className="mt-4 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-white transition-all duration-300"
+                          className="h-full bg-[#0c1829] dark:bg-white transition-all duration-300"
                           style={{ width: currentLoad.bar3 }}
                         />
                       </div>
@@ -512,8 +508,8 @@ export const Hero: React.FC<HeroProps> = ({
               )}
             </AnimatePresence>
 
-            <div className="px-5 py-2.5 border-t border-white/10 bg-[#16181c] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-200 font-semibold">
+            <div className="px-5 py-2.5 border-t border-blue-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#0c1829] dark:text-slate-200 font-semibold">
                 {currentStage.badge}
               </span>
               <span>{currentStage.caption}</span>
@@ -525,21 +521,21 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Modal Zoom 1:1 (max 1024px) */}
       {isZoomed && (
         <div
-          className="fixed inset-0 z-50 bg-[#111214]/92 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0c1829]/85 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setIsZoomed(false)}
         >
           <div
-            className="relative max-w-[1024px] w-full rounded-2xl bg-[#1c1e22] border border-white/15 shadow-2xl overflow-hidden"
+            className="relative max-w-[1024px] w-full rounded-2xl bg-[#0c1829] border border-slate-700 shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 text-xs text-zinc-300">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 text-xs text-slate-300">
               <span className="font-mono">
                 Terminal Cajero · Resolución Original 1024×551px
               </span>
               <button
                 type="button"
                 onClick={() => setIsZoomed(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

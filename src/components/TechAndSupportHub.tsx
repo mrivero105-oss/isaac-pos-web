@@ -73,7 +73,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
   return (
     <section
       id="tecnologia"
-      className="relative bg-[#16181c] text-[#f4f4f5] border-b border-white/10"
+      className="relative bg-white dark:bg-[#0b1120] text-[#0c1829] dark:text-slate-100 border-b border-blue-100 dark:border-slate-800 transition-colors duration-200"
     >
       <span
         id="seguridad"
@@ -99,16 +99,16 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
       {/* Cabecera */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1d4ed8] dark:text-blue-400 font-semibold mb-2">
             03 // Ingeniería, Hardware &amp; Retorno
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-[#0c1829] dark:text-white leading-tight">
             Hardware abierto, arquitectura local y despliegue asistido.
           </h2>
         </div>
 
-        {/* Selector en Pills integrado en la cabecera para ahorrar altura */}
-        <div className="p-1 rounded-2xl bg-[#111214] border border-white/10 overflow-x-auto scrollbar-none shrink-0">
+        {/* Selector en Pills */}
+        <div className="p-1 rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 overflow-x-auto scrollbar-none shrink-0">
           <div className="flex items-center gap-1 min-w-max">
             {TECH_TABS.map((t) => {
               const isSelected = activeTab === t.id;
@@ -119,8 +119,8 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
                   onClick={() => setActiveTab(t.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#2563eb] text-white font-bold shadow-sm"
-                      : "text-zinc-400 hover:bg-white/5 hover:text-white font-medium"
+                      ? "bg-[#1d4ed8] text-white font-bold shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:text-[#0c1829] dark:hover:text-white font-medium"
                   }`}
                 >
                   <span className="font-mono text-[10px] opacity-80">

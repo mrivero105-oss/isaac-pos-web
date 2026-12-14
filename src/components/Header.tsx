@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
 
@@ -13,7 +13,11 @@ interface HeaderProps {
   onToggleTheme?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenModal,
+  theme = "light",
+  onToggleTheme,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("inicio");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,28 +69,44 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
     { id: "faq", label: "Preguntas", href: "#faq" },
   ];
 
+  const isDark = theme === "dark";
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-all duration-200 ${
-        scrolled
-          ? "bg-[#111214]/95 border-white/10 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.8)]"
-          : "bg-[#111214]/85 border-white/10"
-      } text-[#f4f4f5]`}
+      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-xl border-b transition-all duration-200 ${
+        isDark
+          ? scrolled
+            ? "bg-[#0b1120]/95 border-slate-800 text-slate-100 shadow-lg"
+            : "bg-[#0b1120]/85 border-slate-800/70 text-slate-100"
+          : scrolled
+          ? "bg-white/95 border-blue-100 text-[#0c1829] shadow-[0_8px_30px_-12px_rgba(12,24,41,0.08)]"
+          : "bg-white/90 border-blue-100/80 text-[#0c1829]"
+      }`}
     >
       <div className="max-w-[1600px] mx-auto h-16 px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         {/* Marca + Navegación */}
         <div className="flex items-center gap-6 xl:gap-8 min-w-0">
           <a href="#" className="flex items-center gap-3 shrink-0">
             <Image
-              src="/isaac-logo-horizontal-dark.png"
+              src={
+                isDark
+                  ? "/isaac-logo-horizontal-dark.png"
+                  : "/isaac-logo-horizontal.png"
+              }
               alt="Isaac POS"
               width={787}
               height={256}
               priority
               unoptimized
-              className="h-8 w-auto object-contain"
+              className="h-8 sm:h-9 w-auto object-contain"
             />
-            <span className="hidden xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">
+            <span
+              className={`hidden xl:inline-block font-mono text-[10px] px-2.5 py-0.5 rounded-full border font-semibold ${
+                isDark
+                  ? "bg-slate-900 border-slate-700 text-blue-300"
+                  : "bg-[#f0f7ff] border-blue-200 text-[#1d4ed8]"
+              }`}
+            >
               V24.04 PRO
             </span>
           </a>
@@ -100,8 +120,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
                   href={item.href}
                   className={`px-3 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-white/10 text-[#60a5fa] font-semibold"
-                      : "text-zinc-400 hover:text-white hover:bg-white/5"
+                      ? isDark
+                        ? "bg-white/10 text-blue-400 font-semibold"
+                        : "bg-[#f0f7ff] text-[#1d4ed8] font-semibold"
+                      : isDark
+                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      : "text-slate-600 hover:text-[#0c1829] hover:bg-slate-100/80"
                   }`}
                 >
                   {item.label}
@@ -111,32 +135,61 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
           </nav>
         </div>
 
-        {/* Telemetría & Acción Derecha */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Telemetría & Acciones */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <div
             title="Paridad oficial BCV sincronizada en tiempo real"
-            className="hidden md:flex items-center gap-3.5 px-3.5 py-1.5 rounded-lg bg-[#1c1e22] border border-white/10 text-[11px] font-mono text-zinc-400 tabular-nums shrink-0"
+            className={`hidden md:flex items-center gap-3.5 px-3.5 py-1.5 rounded-xl border text-[11px] font-mono tabular-nums shrink-0 ${
+              isDark
+                ? "bg-slate-900 border-slate-800 text-slate-300"
+                : "bg-[#f0f7ff] border-blue-100 text-slate-600"
+            }`}
           >
             <span className="hidden xl:inline">
-              MOTOR: <strong className="text-white">PGSQL 16</strong>
+              MOTOR:{" "}
+              <strong className="text-[#0c1829] dark:text-white">
+                PGSQL 16
+              </strong>
             </span>
             <span className="flex items-center gap-1.5">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isBcvLive ? "bg-emerald-400 animate-pulse" : "bg-[#2563eb]"
+                  isBcvLive ? "bg-[#059669] animate-pulse" : "bg-amber-500"
                 }`}
               />
               <span>
                 BCV:{" "}
-                <strong className="text-[#60a5fa]">
+                <strong className="text-[#1d4ed8] dark:text-blue-400">
                   Bs. {bcvRate.toFixed(2)}
                 </strong>
               </span>
             </span>
-            <span className="hidden xl:inline text-emerald-400 font-semibold">
+            <span className="hidden xl:inline text-[#059669] dark:text-emerald-400 font-semibold">
               100% LOCAL
             </span>
           </div>
+
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={
+                isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+              }
+              title={isDark ? "Modo Claro" : "Modo Oscuro"}
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                isDark
+                  ? "border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
+                  : "border-blue-100 bg-white text-slate-600 hover:text-[#1d4ed8] hover:bg-[#f0f7ff]"
+              }`}
+            >
+              {isDark ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+          )}
 
           <button
             type="button"
@@ -146,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
               });
               onOpenModal("demo_gratis");
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-950/40 transition-all cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-bold uppercase tracking-wider shadow-sm shadow-blue-600/20 transition-all cursor-pointer whitespace-nowrap"
           >
             <span>Solicitar Demo</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -156,7 +209,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Abrir menú"
-            className="lg:hidden w-9 h-9 rounded-lg border border-white/10 bg-[#1c1e22] text-zinc-200 flex items-center justify-center"
+            className={`lg:hidden w-9 h-9 rounded-xl border flex items-center justify-center ${
+              isDark
+                ? "border-slate-800 bg-slate-900 text-slate-200"
+                : "border-blue-100 bg-white text-[#0c1829]"
+            }`}
           >
             {mobileMenuOpen ? (
               <X className="w-4 h-4" />
@@ -169,27 +226,33 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
 
       {/* Menú Móvil */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#111214] px-4 py-4 space-y-1.5 text-zinc-200">
+        <div
+          className={`lg:hidden border-t px-4 py-4 space-y-1.5 ${
+            isDark
+              ? "bg-[#0b1120] border-slate-800 text-slate-200"
+              : "bg-white border-blue-100 text-[#0c1829]"
+          }`}
+        >
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5 hover:text-white transition-colors"
+              className="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-[#f0f7ff] dark:hover:bg-slate-800 transition-colors"
             >
               {item.label}
             </a>
           ))}
-          <div className="pt-3 flex items-center justify-between gap-3 border-t border-white/10">
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+          <div className="pt-3 flex items-center justify-between gap-3 border-t border-blue-100 dark:border-slate-800">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
+                  isBcvLive ? "bg-[#059669]" : "bg-amber-500"
                 }`}
               />
               <span>
                 BCV:{" "}
-                <strong className="text-[#60a5fa]">
+                <strong className="text-[#1d4ed8] dark:text-blue-400">
                   Bs. {bcvRate.toFixed(2)}
                 </strong>
               </span>
@@ -200,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
                 setMobileMenuOpen(false);
                 onOpenModal("demo_gratis");
               }}
-              className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#2563eb]"
+              className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#1d4ed8]"
             >
               Solicitar Demo
             </button>

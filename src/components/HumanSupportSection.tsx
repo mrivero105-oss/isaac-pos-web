@@ -42,57 +42,55 @@ const DEPLOYMENT_STEPS = [
 export const HumanSupportSection: React.FC = () => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
-      <div className="max-w-2xl mb-8">
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+      <div className="max-w-2xl mb-6">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0c1829] dark:text-white tracking-tight mb-2">
           Protocolo de implementación guiada 1 a 1.
         </h3>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
           No entregamos instaladores desatendidos. Un ingeniero de soporte se
           conecta a tu equipo, estructura tu inventario inicial y deja el
           mostrador operativo.
         </p>
       </div>
 
-      {/* 4 Fases Estructurales */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {DEPLOYMENT_STEPS.map((item) => (
           <div
             key={item.step}
-            className="rounded-2xl p-6 bg-[#1c1e22] border border-white/10 flex flex-col justify-between"
+            className="rounded-2xl p-5 bg-[#f0f7ff]/70 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#60a5fa] font-semibold mb-4">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#1d4ed8] dark:text-blue-400 font-semibold mb-3">
                 <span>FASE {item.step}</span>
-                <span className="text-zinc-400 font-normal">
+                <span className="text-slate-500 dark:text-slate-400 font-normal">
                   {item.scope}
                 </span>
               </div>
-              <h4 className="font-display text-sm font-bold text-white mb-2">
+              <h4 className="font-display text-sm font-bold text-[#0c1829] dark:text-white mb-2">
                 {item.title}
               </h4>
-              <p className="text-zinc-400 text-xs leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
                 {item.description}
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-[#60a5fa] font-medium">
+            <div className="mt-4 pt-3 border-t border-blue-200/60 dark:border-slate-800 text-[11px] font-mono text-[#059669] dark:text-emerald-400 font-semibold">
               {item.deliverable}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Bloque Ejecutivo de Coordinación */}
-      <div className="rounded-2xl bg-[#111214] text-white border border-[#2563eb]/35 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xl">
+      <div className="rounded-2xl bg-[#0c1829] text-white border border-slate-800 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-lg">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-[#60a5fa] mb-1">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1 font-semibold">
             Mesa de Ingeniería Comercial
           </div>
           <h4 className="font-display text-base sm:text-lg font-bold text-white">
             ¿Deseas validar la compatibilidad con los equipos actuales de tu
             local?
           </h4>
-          <p className="text-zinc-300 text-xs sm:text-sm mt-1">
+          <p className="text-slate-300 text-xs sm:text-sm mt-1">
             Coordinamos una sesión diagnóstica remota de 15 minutos por AnyDesk
             antes de tu adquisición.
           </p>
@@ -105,7 +103,7 @@ export const HumanSupportSection: React.FC = () => {
           onClick={() =>
             trackGoogleAdsEvent("click_whatsapp", { location: "human_support" })
           }
-          className="px-5 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 shadow-lg shadow-blue-950/40"
+          className="px-5 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 shadow-sm"
         >
           <span>Solicitar diagnóstico técnico</span>
           <ArrowUpRight className="w-4 h-4" />

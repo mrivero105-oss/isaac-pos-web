@@ -13,11 +13,11 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
 }) => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
-      <div className="max-w-2xl mb-8">
-        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
+      <div className="max-w-2xl mb-6">
+        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0c1829] dark:text-white mb-2">
           Motor PostgreSQL 16 local en servidor y SQLite WAL en cajas móviles.
         </h3>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
           Las aplicaciones web puras se detienen cuando falla el proveedor de
           internet. Isaac POS V24.04 opera offline-first en tu red local sobre
           PostgreSQL 16 ACID con respaldos cifrados AES-256-GCM en Google Drive,
@@ -26,16 +26,15 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Especificaciones Técnicas del Motor (5 cols) */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#111214] text-white border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-2xl bg-[#0c1829] text-white border border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-lg">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] block mb-1.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-blue-300 block mb-1.5">
               Arquitectura de Persistencia
             </span>
             <h4 className="font-display text-lg font-bold text-white mb-3">
               PostgreSQL 16 Local + Espejo Cifrado AES-256
             </h4>
-            <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-6">
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
               Diseñado para concurrencia real multi-caja sin bloqueos de
               archivo, aislamiento por empresa (RLS) y precisión aritmética
               Vortex. Los módulos opcionales de IA, OCR y Bot WhatsApp operan
@@ -44,13 +43,13 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
 
             <div className="divide-y divide-white/10 border-t border-white/10 text-xs">
               <div className="py-3 flex items-center justify-between">
-                <span className="text-zinc-400">Base de datos servidor PC</span>
+                <span className="text-slate-400">Base de datos servidor PC</span>
                 <span className="font-mono font-semibold text-white">
                   PostgreSQL 16 ACID
                 </span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-zinc-400">
+                <span className="text-slate-400">
                   Almacenamiento móvil offline
                 </span>
                 <span className="font-mono font-semibold text-white">
@@ -58,7 +57,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                 </span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-zinc-400">
+                <span className="text-slate-400">
                   Respaldos y licenciamiento
                 </span>
                 <span className="font-mono font-semibold text-white">
@@ -66,7 +65,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                 </span>
               </div>
               <div className="py-3 flex items-center justify-between">
-                <span className="text-zinc-400">Operación de mostrador</span>
+                <span className="text-slate-400">Operación de mostrador</span>
                 <span className="font-mono font-semibold text-emerald-400">
                   100% Offline en LAN
                 </span>
@@ -75,37 +74,36 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
           </div>
         </div>
 
-        {/* Modalidades de Despliegue (7 cols) */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#1c1e22] border border-white/10">
+          <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#f0f7ff]/80 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold block mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-400 font-semibold block mb-1.5">
                 Servidor Win 10/11 x64 · Cajas Win 7/8.1/10/11
               </span>
-              <h4 className="font-display text-base font-bold text-white mb-2">
+              <h4 className="font-display text-base font-bold text-[#0c1829] dark:text-white mb-2">
                 Edición Estación de Mostrador
               </h4>
-              <p className="text-zinc-400 text-xs leading-relaxed mb-5">
+              <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-5">
                 Servidor principal en Windows 10/11 de 64-bit con soporte para
                 estaciones adicionales en red local (incluso PCs Windows
                 7/8.1).
               </p>
 
-              <div className="space-y-2.5 text-xs text-zinc-200">
+              <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>
                     Impresoras térmicas ESC/POS y fiscales SENIAT (HKA, Bixolon)
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>
                     Balanzas por puerto COM/USB en Windows (Torrey, CAS, Toledo)
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#60a5fa] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>
                     Disparo de gaveta RJ11 + espejo cifrado en Drive/OneDrive
                   </span>
@@ -129,37 +127,37 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                   );
                 }
               }}
-              className="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Solicitar despliegue PC</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#1c1e22] border border-white/10">
+          <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#f0f7ff]/80 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold block mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#059669] dark:text-emerald-400 font-semibold block mb-1.5">
                 Android 7.0 o Superior
               </span>
-              <h4 className="font-display text-base font-bold text-white mb-2">
+              <h4 className="font-display text-base font-bold text-[#0c1829] dark:text-white mb-2">
                 Edición Móvil &amp; Tablet
               </h4>
-              <p className="text-zinc-400 text-xs leading-relaxed mb-5">
+              <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-5">
                 Para preventa en piso comercial, recepción de almacén o
                 terminales portátiles (SUNMI, PAX).
               </p>
 
-              <div className="space-y-2.5 text-xs text-zinc-200">
+              <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>Sincronización LAN/WiFi local con estación central</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>Impresoras térmicas portátiles vía Bluetooth</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                   <span>Lectura de códigos mediante cámara integrada</span>
                 </div>
               </div>
@@ -181,7 +179,7 @@ export const UltraEditionShowcase: React.FC<UltraEditionShowcaseProps> = ({
                   );
                 }
               }}
-              className="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-[#111214] hover:border-[#2563eb] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="mt-6 w-full py-2.5 px-4 rounded-xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#1d4ed8] text-[#0c1829] dark:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Consultar terminal Android</span>
               <ArrowRight className="w-3.5 h-3.5" />

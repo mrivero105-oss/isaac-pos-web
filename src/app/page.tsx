@@ -40,10 +40,39 @@ export default function Home() {
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [videoDemoOpen, setVideoDemoOpen] = useState(false);
   const [terminalModalOpen, setTerminalModalOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    document.documentElement.classList.add("dark");
+    try {
+      const saved = localStorage.getItem("isaac_theme");
+      if (saved === "dark") {
+        setTheme("dark");
+        document.documentElement.classList.add("dark");
+      } else {
+        setTheme("light");
+        document.documentElement.classList.remove("dark");
+      }
+    } catch {
+      // Fallback seguro a modo claro
+    }
   }, []);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("isaac_theme", next);
+      } catch {
+        // Ignorar si almacenamiento está restringido
+      }
+      if (next === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      return next;
+    });
+  };
 
   const handleOpenModal = (plan: string = "pro_anual") => {
     trackGoogleAdsEvent("open_checkout_modal", { plan });
@@ -70,6 +99,8 @@ export default function Home() {
       <Header
         onOpenModal={handleOpenModal}
         onOpenAiChat={handleOpenAiChat}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {/* Flujo Principal Ejecutivo de 5 Secciones */}
@@ -101,7 +132,7 @@ export default function Home() {
         <TechAndSupportHub onOpenModal={handleOpenModal} />
 
         {/* 5. Clientes Verificados y Preguntas Frecuentes en paralelo */}
-        <section className="bg-[#111214] border-b border-white/10">
+        <section className="bg-[#f0f7ff]/70 dark:bg-[#0b1120] border-b border-blue-100 dark:border-slate-800">
           <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-12 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
             <div className="xl:col-span-5">
               <Testimonials />
