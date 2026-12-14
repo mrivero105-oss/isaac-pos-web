@@ -144,7 +144,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 pb-4">
       {/* Selector Horizontal en Pills */}
       <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#1c1e22] border border-white/10 mb-8">
         {INDUSTRIES.map((ind) => {
@@ -223,7 +223,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
           {activeIndustry.useLiveAudit ? (
             <LiveBlindAuditPanel />
           ) : (
-            <div className="rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl">
+            <div className="rounded-2xl bg-[#1c1e22] border border-white/10 overflow-hidden shadow-2xl max-w-[720px] mx-auto">
               <div className="flex items-center justify-between px-4 py-2.5 bg-[#16181c] border-b border-white/10 text-[11px] font-mono text-zinc-300">
                 <span>{activeIndustry.name}</span>
                 <span className="text-[10px] text-[#60a5fa]">

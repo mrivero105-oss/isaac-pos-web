@@ -33,7 +33,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
   return (
     <section
       id="sistema-real"
-      className="relative bg-[#16181c] border-b border-white/10 text-[#f4f4f5] py-12 sm:py-16"
+      className="relative bg-[#16181c] border-b border-white/10 text-[#f4f4f5] py-10 sm:py-12"
     >
       <span
         id="rubros"
@@ -41,7 +41,7 @@ export const ProductAndIndustryHub: React.FC<ProductAndIndustryHubProps> = ({
       />
 
       {/* Cabecera Compacta + Switch Módulos / Rubros */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-6 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pb-5 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
             01 // Arquitectura Operativa &amp; Rubros

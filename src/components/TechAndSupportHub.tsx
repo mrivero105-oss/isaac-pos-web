@@ -97,22 +97,19 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
       />
 
       {/* Cabecera */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-6">
-        <div className="max-w-3xl">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
             03 // Ingeniería, Hardware &amp; Retorno
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight">
-            Especificaciones de hardware abierto, arquitectura local y despliegue
-            asistido.
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
+            Hardware abierto, arquitectura local y despliegue asistido.
           </h2>
         </div>
-      </div>
 
-      {/* Selector en Pills */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-1.5 rounded-2xl bg-[#111214] border border-white/10 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-max">
+        {/* Selector en Pills integrado en la cabecera para ahorrar altura */}
+        <div className="p-1 rounded-2xl bg-[#111214] border border-white/10 overflow-x-auto scrollbar-none shrink-0">
+          <div className="flex items-center gap-1 min-w-max">
             {TECH_TABS.map((t) => {
               const isSelected = activeTab === t.id;
               return (
@@ -120,7 +117,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id)}
-                  className={`flex-1 px-4 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
+                  className={`px-3.5 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? "bg-[#2563eb] text-white font-bold shadow-sm"
                       : "text-zinc-400 hover:bg-white/5 hover:text-white font-medium"
@@ -129,8 +126,7 @@ export const TechAndSupportHub: React.FC<TechAndSupportHubProps> = ({
                   <span className="font-mono text-[10px] opacity-80">
                     {t.code}
                   </span>
-                  <span className="hidden sm:inline">{t.label}</span>
-                  <span className="sm:hidden">{t.shortLabel}</span>
+                  <span>{t.shortLabel}</span>
                 </button>
               );
             })}

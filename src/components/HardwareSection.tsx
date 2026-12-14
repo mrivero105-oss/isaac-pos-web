@@ -95,7 +95,7 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
 
 export const HardwareSection: React.FC = () => {
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
       <div className="max-w-2xl mb-8">
         <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
           Compatibilidad abierta con periféricos estándar de la industria.
@@ -107,7 +107,7 @@ export const HardwareSection: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
         {HARDWARE_DEVICES.map((dev, idx) => {
           const Icon = dev.icon;
           return (

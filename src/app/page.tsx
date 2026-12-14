@@ -100,9 +100,17 @@ export default function Home() {
         {/* 4. Ingeniería, Arqueo, Hardware, ROI y Soporte */}
         <TechAndSupportHub onOpenModal={handleOpenModal} />
 
-        {/* 5. Clientes Verificados y Preguntas Frecuentes */}
-        <Testimonials />
-        <Faq />
+        {/* 5. Clientes Verificados y Preguntas Frecuentes en paralelo */}
+        <section className="bg-[#111214] border-b border-white/10">
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-12 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
+            <div className="xl:col-span-5">
+              <Testimonials />
+            </div>
+            <div className="xl:col-span-7">
+              <Faq />
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Pie de Página */}

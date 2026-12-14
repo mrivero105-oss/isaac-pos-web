@@ -41,7 +41,7 @@ const DEPLOYMENT_STEPS = [
 
 export const HumanSupportSection: React.FC = () => {
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
       <div className="max-w-2xl mb-8">
         <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
           Protocolo de implementación guiada 1 a 1.

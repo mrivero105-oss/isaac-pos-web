@@ -42,57 +42,49 @@ export const Faq: React.FC = () => {
   };
 
   return (
-    <section
-      id="faq"
-      className="relative bg-[#16181c] text-[#f4f4f5]"
-    >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Columna Izquierda (4 cols) */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
-              05 // Consultas Frecuentes
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
-              Especificaciones operativas y dudas antes de implementar.
-            </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              Respuestas directas sobre autonomía offline, periféricos
-              compatibles, modalidades de licencia y migración.
-            </p>
-          </div>
-
-          {/* Columna Derecha Acordeón Carbon Pro (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl bg-[#1c1e22] border border-white/10 divide-y divide-white/10 px-6 sm:px-8 shadow-xl">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openIdx === idx;
-              return (
-                <div key={idx} className="py-5">
-                  <button
-                    type="button"
-                    onClick={() => toggle(idx)}
-                    className="w-full text-left flex items-start justify-between gap-4 font-semibold text-white text-sm sm:text-base focus:outline-none cursor-pointer"
-                  >
-                    <span>{item.q}</span>
-                    <span className="text-[#60a5fa] shrink-0 mt-0.5">
-                      {isOpen ? (
-                        <Minus className="w-4 h-4" />
-                      ) : (
-                        <Plus className="w-4 h-4" />
-                      )}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="pt-3 pr-8 text-zinc-300 text-xs sm:text-sm leading-relaxed">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+    <div id="faq" className="scroll-mt-20 text-[#f4f4f5] space-y-6">
+      <div className="pb-5 border-b border-white/10 space-y-1.5">
+        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
+          05 // Consultas Frecuentes
         </div>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
+          Especificaciones y dudas operativas.
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-400">
+          Autonomía offline, periféricos compatibles, modalidades de licencia y
+          migración.
+        </p>
       </div>
-    </section>
+
+      {/* Acordeón Carbon Pro */}
+      <div className="rounded-2xl bg-[#1c1e22] border border-white/10 divide-y divide-white/10 px-5 sm:px-7 shadow-xl">
+        {FAQ_ITEMS.map((item, idx) => {
+          const isOpen = openIdx === idx;
+          return (
+            <div key={idx} className="py-4">
+              <button
+                type="button"
+                onClick={() => toggle(idx)}
+                className="w-full text-left flex items-start justify-between gap-4 font-semibold text-white text-xs sm:text-sm focus:outline-none cursor-pointer"
+              >
+                <span>{item.q}</span>
+                <span className="text-[#60a5fa] shrink-0 mt-0.5">
+                  {isOpen ? (
+                    <Minus className="w-4 h-4" />
+                  ) : (
+                    <Plus className="w-4 h-4" />
+                  )}
+                </span>
+              </button>
+              {isOpen && (
+                <div className="pt-2.5 pr-6 text-zinc-300 text-xs sm:text-[13px] leading-relaxed">
+                  {item.a}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 };

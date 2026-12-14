@@ -99,7 +99,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
   onOpenTerminal,
 }) => {
   return (
-    <div id="simulador" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+    <div id="simulador" className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-4 pb-0">
       <div className="rounded-2xl bg-[#111214] border border-white/15 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xl">
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#60a5fa] font-semibold">

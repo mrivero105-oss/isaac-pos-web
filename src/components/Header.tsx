@@ -73,10 +73,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
           : "bg-[#111214]/85 border-white/10"
       } text-[#f4f4f5]`}
     >
-      <div className="max-w-[1280px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-[1600px] mx-auto h-16 px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         {/* Marca + Navegación */}
-        <div className="flex items-center gap-6 min-w-0">
-          <a href="#" className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-6 xl:gap-8 min-w-0">
+          <a href="#" className="flex items-center gap-3 shrink-0">
             <Image
               src="/isaac-logo-horizontal-dark.png"
               alt="Isaac POS"
@@ -86,12 +86,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
               unoptimized
               className="h-8 w-auto object-contain"
             />
-            <span className="hidden 2xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">
+            <span className="hidden xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">
               V24.04 PRO
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -115,9 +115,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
         <div className="flex items-center gap-3 shrink-0">
           <div
             title="Paridad oficial BCV sincronizada en tiempo real"
-            className="hidden md:flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#1c1e22] border border-white/10 text-[11px] font-mono text-zinc-400 tabular-nums shrink-0"
+            className="hidden md:flex items-center gap-3.5 px-3.5 py-1.5 rounded-lg bg-[#1c1e22] border border-white/10 text-[11px] font-mono text-zinc-400 tabular-nums shrink-0"
           >
-            <span className="hidden 2xl:inline">
+            <span className="hidden xl:inline">
               MOTOR: <strong className="text-white">PGSQL 16</strong>
             </span>
             <span className="flex items-center gap-1.5">

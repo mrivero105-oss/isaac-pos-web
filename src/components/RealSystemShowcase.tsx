@@ -342,7 +342,7 @@ export const RealSystemShowcase: React.FC = () => {
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 pb-4">
       {/* Navegador Unificado de 4 Pilares (Módulos + Suite ERP en el mismo bloque compacto) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-[#111214] border border-white/10 mb-6">
         {PILLARS.map((pillar) => {
@@ -469,7 +469,7 @@ export const RealSystemShowcase: React.FC = () => {
                 ) : activeSubModule.liveMode === "arqueo" ? (
                   <LiveBlindAuditPanel />
                 ) : (
-                  <div className="rounded-xl bg-[#0b0c0e] border border-white/10 overflow-hidden shadow-xl">
+                  <div className="rounded-xl bg-[#0b0c0e] border border-white/10 overflow-hidden shadow-xl max-w-[700px] mx-auto">
                     <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#111214] border-b border-white/10 text-[11px] font-mono text-zinc-300">
                       <span>{activeSubModule.name}</span>
                       <button

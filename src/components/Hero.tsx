@@ -145,37 +145,36 @@ export const Hero: React.FC<HeroProps> = ({
   const currentLoad = CARBON_LOAD_PROFILES[loadLevel];
 
   return (
-    <section className="relative pt-24 sm:pt-26 pb-12 sm:pb-16 carbon-surface text-[#f4f4f5] border-b border-white/10 overflow-hidden">
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabecera Ejecutiva Compacta */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#60a5fa]">
+    <section className="relative pt-24 pb-10 sm:pb-12 carbon-surface text-[#f4f4f5] border-b border-white/10 overflow-hidden">
+      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10">
+        {/* LAYOUT PANORÁMICO SPLIT: Izquierda Propuesta + Telemetría | Derecha Escenario Interactivo */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
+          {/* COLUMNA IZQUIERDA (4 cols en 2xl/xl: Titular, CTAs, Núcleo Técnico) */}
+          <div className="xl:col-span-4 space-y-5 pt-2">
+            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#60a5fa]">
               <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
-              <span>Alto Volumen · Minimarkets, Farmacias &amp; Ferreterías</span>
+              <span>Alto Volumen · Comercios &amp; Cadenas</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.04] text-white">
+            <h1 className="font-display text-3xl sm:text-5xl xl:text-[2.85rem] 2xl:text-[3.3rem] font-bold tracking-[-0.03em] leading-[1.04] text-white">
               Construido para acelerar{" "}
               <span className="text-[#60a5fa]">
                 cuando tu tienda está al límite.
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               Sistema POS y ERP sobre{" "}
               <strong className="text-zinc-200 font-semibold">
                 PostgreSQL 16 local
               </strong>
-              . Factura en USD y Bolívares a tasa BCV, emite en impresoras
-              fiscales SENIAT, proyecta QR en segunda pantalla y blinda tus
-              cierres con arqueo ciego, incluso sin internet.
+              . Factura en USD y Bolívares a tasa BCV, imprime en fiscales
+              SENIAT, proyecta QR en segunda pantalla y blinda tus cierres con
+              arqueo ciego, incluso sin internet.
             </p>
-          </div>
 
-          {/* 2 Acciones Principales + Video Demo */}
-          <div className="flex flex-col items-start lg:items-end gap-2.5 shrink-0">
-            <div className="flex flex-wrap items-center gap-2.5">
+            {/* Botones de Acción */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenModal("demo_gratis")}
@@ -214,296 +213,311 @@ export const Hero: React.FC<HeroProps> = ({
                   className="inline-flex items-center gap-1.5 text-[#60a5fa] hover:text-white transition-colors cursor-pointer font-semibold"
                 >
                   <Play className="w-3 h-3 fill-current" />
-                  <span>Ver recorrido técnico (40s)</span>
+                  <span>Recorrido técnico (40s)</span>
                 </button>
               )}
             </div>
-          </div>
-        </div>
 
-        {/* ÚNICO ESCENARIO UNIFICADO CON 4 PESTAÑAS */}
-        <div className="mt-8 rounded-2xl border border-white/10 bg-[#1c1e22] shadow-2xl overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#16181c]">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {STAGE_TABS.map((tab) => {
-                const isActive = tab.id === activeView;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveView(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
-                      isActive
-                        ? "bg-[#2563eb] text-white shadow-sm"
-                        : "text-zinc-400 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <span className="font-mono text-[10px] opacity-80">
-                      {tab.code}
-                    </span>
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
-                  }`}
-                />
-                <span>BCV: Bs. {rateValue.toFixed(2)}</span>
+            {/* Tarjeta Compacta de Telemetría del Núcleo (aprovecha el lateral izquierdo) */}
+            <div className="rounded-2xl bg-[#1c1e22]/90 border border-white/10 p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] font-semibold">
+                  Especificaciones de Mostrador
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  OFFLINE / LAN
+                </span>
               </div>
-              {activeView === "pos" && (
-                <button
-                  type="button"
-                  onClick={() => setIsZoomed(true)}
-                  aria-label="Ampliar captura del terminal a tamaño real"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111214] text-[11px] font-medium text-zinc-300 hover:text-[#60a5fa] transition-colors cursor-pointer"
-                >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Ampliar 1:1</span>
-                </button>
-              )}
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
+                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
+                    <Database className="w-3 h-3 text-[#60a5fa]" />
+                    <span>Motor SQL</span>
+                  </div>
+                  <div className="mt-1 font-mono font-bold text-white">
+                    PostgreSQL 16
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
+                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
+                    <Zap className="w-3 h-3 text-amber-400" />
+                    <span>Tasa BCV</span>
+                  </div>
+                  <div className="mt-1 font-mono font-bold text-white tabular-nums">
+                    Bs. {rateValue.toFixed(2)}
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
+                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
+                    <Printer className="w-3 h-3 text-emerald-400" />
+                    <span>Fiscales</span>
+                  </div>
+                  <div className="mt-1 font-mono font-bold text-white">
+                    HKA / Bixolon / ESC
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#111214] border border-white/5">
+                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
+                    <ShieldCheck className="w-3 h-3 text-[#60a5fa]" />
+                    <span>Cierre</span>
+                  </div>
+                  <div className="mt-1 font-mono font-bold text-white">
+                    Arqueo Ciego X/Z
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            {activeView === "pos" && (
-              <motion.div
-                key="pos"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-4 sm:p-6 bg-[#111214]"
-              >
-                <div className="lg:col-span-8">
-                  <div
+          {/* COLUMNA DERECHA (8 cols: Escenario Interactivo Unificado de 4 Pestañas) */}
+          <div className="xl:col-span-8 rounded-2xl border border-white/10 bg-[#1c1e22] shadow-2xl overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#16181c]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {STAGE_TABS.map((tab) => {
+                  const isActive = tab.id === activeView;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveView(tab.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                        isActive
+                          ? "bg-[#2563eb] text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white hover:bg-white/5"
+                      }`}
+                    >
+                      <span className="font-mono text-[10px] opacity-80">
+                        {tab.code}
+                      </span>
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isBcvLive ? "bg-emerald-400" : "bg-[#2563eb]"
+                    }`}
+                  />
+                  <span>BCV: Bs. {rateValue.toFixed(2)}</span>
+                </div>
+                {activeView === "pos" && (
+                  <button
+                    type="button"
                     onClick={() => setIsZoomed(true)}
-                    className="group relative max-w-[730px] mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#0b0c0e] shadow-2xl cursor-zoom-in"
+                    aria-label="Ampliar captura del terminal a tamaño real"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111214] text-[11px] font-medium text-zinc-300 hover:text-[#60a5fa] transition-colors cursor-pointer"
                   >
-                    <Image
-                      src="/real-system/v24_pos_terminal.png?v=20261117"
-                      alt="Terminal Cajero Isaac POS Edición Ultra V24.04"
-                      width={1024}
-                      height={551}
-                      priority
-                      unoptimized
-                      className="w-full h-auto block"
-                    />
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#111214]/90 border border-white/10 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-md">
-                      <Maximize2 className="w-3 h-3 text-[#60a5fa]" />
-                      <span>Ver detalle 1024px</span>
-                    </div>
-                  </div>
-                </div>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Ampliar 1:1</span>
+                  </button>
+                )}
+              </div>
+            </div>
 
-                <div className="lg:col-span-4 space-y-4">
-                  <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#60a5fa] font-semibold">
-                        Telemetría del Núcleo
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        ONLINE / OFFLINE
-                      </span>
-                    </div>
-
-                    <div className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                        <span className="flex items-center gap-2 text-zinc-400">
-                          <Database className="w-3.5 h-3.5 text-[#60a5fa]" />
-                          Motor SQL
-                        </span>
-                        <span className="font-mono font-semibold text-white">
-                          PostgreSQL 16
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                        <span className="flex items-center gap-2 text-zinc-400">
-                          <Zap className="w-3.5 h-3.5 text-amber-400" />
-                          Tasa Oficial
-                        </span>
-                        <span className="font-mono font-semibold tabular-nums text-white">
-                          Bs. {rateValue.toFixed(2)} / $
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                        <span className="flex items-center gap-2 text-zinc-400">
-                          <Printer className="w-3.5 h-3.5 text-emerald-400" />
-                          Fiscales
-                        </span>
-                        <span className="font-mono font-semibold text-white">
-                          Bixolon / HKA / ESC
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between py-1">
-                        <span className="flex items-center gap-2 text-zinc-400">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#60a5fa]" />
-                          Cierre
-                        </span>
-                        <span className="font-mono font-semibold text-white">
-                          Arqueo Ciego X/Z
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-4 space-y-2">
-                    <p className="text-xs font-semibold text-white">
-                      En una sola pantalla de mostrador:
-                    </p>
-                    <ul className="space-y-1.5 text-xs text-zinc-400">
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Código de barras y balanza USB</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Cobro mixto ($ + Bs + Pago Móvil)</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Facturación sin depender de internet</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeView === "visor" && (
-              <motion.div
-                key="visor"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="p-4 sm:p-6 bg-[#111214]"
-              >
-                <LiveCustomerDisplayPanel initialTab="qr" />
-              </motion.div>
-            )}
-
-            {activeView === "arqueo" && (
-              <motion.div
-                key="arqueo"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="p-4 sm:p-6 bg-[#111214]"
-              >
-                <LiveBlindAuditPanel />
-              </motion.div>
-            )}
-
-            {activeView === "estres" && (
-              <motion.div
-                key="estres"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="p-5 sm:p-8 bg-[#111214]"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#60a5fa]">
-                      Simulación referencial en LAN local (PostgreSQL 16)
-                    </span>
-                    <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-white">
-                      Prueba de Estrés en Hora Pico
-                    </h3>
-                  </div>
-
-                  <div className="inline-flex items-center gap-1.5 bg-[#1c1e22] p-1.5 rounded-xl border border-white/10 font-mono text-xs self-start sm:self-auto">
-                    {([1, 3, 5] as LoadLevel[]).map((lvl) => {
-                      const isSelected = loadLevel === lvl;
-                      return (
-                        <button
-                          key={lvl}
-                          type="button"
-                          onClick={() => setLoadLevel(lvl)}
-                          className={`px-3.5 py-2 rounded-lg transition cursor-pointer ${
-                            isSelected
-                              ? "bg-[#2563eb] text-white font-bold shadow-sm"
-                              : "text-zinc-400 hover:text-white"
-                          }`}
-                        >
-                          {CARBON_LOAD_PROFILES[lvl].badge}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5 font-mono">
-                  <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
-                      <span>Cajas Simultáneas</span>
-                      <span className="text-zinc-500">
-                        {currentLoad.planTag}
-                      </span>
-                    </div>
-                    <div className="mt-2 text-3xl font-bold text-white tabular-nums">
-                      {currentLoad.cajas}
-                    </div>
-                    <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-[#2563eb] transition-all duration-300"
-                        style={{ width: currentLoad.bar1 }}
+            <AnimatePresence mode="wait">
+              {activeView === "pos" && (
+                <motion.div
+                  key="pos"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="p-4 sm:p-5 bg-[#111214] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+                >
+                  {/* Captura Real acotada <= 720px para nitidez absoluta */}
+                  <div className="lg:col-span-9">
+                    <div
+                      onClick={() => setIsZoomed(true)}
+                      className="group relative max-w-[720px] mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#0b0c0e] shadow-2xl cursor-zoom-in"
+                    >
+                      <Image
+                        src="/real-system/v24_pos_terminal.png?v=20261117"
+                        alt="Terminal Cajero Isaac POS Edición Ultra V24.04"
+                        width={1024}
+                        height={551}
+                        priority
+                        unoptimized
+                        className="w-full h-auto block"
                       />
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#111214]/90 border border-white/10 text-white text-[11px] font-medium flex items-center gap-1.5 shadow-md">
+                        <Maximize2 className="w-3 h-3 text-[#60a5fa]" />
+                        <span>Ver detalle 1024px</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
-                      <span>Emisión Local</span>
-                      <span className="text-emerald-400 font-semibold">
-                        {currentLoad.statusLabel}
+                  {/* Checklist rápido lateral */}
+                  <div className="lg:col-span-3 space-y-2.5">
+                    <div className="rounded-xl bg-[#1c1e22] border border-white/10 p-3.5 space-y-2">
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#60a5fa] font-semibold">
+                        Flujo de Caja
+                      </p>
+                      <ul className="space-y-2 text-xs text-zinc-300">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>Código de barras y balanza USB</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>Cobro mixto USD + Bs + Pago Móvil</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>2da pantalla QR y Corte Z</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveView("estres")}
+                      className="w-full py-2.5 px-3 rounded-xl bg-[#1c1e22] hover:bg-zinc-800 border border-white/10 text-[11px] font-mono text-zinc-300 hover:text-white flex items-center justify-between transition-colors cursor-pointer"
+                    >
+                      <span>Probar Estrés 5x</span>
+                      <ArrowRight className="w-3 h-3 text-[#60a5fa]" />
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+
+              {activeView === "visor" && (
+                <motion.div
+                  key="visor"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="p-4 sm:p-5 bg-[#111214]"
+                >
+                  <LiveCustomerDisplayPanel initialTab="qr" />
+                </motion.div>
+              )}
+
+              {activeView === "arqueo" && (
+                <motion.div
+                  key="arqueo"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="p-4 sm:p-5 bg-[#111214]"
+                >
+                  <LiveBlindAuditPanel />
+                </motion.div>
+              )}
+
+              {activeView === "estres" && (
+                <motion.div
+                  key="estres"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="p-5 sm:p-7 bg-[#111214]"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                    <div>
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#60a5fa]">
+                        Simulación referencial en LAN local (PostgreSQL 16)
                       </span>
+                      <h3 className="mt-1 font-display text-xl font-bold text-white">
+                        Prueba de Estrés en Hora Pico
+                      </h3>
                     </div>
-                    <div className="mt-2 text-3xl font-bold text-[#60a5fa] tabular-nums">
-                      {currentLoad.latency}
-                    </div>
-                    <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-emerald-400 transition-all duration-300"
-                        style={{ width: currentLoad.bar2 }}
-                      />
+
+                    <div className="inline-flex items-center gap-1.5 bg-[#1c1e22] p-1.5 rounded-xl border border-white/10 font-mono text-xs self-start sm:self-auto">
+                      {([1, 3, 5] as LoadLevel[]).map((lvl) => {
+                        const isSelected = loadLevel === lvl;
+                        return (
+                          <button
+                            key={lvl}
+                            type="button"
+                            onClick={() => setLoadLevel(lvl)}
+                            className={`px-3.5 py-2 rounded-lg transition cursor-pointer ${
+                              isSelected
+                                ? "bg-[#2563eb] text-white font-bold shadow-sm"
+                                : "text-zinc-400 hover:text-white"
+                            }`}
+                          >
+                            {CARBON_LOAD_PROFILES[lvl].badge}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
-                      <span>Capacidad Estimada</span>
-                      <span className="text-zinc-500">OFFLINE LAN</span>
+                  <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
+                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
+                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                        <span>Cajas Simultáneas</span>
+                        <span className="text-zinc-500">
+                          {currentLoad.planTag}
+                        </span>
+                      </div>
+                      <div className="mt-2 text-3xl font-bold text-white tabular-nums">
+                        {currentLoad.cajas}
+                      </div>
+                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#2563eb] transition-all duration-300"
+                          style={{ width: currentLoad.bar1 }}
+                        />
+                      </div>
                     </div>
-                    <div className="mt-2 text-3xl font-bold text-white tabular-nums">
-                      {currentLoad.throughput}
+
+                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
+                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                        <span>Emisión Local</span>
+                        <span className="text-emerald-400 font-semibold">
+                          {currentLoad.statusLabel}
+                        </span>
+                      </div>
+                      <div className="mt-2 text-3xl font-bold text-[#60a5fa] tabular-nums">
+                        {currentLoad.latency}
+                      </div>
+                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-emerald-400 transition-all duration-300"
+                          style={{ width: currentLoad.bar2 }}
+                        />
+                      </div>
                     </div>
-                    <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-white transition-all duration-300"
-                        style={{ width: currentLoad.bar3 }}
-                      />
+
+                    <div className="bg-[#1c1e22] rounded-xl p-5 border border-white/10">
+                      <div className="flex items-center justify-between text-[11px] text-zinc-400 uppercase">
+                        <span>Capacidad Estimada</span>
+                        <span className="text-zinc-500">OFFLINE LAN</span>
+                      </div>
+                      <div className="mt-2 text-3xl font-bold text-white tabular-nums">
+                        {currentLoad.throughput}
+                      </div>
+                      <div className="mt-4 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-white transition-all duration-300"
+                          style={{ width: currentLoad.bar3 }}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-          <div className="px-5 py-3 border-t border-white/10 bg-[#16181c] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-200 font-semibold">
-              {currentStage.badge}
-            </span>
-            <span>{currentStage.caption}</span>
+            <div className="px-5 py-2.5 border-t border-white/10 bg-[#16181c] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-200 font-semibold">
+                {currentStage.badge}
+              </span>
+              <span>{currentStage.caption}</span>
+            </div>
           </div>
         </div>
       </div>

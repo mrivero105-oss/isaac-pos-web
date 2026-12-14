@@ -130,51 +130,49 @@ export const Testimonials: React.FC = () => {
   const activeStars = hoverRating ?? rating;
 
   return (
-    <section
+    <div
       id="testimonios"
-      className="relative border-b border-white/10 bg-[#111214] text-[#f4f4f5]"
+      className="scroll-mt-20 text-[#f4f4f5] space-y-6"
     >
-      {/* Cabecera de Clientes Verificados */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-6 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
+      {/* Cabecera Compacta de Clientes Verificados */}
+      <div className="pb-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold">
             04 // Clientes Verificados
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
-            Establecimientos en operación con licencia auditada.
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
+            Comercios con licencia auditada.
           </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            Cada testimonio publicado corresponde a un comercio real validado contra nuestro registro de licencias.
+          <p className="text-xs sm:text-sm text-zinc-400">
+            Valoraciones validadas contra nuestro registro de licencias.
           </p>
         </div>
 
-        <div className="flex items-center self-start lg:self-auto">
-          <button
-            type="button"
-            onClick={() => setShowForm((prev) => !prev)}
-            className="px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs inline-flex items-center gap-2 shadow-lg shadow-blue-950/40 transition-colors cursor-pointer"
-          >
-            {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-            <span>{showForm ? "Cerrar formulario" : "Registrar experiencia"}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setShowForm((prev) => !prev)}
+          className="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs inline-flex items-center gap-1.5 shadow-lg shadow-blue-950/40 transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+        >
+          {showForm ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+          <span>{showForm ? "Cerrar" : "Registrar experiencia"}</span>
+        </button>
       </div>
 
       {/* Grilla de Reseñas Reales */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div>
         {isLoadingReviews ? (
-          <div className="py-8 text-center text-xs text-zinc-400 font-mono">
+          <div className="py-6 text-center text-xs text-zinc-400 font-mono">
             Cargando reseñas verificadas del registro oficial...
           </div>
         ) : approvedReviews.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-4">
             {approvedReviews.map((rev) => (
               <article
                 key={rev.id}
-                className="rounded-2xl bg-[#1c1e22] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
+                className="rounded-2xl bg-[#1c1e22] border border-white/10 p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                  <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/10">
                     <div className="flex items-center gap-0.5">
                       {[...Array(rev.rating)].map((_, i) => (
                         <Star
@@ -184,10 +182,10 @@ export const Testimonials: React.FC = () => {
                       ))}
                     </div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                      Licencia Verificada · {rev.verifiedDate}
+                      Verificada · {rev.verifiedDate}
                     </span>
                   </div>
-                  <p className="text-zinc-100 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-zinc-100 text-xs sm:text-sm leading-relaxed mb-4">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
@@ -197,7 +195,7 @@ export const Testimonials: React.FC = () => {
                     <div className="font-semibold text-white">
                       {rev.name}
                     </div>
-                    <div className="text-zinc-400">
+                    <div className="text-zinc-400 text-[11px]">
                       {rev.role} — {rev.business}
                     </div>
                   </div>
@@ -209,15 +207,15 @@ export const Testimonials: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="max-w-xl space-y-1.5">
+          <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-6 space-y-4">
+            <div className="space-y-1.5">
               <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#60a5fa] font-semibold">
                 Registro de Licencias Auditadas
               </div>
-              <h3 className="font-display text-lg font-bold text-white">
+              <h3 className="font-display text-base sm:text-lg font-bold text-white">
                 Publicamos únicamente valoraciones verificadas contra licencia activa.
               </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Cada testimonio pasa por auditoría manual antes de hacerse público. Si tu comercio ya opera con Isaac POS, comparte tu evaluación operativa.
               </p>
             </div>
@@ -225,7 +223,7 @@ export const Testimonials: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
-                className="shrink-0 self-start sm:self-center px-4 py-2.5 rounded-xl border border-[#2563eb]/40 bg-[#111214] hover:border-[#2563eb] text-[#60a5fa] font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#2563eb]/40 bg-[#111214] hover:border-[#2563eb] text-[#60a5fa] font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Enviar primera valoración</span>
@@ -477,6 +475,6 @@ export const Testimonials: React.FC = () => {
           </div>
         )}
       </div>
-    </section>
+    </div>
   );
 };

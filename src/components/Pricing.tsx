@@ -199,9 +199,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
       id="precios"
       className="relative border-b border-white/10 bg-[#111214] text-[#f4f4f5]"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-12">
         {/* Cabecera de Licenciamiento */}
-        <div className="pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60a5fa] font-semibold mb-2">
               02 // Licenciamiento Corporativo
@@ -245,8 +245,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           </div>
         </div>
 
-        {/* 3 Tarjetas de Planes */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 4 Tarjetas Panorámicas de Licenciamiento */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
           {/* Plan 1: Emprendedor */}
           <div className="rounded-2xl bg-[#1c1e22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
             <div>
@@ -428,6 +428,58 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               className="mt-8 w-full py-3.5 px-4 rounded-xl bg-white hover:bg-zinc-200 text-[#111214] font-bold text-xs transition-all cursor-pointer"
             >
               Adquirir Licencia Perpetua
+            </button>
+          </div>
+
+          {/* Bloque 4: Despliegue Multi-Sede & Garantía */}
+          <div className="rounded-2xl bg-[#16181c] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <h3 className="font-display text-lg font-bold text-white">
+                  Proyecto Multi-Sede
+                </h3>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#60a5fa] bg-[#2563eb]/15 border border-[#2563eb]/35 px-2.5 py-1 rounded-full font-semibold">
+                  A Medida
+                </span>
+              </div>
+
+              <div className="pb-6 mb-6 border-b border-white/10">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-3xl font-bold text-white font-mono tracking-tight">
+                    4+ Cajas
+                  </span>
+                </div>
+                <div className="text-xs text-zinc-400 mt-1.5 font-mono">
+                  Cadenas, supermercados y almacenes en red
+                </div>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm text-zinc-300">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Garantía comercial de 30 días sin riesgo</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Instalación remota 1 a 1 vía AnyDesk</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Migración inicial de catálogo Excel incluida</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Pago Móvil BCV · Transferencia · Zelle · USDT</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal("demo_gratis")}
+              className="mt-8 w-full py-3.5 px-4 rounded-xl border border-[#2563eb]/50 bg-[#2563eb]/15 hover:bg-[#2563eb] text-white font-semibold text-xs transition-all cursor-pointer"
+            >
+              Cotizar Multi-Terminal
             </button>
           </div>
         </div>
