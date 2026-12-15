@@ -24,7 +24,7 @@ export const LeadFormSchema = z.object({
     .max(120, "Nombre de negocio muy largo"),
   businessType: z.string().trim().max(50).optional().default("otro"),
   branchesCount: z.string().trim().max(20).optional().default("1"),
-  planInterested: z.string().trim().max(40).optional().default("pro_anual"),
+  planInterested: z.string().trim().max(40).optional().default("vitalicia_android"),
   message: z.string().trim().max(500, "Mensaje muy largo").optional(),
   turnstileToken: z.string().trim().max(2048).optional(),
   // Campo Honeypot para neutralizar bots automatizados silenciosamente en el endpoint
@@ -51,7 +51,7 @@ export const ChatMessageSchema = z.object({
 
 // Esquema de validación para intención de compra o acuerdo directo
 export const CheckoutIntentSchema = z.object({
-  planId: z.string().trim().max(40).default("pro_anual"),
+  planId: z.string().trim().max(40).default("vitalicia_android"),
   customerEmail: z
     .string()
     .trim()

@@ -20,7 +20,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
 
   const monthlyRevenue = totalMonthlySales * avgTicketPrice;
   const recoveredMoneyPerMonth = Math.round(monthlyRevenue * 0.018);
-  const lifetimeInvestment = 199 + Math.max(0, terminalsCount - 1) * 49;
+  const lifetimeInvestment = 170 + Math.max(0, terminalsCount - 1) * 49;
   const paybackDays = Math.max(
     1,
     Math.round((lifetimeInvestment / Math.max(1, recoveredMoneyPerMonth)) * 30)
@@ -29,7 +29,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
     paybackDays <= 60
       ? `~${paybackDays} ${paybackDays === 1 ? "día" : "días"} operativos`
       : `~${(paybackDays / 30).toFixed(1)} meses`;
-  const recommendedPlanKey = terminalsCount === 1 ? "vitalicia" : "pro_anual";
+  const recommendedPlanKey = terminalsCount === 1 ? "vitalicia" : "vitalicia_android";
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
@@ -191,7 +191,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
           >
             <span>
               {terminalsCount === 1
-                ? "Solicitar Licencia Perpetua ($199)"
+                ? "Solicitar Versión PC ($170 · 32% OFF)"
                 : `Cotizar configuración para ${terminalsCount} terminales`}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />

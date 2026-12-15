@@ -50,8 +50,8 @@ const INDUSTRIES: IndustryItem[] = [
       "Arqueo Ciego al cierre de turno para detectar faltantes de efectivo en dólares o bolívares al instante.",
     ],
     image: "/real-system/v24_pos_terminal.png",
-    recommendedPlanKey: "pro_anual",
-    recommendedPlanLabel: "Plan Profesional o Vitalicia",
+    recommendedPlanKey: "vitalicia_android",
+    recommendedPlanLabel: "Pack PC + Android ($204 · 32% OFF)",
   },
   {
     id: "farmacia",
@@ -70,8 +70,8 @@ const INDUSTRIES: IndustryItem[] = [
       "Kardex auditable de entradas y salidas por lote FEFO y operador responsable.",
     ],
     image: "/real-system/v24_inventario_kardex.png",
-    recommendedPlanKey: "pro_anual",
-    recommendedPlanLabel: "Plan Profesional (Hasta 3 Cajas)",
+    recommendedPlanKey: "vitalicia_android",
+    recommendedPlanLabel: "Pack PC + Android ($204 · 32% OFF)",
   },
   {
     id: "carniceria",
@@ -91,7 +91,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     useLiveAudit: true,
     recommendedPlanKey: "vitalicia",
-    recommendedPlanLabel: "Licencia Vitalicia ($199 Pago Único)",
+    recommendedPlanLabel: "Versión PC ($170 Pago Único · 32% OFF)",
   },
   {
     id: "ferreteria",
@@ -111,7 +111,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     image: "/real-system/v24_importador_facturas_ocr.png",
     recommendedPlanKey: "vitalicia",
-    recommendedPlanLabel: "Licencia Vitalicia ($199 Pago Único)",
+    recommendedPlanLabel: "Versión PC ($170 Pago Único · 32% OFF)",
   },
   {
     id: "multisede",
@@ -130,8 +130,8 @@ const INDUSTRIES: IndustryItem[] = [
       "Sincronización en red local (LAN/WiFi) sobre PostgreSQL 16 sin depender de internet externo.",
     ],
     image: "/real-system/v24_red_sucursales_multisede.png",
-    recommendedPlanKey: "vitalicia",
-    recommendedPlanLabel: "Licencia Vitalicia + Cajas Extra",
+    recommendedPlanKey: "vitalicia_android",
+    recommendedPlanLabel: "Pack PC + Android + Cajas Extra",
   },
 ];
 

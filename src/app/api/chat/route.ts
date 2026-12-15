@@ -19,25 +19,23 @@ const ISAAC_KNOWLEDGE = [
     ],
   },
   {
-    triggers: ["precio", "costo", "planes", "licencia", "vitalicia", "cuanto vale", "mensual", "anual", "promocion", "comprar"],
-    title: "Planes y Precios Transparentes",
-    reply: `**Planes de Isaac POS V24.04 Ultra (Sin comisiones por venta ni costos ocultos):** 💼💰
+    triggers: ["precio", "costo", "planes", "licencia", "vitalicia", "cuanto vale", "mensual", "anual", "promocion", "navidad", "oferta", "descuento", "comprar"],
+    title: "Oferta Navideña 32% OFF · Pago Único Sin Mensualidades",
+    reply: `**Oferta Navideña Isaac POS · 32% DE DESCUENTO (Pago único de por vida, sin mensualidades):** 🎄💰
 
-1. **Plan Emprendedor (1 Caja):**
-   * **$12 USD / mes** o **$99 USD / año** (Ahorras 2 meses).
-   * Tickets y ventas ilimitadas, cobro dual USD/Bs a tasa BCV en vivo, modo 100% offline, impresión térmica ESC/POS y corte de caja X y Z.
+1. **Versión PC (1 Admin + 1 Caja PC):**
+   * Antes ~~$250~~ → **$170 USD pago único** *(Ahorras $80 · 32% OFF)*.
+   * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
 
-2. **Plan Profesional (Hasta 3 Cajas en Red) - MÁS ELEGIDO:**
-   * **$24 USD / mes** o **$190 USD / año** (Ahorras 2 meses).
-   * **Arqueo Ciego Anti-Robo**, **Visor de Cliente en 2da Pantalla con QR Pago Móvil**, inventario multialmacén con kardex, sugerencias predictivas de reposición, auditoría inmutable y soporte prioritario por AnyDesk.
+2. **Pack PC + App Android (MÁS POPULAR):**
+   * Antes ~~$300~~ → **$204 USD pago único** *(Ahorras $96 · 32% OFF)*.
+   * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
 
-3. **Licencia Vitalicia Perpetua (Pago Único):**
-   * **$199 USD una sola vez** (De por vida, sin mensualidades jamás).
-   * Incluye 1 Usuario Administrador + 1 Terminal de Caja activa (+$49 USD pago único por cada caja extra), base de datos local bajo tu control absoluto, migración de inventario desde Excel e instalación remota 1 a 1.`,
+*Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`,
     suggestions: [
+      "Comprar Pack PC + Android ($204)",
+      "Comprar Versión PC ($170)",
       "¿Cómo comprar con Pago Móvil o Zelle?",
-      "¿Qué incluye la Licencia Vitalicia ($199)?",
-      "Solicitar demostración guiada",
     ],
   },
   {
@@ -125,8 +123,8 @@ const ISAAC_KNOWLEDGE = [
 
 Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla de inmediato por WhatsApp con nuestro equipo.`,
     suggestions: [
-      "Comprar Licencia Vitalicia ($199)",
-      "Comprar Plan Profesional ($24/mes)",
+      "Comprar Pack PC + Android ($204)",
+      "Comprar Versión PC ($170)",
       "Hablar con un asesor por WhatsApp",
     ],
   },
@@ -155,7 +153,7 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
 * **Capacitación Incluida:** Entrenamos a tus cajeros y encargados en vivo para que dominen la facturación bimonetaria y el arqueo ciego desde el primer día.`,
     suggestions: [
       "Agendar instalación asistida",
-      "¿Qué incluye la Licencia Vitalicia ($199)?",
+      "Ver Oferta Navideña 32% OFF ($170 / $204)",
       "Hablar con un asesor por WhatsApp",
     ],
   },
@@ -257,7 +255,7 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
 * **Cadenas y Multisucursales:** Monitoreo remoto de cajas en vivo y traslados de mercancía entre tiendas.`,
     suggestions: [
       "¿Cómo funciona sin internet?",
-      "¿Qué incluye la Licencia Vitalicia ($199)?",
+      "Ver Oferta Navideña 32% OFF ($170 / $204)",
       "Agendar instalación asistida",
     ],
   },
@@ -327,7 +325,7 @@ Puedo responderte con precisión sobre toda nuestra plataforma POS + ERP:
 * 🧾 **Impresoras Fiscales SENIAT & Térmicas:** Soporte para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas (Reportes X/Z e IGTF 3%) además de ESC/POS 58/80mm.
 * 🤖 **Bot WhatsApp IA, Contabilidad & Nómina:** Vendedor automático por WhatsApp, contabilidad PUC/NIIF y nómina Venezuela (IVSS, FAOV, RPE).
 * 🖥️ **Visor Cliente QR & Arqueo Ciego:** 2da pantalla con QR Pago Móvil/Binance, Farmacia/Lotes, Producción BOM y cierre ciego anti-faltantes.
-* 💰 **Planes Accesibles:** Desde **$12/mes**, Plan Profesional (**$24/mes**) o **Licencia Vitalicia por $199 USD** (pago único).
+* 💰 **Oferta Navideña 32% OFF (Pago Único sin mensualidades):** **Versión PC $170 USD** *(antes $250)* o **Pack PC + App Android $204 USD** *(antes $300)*.
 
 ¿Sobre qué módulo o especificación te gustaría profundizar?`,
   suggestions: [
@@ -353,7 +351,7 @@ Datos técnicos oficiales (100% veraces):
 - Visor Cliente 2da Pantalla: Productos en USD/Bs y QR dinámico de Pago Móvil y Binance Pay.
 - Suite POS + ERP: Arqueo Ciego Anti-Faltantes, Monitoreo de Cajas, Kardex, Reposición Predictiva, Producción/Recetas BOM, Farmacias (lotes/FEFO/psicotrópicos), Contabilidad automática PUC/NIIF, Nómina Venezuela (IVSS/FAOV/RPE), Cuentas por Cobrar, Tienda Web Pública y balanzas por puerto COM en Windows.
 - Módulos IA opcionales (requieren internet): Bot Vendedor WhatsApp IA 24/7 (entiende texto, audios y fotos), Importador de facturas SENIAT PDF/foto con visión IA y búsqueda semántica pgvector.
-- Planes sin comisiones: Emprendedor $12/mes ($99/año, 1 caja), Profesional $24/mes ($190/año, 3 cajas), Licencia Vitalicia $199 pago único de por vida (1 Admin + 1 Caja; +$49 por caja extra).
+- Precios Oferta Navideña 32% OFF (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $170 USD (antes $250; 1 Admin + 1 Caja PC) y Pack PC + App Android $204 USD (antes $300, ahorras $96; incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.
 - Incluye migración desde Excel e instalación remota 1 a 1 por AnyDesk. WhatsApp: +58 424-8302226.
 Responde en español en máximo 95 palabras usando **negritas** y viñetas (* ).`;
 
@@ -489,7 +487,7 @@ export async function POST(req: NextRequest) {
               success: true,
               reply: aiText,
               suggestions: [
-                "¿Qué incluye la Licencia Vitalicia ($199)?",
+                "Ver Oferta Navideña 32% OFF ($170 / $204)",
                 "¿Me ayudan a cargar mis productos desde Excel?",
                 "Hablar por WhatsApp directo",
               ],
@@ -548,7 +546,7 @@ export async function POST(req: NextRequest) {
               success: true,
               reply: aiText,
               suggestions: [
-                "¿Qué incluye la Licencia Vitalicia ($199)?",
+                "Ver Oferta Navideña 32% OFF ($170 / $204)",
                 "¿Me ayudan a cargar mis productos desde Excel?",
                 "Hablar por WhatsApp directo",
               ],
@@ -580,7 +578,7 @@ export async function POST(req: NextRequest) {
 Para brindarte la mejor respuesta sobre tu negocio:
 * ¿Quieres saber cómo **operar sin internet** y conectar varias tablets por WiFi?
 * ¿Te gustaría conocer la **compatibilidad con tus impresoras térmicas** o lectores?
-* ¿Deseas comparar el **Plan Profesional ($24/mes)** vs la **Licencia Vitalicia ($199 pago único)**?
+* ¿Deseas aprovechar la **Oferta Navideña 32% OFF**: **Versión PC ($170)** o **Pack PC + App Android ($204)**, ambos de pago único sin mensualidades?
 
 O si lo prefieres, puedo conectarte de inmediato con un asesor humano en WhatsApp.`,
       suggestions: [

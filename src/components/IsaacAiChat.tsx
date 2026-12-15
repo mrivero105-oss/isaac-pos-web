@@ -365,12 +365,12 @@ Puedo orientarte con precisión sobre:
                         if (isDirectWhatsappBtn) {
                           trackGoogleAdsEvent("click_whatsapp", { location: "ai_chat_suggestion" });
                           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-                        } else if (isActionBtn && s.includes("vitalicia") && onOpenCheckoutModal) {
+                        } else if (isActionBtn && s.includes("android") && onOpenCheckoutModal) {
+                          onClose();
+                          onOpenCheckoutModal("vitalicia_android");
+                        } else if (isActionBtn && (s.includes("pc") || s.includes("vitalicia")) && onOpenCheckoutModal) {
                           onClose();
                           onOpenCheckoutModal("vitalicia");
-                        } else if (isActionBtn && s.includes("profesional") && onOpenCheckoutModal) {
-                          onClose();
-                          onOpenCheckoutModal("pro_anual");
                         } else if (isActionBtn && (s.includes("demo") || s.includes("instalaci")) && onOpenCheckoutModal) {
                           onClose();
                           onOpenCheckoutModal("demo_gratis");

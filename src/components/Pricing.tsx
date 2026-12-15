@@ -10,6 +10,10 @@ import {
   ChevronDown,
   ChevronUp,
   Layers,
+  Sparkles,
+  Smartphone,
+  Monitor,
+  Building2,
 } from "lucide-react";
 
 interface PricingProps {
@@ -17,9 +21,6 @@ interface PricingProps {
 }
 
 export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
-    "yearly"
-  );
   const [showMatrix, setShowMatrix] = useState<boolean>(false);
 
   const comparisonCategories = [
@@ -27,40 +28,40 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
       name: "Operación de Mostrador & Ventas",
       features: [
         {
-          name: "Terminales de caja activas",
-          emprendedor: "1 Caja (PC o Móvil)",
-          profesional: "Hasta 3 Cajas en Red",
-          vitalicia: "1 Admin + 1 Caja (+$49/caja extra)",
+          name: "Terminales incluidas de por vida",
+          pc: "1 Admin + 1 Caja PC (+$49/caja extra)",
+          combo: "1 Admin + 1 Caja PC + App Android LAN",
+          multisede: "4+ Cajas y sucursales a medida",
         },
         {
           name: "Ventas y emisión de tickets ilimitados",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
           name: "Cobro bimonetario dual (USD y Bs a tasa BCV en vivo)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
           name: "Modo 100% Offline (vende sin conexión a internet)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Visor de Cliente en 2da pantalla con desglose dual",
-          emprendedor: false,
-          profesional: true,
-          vitalicia: true,
+          name: "App Móvil Android nativa (Preventa, comandera y escáner)",
+          pc: false,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Ventas en espera / carritos simultáneos",
-          emprendedor: "Hasta 3 pedidos",
-          profesional: "Ilimitados",
-          vitalicia: "Ilimitados",
+          name: "Visor de Cliente en 2da pantalla con QR Pago Móvil / Binance",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
       ],
     },
@@ -69,27 +70,27 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
       features: [
         {
           name: "Corte de caja estándar (Reportes X y Z)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Arqueo Ciego Certificado (cajero cuenta sin ver saldo del sistema)",
-          emprendedor: false,
-          profesional: true,
-          vitalicia: true,
+          name: "Arqueo Ciego Certificado (cajero cuenta sin ver saldo)",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Control de cajeros con PIN individual de seguridad",
-          emprendedor: "PIN Básico",
-          profesional: "Perfiles & Jerarquías",
-          vitalicia: "Perfiles & Jerarquías",
+          name: "Control de cajeros con PIN individual y jerarquías",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Auditoría de anulaciones, descuentos y aperturas de gaveta",
-          emprendedor: false,
-          profesional: true,
-          vitalicia: true,
+          name: "Auditoría forense de anulaciones, descuentos y gaveta",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
       ],
     },
@@ -97,98 +98,86 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
       name: "Inventario, Almacenes & Kardex",
       features: [
         {
-          name: "Catálogo de productos y códigos de barras",
-          emprendedor: "Ilimitado",
-          profesional: "Ilimitado",
-          vitalicia: "Ilimitado",
+          name: "Catálogo ilimitado de productos y códigos de barras",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Alertas visuales de stock mínimo y reabastecimiento",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          name: "Modo Farmacia (lotes, FEFO, vencimientos) & Boutique",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Gestión multialmacén y transferencias entre depósitos",
-          emprendedor: "1 Almacén único",
-          profesional: "Multialmacén",
-          vitalicia: "Multialmacén",
+          name: "Gestión multialmacén, kardex y transferencias",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Kardex detallado con historial de costo y márgenes de ganancia",
-          emprendedor: false,
-          profesional: true,
-          vitalicia: true,
-        },
-        {
-          name: "Importación masiva de productos desde Excel (.xlsx)",
-          emprendedor: "Guía paso a paso",
-          profesional: "Asistida por AnyDesk",
-          vitalicia: "Realizada por un Ingeniero 1 a 1",
+          name: "Importación masiva de catálogo desde Excel (.xlsx)",
+          pc: "Asistida por AnyDesk",
+          combo: "Realizada 1 a 1 por Ingeniero",
+          multisede: "Migración dedicada multi-sede",
         },
       ],
     },
     {
-      name: "Hardware & Compatibilidad de Periféricos",
+      name: "Hardware & Periféricos Compatibles",
       features: [
         {
-          name: "Impresoras térmicas ESC/POS (58mm y 80mm vía USB/Red/Bluetooth)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          name: "Impresoras térmicas ESC/POS (58mm y 80mm USB/LAN/BT)",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Lectores de código de barras 1D y 2D (QR)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          name: "Máquinas fiscales homologadas SENIAT (HKA, Bixolon, Aclas)",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Apertura automática de gaveta de dinero (puerto RJ11)",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          name: "Lectores de código de barras 1D/2D y gaveta RJ11",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
-          name: "Integración con balanzas electrónicas (puerto RS232 / USB)",
-          emprendedor: false,
-          profesional: true,
-          vitalicia: true,
+          name: "Integración con balanzas electrónicas (COM / USB)",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
       ],
     },
     {
-      name: "Licenciamiento, Datos & Soporte Humano",
+      name: "Propiedad, Datos & Soporte Humano",
       features: [
         {
-          name: "Modelo de inversión y recurrencia",
-          emprendedor: "Suscripción mensual/anual",
-          profesional: "Suscripción mensual/anual",
-          vitalicia: "Pago Único Perpetuo (Sin rentas futuras)",
+          name: "Modelo de inversión",
+          pc: "Pago Único Definitivo (Sin mensualidades)",
+          combo: "Pago Único Definitivo (Sin mensualidades)",
+          multisede: "Pago Único Corporativo",
         },
         {
           name: "Propiedad de la base de datos (PostgreSQL 16 local)",
-          emprendedor: "100% Local en tu equipo",
-          profesional: "100% Local en tu equipo",
-          vitalicia: "100% Local bajo tu custodia perpetua",
+          pc: "100% Local bajo tu custodia",
+          combo: "100% Local bajo tu custodia",
+          multisede: "100% Local + Respaldo cifrado",
         },
         {
-          name: "Instalación y configuración de impresoras",
-          emprendedor: "Manual & Vídeos",
-          profesional: "Remota vía AnyDesk",
-          vitalicia: "Remota 1 a 1 vía AnyDesk incluida",
-        },
-        {
-          name: "Canal de soporte y tiempo de respuesta",
-          emprendedor: "WhatsApp Comercial",
-          profesional: "Prioritario WhatsApp & AnyDesk",
-          vitalicia: "Mesa Técnica VIP AnyDesk & WhatsApp",
+          name: "Instalación remota 1 a 1 vía AnyDesk incluida",
+          pc: true,
+          combo: true,
+          multisede: true,
         },
         {
           name: "Garantía de satisfacción de 30 días",
-          emprendedor: true,
-          profesional: true,
-          vitalicia: true,
+          pc: true,
+          combo: true,
+          multisede: true,
         },
       ],
     },
@@ -197,227 +186,105 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
   return (
     <section
       id="precios"
-      className="relative border-b border-blue-100 dark:border-slate-800 bg-white dark:bg-[#0b1120] text-[#0c1829] dark:text-slate-100 transition-colors duration-200"
+      className="relative border-b border-blue-100 dark:border-slate-800 bg-white dark:bg-[#0b1120] text-[#0c1829] dark:text-slate-100 transition-colors duration-200 scroll-mt-24"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-12">
-        {/* Cabecera de Licenciamiento */}
-        <div className="pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-14">
+        {/* Cabecera de Licenciamiento Navideño */}
+        <div className="pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1d4ed8] dark:text-blue-400 font-semibold mb-2">
-              02 // Licenciamiento Corporativo
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 dark:bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-300 font-mono text-[11px] uppercase tracking-[0.16em] font-bold mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Oferta Navideña · 32% de Descuento</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-[-0.03em] text-[#0c1829] dark:text-white leading-tight">
-              Estructura transparente en suscripción o propiedad perpetua.
+              Pago único definitivo. Sin mensualidades ni comisiones.
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
-              Liquidación en divisas o en bolívares a tasa oficial BCV, sin
-              comisiones ni porcentajes sobre tu facturación.
+              Adquiere tu licencia perpetua con 32% OFF por Navidad. Liquidación
+              en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.
             </p>
           </div>
 
-          {/* Selector de Ciclo */}
-          <div className="inline-flex items-center bg-[#f0f7ff] dark:bg-slate-900 p-1 rounded-xl border border-blue-200/80 dark:border-slate-800 self-start lg:self-auto">
-            <button
-              type="button"
-              onClick={() => setBillingCycle("monthly")}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                billingCycle === "monthly"
-                  ? "bg-[#1d4ed8] text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white"
-              }`}
-            >
-              Mensual
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle("yearly")}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
-                billingCycle === "yearly"
-                  ? "bg-[#1d4ed8] text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-[#0c1829] dark:hover:text-white"
-              }`}
-            >
-              <span>Anual</span>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-[#059669] dark:text-emerald-300 font-bold">
-                -17%
-              </span>
-            </button>
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 text-xs font-mono text-[#0c1829] dark:text-slate-200 self-start lg:self-auto">
+            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+            <span>
+              Licencia Vitalicia · <strong>0% Mensualidades</strong> · 100% Offline
+            </span>
           </div>
         </div>
 
-        {/* 4 Tarjetas Panorámicas de Licenciamiento */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
-          {/* Plan 1: Emprendedor */}
-          <div className="rounded-2xl bg-[#f0f7ff]/60 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between">
+        {/* 3 Tarjetas de Pago Único (Oferta Navideña 32% OFF) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {/* Plan 1: Versión PC */}
+          <div className="rounded-2xl bg-[#f0f7ff]/70 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
-                  Plan Emprendedor
-                </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 border border-blue-100 dark:border-slate-700 px-2.5 py-1 rounded-full font-semibold">
-                  1 Terminal
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-blue-600/10 dark:bg-blue-500/15 text-[#1d4ed8] dark:text-blue-400 flex items-center justify-center">
+                    <Monitor className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[#0c1829] dark:text-white">
+                    Versión PC
+                  </h3>
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-red-600 dark:text-red-300 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full font-bold">
+                  32% OFF · Ahorras $80
                 </span>
               </div>
 
               <div className="pb-6 mb-6 border-b border-blue-200/60 dark:border-slate-800">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
-                    ${billingCycle === "yearly" ? "9.90" : "12"}
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
-                    USD / mes
+                <div className="text-sm font-mono text-slate-500 dark:text-slate-400 mb-1">
+                  Antes{" "}
+                  <span className="line-through decoration-red-500 decoration-2 font-semibold">
+                    $250 USD
                   </span>
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 font-mono">
-                  {billingCycle === "yearly"
-                    ? "Facturado anualmente ($99 USD/año)"
-                    : "Facturación mensual sin permanencia"}
+                <div className="flex items-baseline gap-2">
+                  <span className="text-5xl font-extrabold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
+                    $170
+                  </span>
+                  <span className="text-slate-600 dark:text-slate-300 text-sm font-mono font-bold">
+                    USD · Pago único
+                  </span>
+                </div>
+                <div className="text-xs text-[#059669] dark:text-emerald-400 mt-2 font-mono font-semibold">
+                  1 Administrador + 1 Caja PC · Sin mensualidades
                 </div>
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>1 terminal activa en Windows o Android</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Facturación dual USD / Bs. a tasa BCV</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Operación 100% offline e impresión ESC/POS</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Catálogo ilimitado y reportes de corte X/Z</span>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                onOpenModal(
-                  billingCycle === "yearly" ? "basico_anual" : "basico_mensual"
-                )
-              }
-              className="mt-8 w-full py-3 px-4 rounded-xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#1d4ed8] hover:text-[#1d4ed8] dark:hover:text-white text-[#0c1829] dark:text-white font-semibold text-xs transition-all cursor-pointer shadow-xs"
-            >
-              Seleccionar Emprendedor
-            </button>
-          </div>
-
-          {/* Plan 2: Profesional (Destacado Azul Rey + Esmeralda) */}
-          <div className="rounded-2xl bg-white dark:bg-slate-900 text-[#0c1829] dark:text-white border-2 border-[#1d4ed8] p-6 sm:p-7 flex flex-col justify-between relative shadow-[0_20px_50px_-15px_rgba(29,78,216,0.18)]">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
-                  Plan Profesional
-                </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-300 bg-[#f0f7ff] dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-1 rounded-full font-semibold">
-                  Hasta 3 Cajas
-                </span>
-              </div>
-
-              <div className="pb-6 mb-6 border-b border-blue-100 dark:border-slate-800">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-[#1d4ed8] dark:text-white font-mono tabular-nums tracking-tight">
-                    ${billingCycle === "yearly" ? "19" : "24"}
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
-                    USD / mes
-                  </span>
-                </div>
-                <div className="text-xs text-[#059669] dark:text-emerald-400 mt-1.5 font-mono font-semibold">
-                  {billingCycle === "yearly"
-                    ? "Facturado anualmente ($190 USD/año)"
-                    : "Suscripción corporativa multi-terminal"}
-                </div>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Hasta 3 cajas en red local + balanzas serial/USB</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Protocolo de Arqueo Ciego anti-faltantes</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Visor secundario con QR dinámico de Pago Móvil</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Inventario multialmacén + despliegue AnyDesk</span>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                onOpenModal(
-                  billingCycle === "yearly" ? "pro_anual" : "pro_mensual"
-                )
-              }
-              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
-            >
-              <span>Seleccionar Profesional</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Plan 3: Licencia Perpetua (Azul Marino Institucional del Logo) */}
-          <div className="rounded-2xl bg-[#0c1829] text-white border border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-xl">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-white">
-                  Licencia Perpetua
-                </h3>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full font-semibold">
-                  Pago Único
-                </span>
-              </div>
-
-              <div className="pb-6 mb-6 border-b border-white/10">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
-                    $199
-                  </span>
-                  <span className="text-slate-400 text-xs font-mono">
-                    USD definitivo
-                  </span>
-                </div>
-                <div className="text-xs text-blue-300 mt-1.5 font-mono">
-                  Propiedad perpetua sin cargos recurrentes
-                </div>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm text-slate-200">
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>
-                    1 Administrador + 1 Caja perpetua (+$49/caja extra)
+                    Suite POS + ERP completa en Windows (Fiscal SENIAT, Térmicas,
+                    Balanzas)
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>
-                    Suite POS + ERP completa (Fiscal SENIAT, Arqueo, QR, BI)
+                    Cobro bimonetario USD / Bs. a tasa BCV en vivo + 100% Offline
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>
-                    Base de datos PostgreSQL 16 local bajo custodia propia
+                    Visor Cliente 2da pantalla con QR, Arqueo Ciego y Kardex
+                    multialmacén
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Puesta en marcha AnyDesk y migración desde Excel</span>
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <span>
+                    Base de datos PostgreSQL 16 local bajo tu custodia perpetua
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <span>
+                    Instalación remota AnyDesk + migración inicial desde Excel
+                    (+$49/caja extra)
+                  </span>
                 </div>
               </div>
             </div>
@@ -425,47 +292,156 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal("vitalicia")}
-              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs transition-all cursor-pointer shadow-md"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
             >
-              Adquirir Licencia Perpetua
+              <span>Adquirir Versión PC ($170)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Bloque 4: Despliegue Multi-Sede & Garantía */}
-          <div className="rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between">
+          {/* Plan 2: Pack PC + App Android (Más Popular · Destacado Navideño) */}
+          <div className="rounded-2xl bg-[#0c1829] text-white border-2 border-amber-400 p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_24px_60px_-15px_rgba(251,191,36,0.28)]">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-red-600 to-red-700 border border-amber-300 text-white font-mono text-[11px] font-extrabold uppercase tracking-wider shadow-lg whitespace-nowrap">
+              MÁS POPULAR · AHORRAS $96
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5 pt-1">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    PC + App Android
+                  </h3>
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 rounded-full font-bold">
+                  32% OFF
+                </span>
+              </div>
+
+              <div className="pb-6 mb-6 border-b border-white/15">
+                <div className="text-sm font-mono text-slate-400 mb-1">
+                  Antes{" "}
+                  <span className="line-through decoration-red-500 decoration-2 font-semibold">
+                    $300 USD
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-5xl font-extrabold text-amber-300 font-mono tabular-nums tracking-tight">
+                    $204
+                  </span>
+                  <span className="text-slate-200 text-sm font-mono font-bold">
+                    USD · Pago único
+                  </span>
+                </div>
+                <div className="text-xs text-emerald-400 mt-2 font-mono font-semibold">
+                  Caja PC + App Móvil Android · Sin mensualidades
+                </div>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm text-slate-200">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">Todo el 100% de la Versión PC:</strong>{" "}
+                    POS, Inventario, Farmacia/Lotes, Fiscal SENIAT, Arqueo Ciego y BI
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">App Móvil Android Nativa (APK):</strong>{" "}
+                    sincronización instantánea por Wi-Fi local sin gastar internet
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    Preventa de pasillo y comandera: toma pedidos y envíalos directo
+                    a caja en 1 clic
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    Escáner de precios con la cámara del celular, auditoría de stock
+                    y ventas en vivo
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    Instalación remota VIP vía AnyDesk + migración desde Excel
+                    incluida
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal("vitalicia_android")}
+              className="mt-8 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-600/30 border border-amber-300/40 transition-all cursor-pointer"
+            >
+              <span>Aprovechar Pack PC + Android ($204)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Plan 3: Proyecto Multi-Sede */}
+          <div className="rounded-2xl bg-[#f0f7ff]/70 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="font-display text-lg font-bold text-[#0c1829] dark:text-white">
-                  Proyecto Multi-Sede
-                </h3>
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 text-[#059669] dark:text-emerald-400 flex items-center justify-center">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[#0c1829] dark:text-white">
+                    Proyecto Multi-Sede
+                  </h3>
+                </div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#1d4ed8] dark:text-blue-400 bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 px-2.5 py-1 rounded-full font-semibold">
                   A Medida
                 </span>
               </div>
 
               <div className="pb-6 mb-6 border-b border-blue-200/60 dark:border-slate-800">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl font-bold text-[#0c1829] dark:text-white font-mono tracking-tight">
+                <div className="text-sm font-mono text-slate-500 dark:text-slate-400 mb-1">
+                  Cajas adicionales desde +$49 pago único
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-extrabold text-[#0c1829] dark:text-white font-mono tracking-tight">
                     4+ Cajas
                   </span>
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 font-mono">
-                  Cadenas, supermercados y almacenes en red
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-2 font-mono">
+                  Supermercados, cadenas y almacenes en red LAN
                 </div>
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <span>
+                    Arquitectura Cliente-Servidor en PostgreSQL 16 para alto tráfico
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <span>
+                    Cajas Windows + App Android sincronizadas en tiempo real
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <span>
+                    Despliegue remoto 1 a 1 vía AnyDesk y capacitación de cajeros
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                   <span>Garantía comercial de 30 días sin riesgo</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Instalación remota 1 a 1 vía AnyDesk</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                  <span>Migración inicial de catálogo Excel incluida</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
@@ -477,7 +453,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal("demo_gratis")}
-              className="mt-8 w-full py-3.5 px-4 rounded-xl border border-blue-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#1d4ed8] hover:text-white hover:border-[#1d4ed8] text-[#1d4ed8] dark:text-white font-semibold text-xs transition-all cursor-pointer shadow-xs"
+              className="mt-8 w-full py-3.5 px-4 rounded-xl border border-blue-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#1d4ed8] hover:text-white hover:border-[#1d4ed8] text-[#1d4ed8] dark:text-white font-bold uppercase tracking-wider text-xs transition-all cursor-pointer shadow-xs"
             >
               Cotizar Multi-Terminal
             </button>
@@ -493,7 +469,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                 <strong className="text-[#0c1829] dark:text-white font-semibold">
                   Garantía comercial de 30 días:
                 </strong>{" "}
-                reembolso íntegro de conformidad.
+                pago único sin mensualidades ni cobros ocultos.
               </span>
             </span>
             <span className="hidden xl:inline text-blue-200 dark:text-slate-700">
@@ -532,13 +508,13 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   <tr className="border-b border-blue-100 dark:border-slate-800 bg-[#f0f7ff] dark:bg-slate-950 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     <th className="py-3.5 px-5 w-2/5">Capacidad / Módulo</th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
-                      Emprendedor
+                      Versión PC ($170)
                     </th>
-                    <th className="py-3.5 px-5 w-1/5 text-center text-[#1d4ed8] dark:text-blue-300 bg-blue-100/50 dark:bg-blue-950/30">
-                      Profesional
+                    <th className="py-3.5 px-5 w-1/5 text-center text-[#1d4ed8] dark:text-amber-300 bg-blue-100/50 dark:bg-amber-950/20">
+                      PC + Android ($204)
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
-                      Perpetua
+                      Multi-Sede (4+)
                     </th>
                   </tr>
                 </thead>
@@ -562,38 +538,36 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                             {feat.name}
                           </td>
                           <td className="py-3 px-5 text-center text-slate-600 dark:text-slate-400">
-                            {typeof feat.emprendedor === "boolean" ? (
-                              feat.emprendedor ? (
+                            {typeof feat.pc === "boolean" ? (
+                              feat.pc ? (
                                 <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
                                 <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
-                              <span className="font-medium">
-                                {feat.emprendedor}
-                              </span>
+                              <span className="font-medium">{feat.pc}</span>
                             )}
                           </td>
-                          <td className="py-3 px-5 text-center text-[#0c1829] dark:text-white bg-blue-50/40 dark:bg-blue-950/15 font-medium">
-                            {typeof feat.profesional === "boolean" ? (
-                              feat.profesional ? (
+                          <td className="py-3 px-5 text-center text-[#0c1829] dark:text-white bg-blue-50/40 dark:bg-amber-950/10 font-medium">
+                            {typeof feat.combo === "boolean" ? (
+                              feat.combo ? (
                                 <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
                                 <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
-                              <span>{feat.profesional}</span>
+                              <span>{feat.combo}</span>
                             )}
                           </td>
                           <td className="py-3 px-5 text-center text-[#0c1829] dark:text-white font-medium">
-                            {typeof feat.vitalicia === "boolean" ? (
-                              feat.vitalicia ? (
+                            {typeof feat.multisede === "boolean" ? (
+                              feat.multisede ? (
                                 <Check className="w-3.5 h-3.5 text-[#059669] mx-auto" />
                               ) : (
                                 <XIcon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 mx-auto" />
                               )
                             ) : (
-                              <span>{feat.vitalicia}</span>
+                              <span>{feat.multisede}</span>
                             )}
                           </td>
                         </tr>
@@ -606,8 +580,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
 
             <div className="px-5 py-4 bg-[#f0f7ff] dark:bg-slate-950 border-t border-blue-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
               <span className="text-xs text-slate-600 dark:text-slate-400">
-                ¿Operación multi-sucursal o despliegues superiores a 3
-                terminales?
+                ¿Operación multi-sucursal o despliegues superiores a 3 terminales?
               </span>
               <button
                 type="button"

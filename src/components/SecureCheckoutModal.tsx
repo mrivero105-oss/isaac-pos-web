@@ -43,24 +43,29 @@ interface DemoSuccessData {
 }
 
 const PLAN_DATA: Record<string, { name: string; priceUsd: number; cycle: string }> = {
-  basico_mensual: { name: "Plan Emprendedor (Mensual)", priceUsd: 12, cycle: "USD / mes" },
-  basico_anual: { name: "Plan Emprendedor (Anual - 2 Meses Gratis)", priceUsd: 99, cycle: "USD / año" },
-  pro_mensual: { name: "Plan Profesional (Mensual)", priceUsd: 24, cycle: "USD / mes" },
-  pro_anual: { name: "Plan Profesional (Anual - Recomendado)", priceUsd: 190, cycle: "USD / año" },
-  vitalicia: { name: "Licencia Vitalicia (1 Admin + 1 Caja)", priceUsd: 199, cycle: "USD único" },
+  vitalicia: {
+    name: "Versión PC · Oferta Navideña 32% OFF (1 Admin + 1 Caja)",
+    priceUsd: 170,
+    cycle: "USD pago único",
+  },
+  vitalicia_android: {
+    name: "Pack PC + App Android · Oferta Navideña 32% OFF",
+    priceUsd: 204,
+    cycle: "USD pago único",
+  },
 };
 
 export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   isOpen,
   onClose,
-  initialPlan = "pro_anual",
+  initialPlan = "vitalicia_android",
 }) => {
   const [activeTab, setActiveTab] = useState<"checkout" | "demo">(
     initialPlan === "demo_gratis" ? "demo" : "checkout"
   );
 
   const [selectedPlan, setSelectedPlan] = useState<string>(
-    initialPlan === "demo_gratis" ? "pro_anual" : initialPlan
+    initialPlan === "demo_gratis" ? "vitalicia_android" : initialPlan
   );
   const [extraBoxes, setExtraBoxes] = useState<number>(0);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodKey>("pago_movil");
@@ -81,7 +86,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
     businessName: "",
     businessType: "bodegon",
     branchesCount: "1",
-    planInterested: initialPlan || "pro_anual",
+    planInterested: initialPlan || "vitalicia_android",
     message: "",
     website_url_hp: "",
   });
@@ -101,10 +106,10 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
     setExtraBoxes(0);
     if (initialPlan === "demo_gratis") {
       setActiveTab("demo");
-      setSelectedPlan("pro_anual");
+      setSelectedPlan("vitalicia_android");
     } else {
       setActiveTab("checkout");
-      setSelectedPlan(PLAN_DATA[initialPlan] ? initialPlan : "pro_anual");
+      setSelectedPlan(PLAN_DATA[initialPlan] ? initialPlan : "vitalicia_android");
     }
   }, [isOpen, initialPlan]);
 
@@ -119,15 +124,15 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
   if (!isOpen) return null;
 
-  const currentPlanInfo = PLAN_DATA[selectedPlan] || PLAN_DATA["pro_anual"];
-  const isLifetime = selectedPlan === "vitalicia";
+  const currentPlanInfo = PLAN_DATA[selectedPlan] || PLAN_DATA["vitalicia_android"];
+  const isLifetime = selectedPlan === "vitalicia" || selectedPlan === "vitalicia_android";
   const finalPriceUsd = isLifetime
     ? currentPlanInfo.priceUsd + extraBoxes * 49
     : currentPlanInfo.priceUsd;
   const totalBs = finalPriceUsd * bcvRate;
   const effectivePlanTitle =
     isLifetime && extraBoxes > 0
-      ? `Licencia Vitalicia (1 Admin + ${1 + extraBoxes} Cajas Activas)`
+      ? `${currentPlanInfo.name} (+${extraBoxes} ${extraBoxes === 1 ? "Caja Extra" : "Cajas Extra"})`
       : currentPlanInfo.name;
 
   // Mensaje de respaldo directo para WhatsApp
@@ -225,7 +230,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
     const payload = {
       ...demoFormData,
-      planInterested: selectedPlan || "pro_anual",
+      planInterested: selectedPlan || "vitalicia_android",
     };
 
     const validation = LeadFormSchema.safeParse(payload);
@@ -600,11 +605,8 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                         onChange={(e) => setSelectedPlan(e.target.value)}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-semibold"
                       >
-                        <option value="basico_mensual">Plan Emprendedor Mensual ($12 USD/mes)</option>
-                        <option value="basico_anual">Plan Emprendedor Anual ($99 USD/año - Ahorra 2 meses)</option>
-                        <option value="pro_mensual">Plan Profesional Mensual ($24 USD/mes)</option>
-                        <option value="pro_anual">Plan Profesional Anual ($190 USD/año - Más elegido)</option>
-                        <option value="vitalicia">Licencia Vitalicia Pago Único ($199 USD - 1 Admin + 1 Caja | +$49 caja extra)</option>
+                        <option value="vitalicia">Versión PC · 32% OFF Navidad ($170 USD pago único - Antes $250)</option>
+                        <option value="vitalicia_android">Pack PC + App Android · 32% OFF Navidad ($204 USD pago único - Antes $300)</option>
                       </select>
                     </div>
 

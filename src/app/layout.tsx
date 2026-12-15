@@ -142,21 +142,15 @@ const jsonLd = {
       offers: [
         {
           "@type": "Offer",
-          price: "12",
+          price: "170",
           priceCurrency: "USD",
-          name: "Plan Emprendedor Mensual",
+          name: "Versión PC - Oferta Navideña 32% OFF (Pago Único)",
         },
         {
           "@type": "Offer",
-          price: "24",
+          price: "204",
           priceCurrency: "USD",
-          name: "Plan Profesional Mensual",
-        },
-        {
-          "@type": "Offer",
-          price: "199",
-          priceCurrency: "USD",
-          name: "Licencia Vitalicia Perpetua",
+          name: "Pack PC + App Android - Oferta Navideña 32% OFF (Pago Único)",
         },
       ],
       description:
@@ -210,10 +204,10 @@ const jsonLd = {
         },
         {
           "@type": "Question",
-          name: "¿Qué precio tiene Isaac POS y cómo funciona la Licencia Vitalicia?",
+          name: "¿Qué precio tiene Isaac POS y cómo funciona el pago único sin mensualidades?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Ofrecemos el Plan Emprendedor desde $12 USD/mes ($99/año), el Plan Profesional por $24 USD/mes ($190/año, hasta 3 cajas), y la Licencia Vitalicia por un pago único de $199 USD (incluye 1 Admin + 1 Caja de por vida sin mensualidades, con opción de agregar cajas extra por $49 USD pago único).",
+            text: "Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. Con la Oferta Navideña (32% OFF), la Versión PC queda en $170 USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android en $204 USD (antes $300, ahorras $96), con opción de agregar cajas extra por $49 USD pago único.",
           },
         },
         {

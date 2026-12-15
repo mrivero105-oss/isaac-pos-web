@@ -36,7 +36,7 @@ const InteractivePosDemoModal = dynamic(
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<string>("pro_anual");
+  const [selectedPlan, setSelectedPlan] = useState<string>("vitalicia_android");
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [videoDemoOpen, setVideoDemoOpen] = useState(false);
   const [terminalModalOpen, setTerminalModalOpen] = useState(false);
@@ -74,7 +74,7 @@ export default function Home() {
     });
   };
 
-  const handleOpenModal = (plan: string = "pro_anual") => {
+  const handleOpenModal = (plan: string = "vitalicia_android") => {
     trackGoogleAdsEvent("open_checkout_modal", { plan });
     setSelectedPlan(plan);
     setModalOpen(true);

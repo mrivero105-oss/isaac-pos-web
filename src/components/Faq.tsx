@@ -25,8 +25,8 @@ const FAQ_ITEMS = [
     a: "Sí. Nuestro equipo técnico importa tu catálogo desde hojas de cálculo Excel, reportes previos o listas de distribuidores para que el negocio inicie operaciones sin transcripción manual.",
   },
   {
-    q: "¿Cuál es la diferencia entre la Licencia Perpetua y la Suscripción?",
-    a: "La Licencia Perpetua ($199 USD pago único) otorga propiedad definitiva para 1 Administrador y 1 Caja sin mensualidades recurrentes (cajas extra +$49 pago único). La suscripción mensual o anual permite iniciar con baja inversión inicial e incluye actualizaciones y soporte continuo.",
+    q: "¿Debo pagar mensualidades o es un pago único definitivo?",
+    a: "Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (32% OFF), la Versión PC queda en $170 USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $204 USD (antes $300, ahorras $96). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.",
   },
   {
     q: "¿Qué medios de pago aceptan para la activación?",

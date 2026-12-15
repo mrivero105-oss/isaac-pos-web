@@ -145,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({
   const currentLoad = CARBON_LOAD_PROFILES[loadLevel];
 
   return (
-    <section className="relative pt-24 pb-10 sm:pb-12 ice-surface text-[#0c1829] dark:text-slate-100 border-b border-blue-100 dark:border-slate-800 overflow-hidden">
+    <section className="relative pt-32 sm:pt-[8.25rem] pb-10 sm:pb-12 ice-surface text-[#0c1829] dark:text-slate-100 border-b border-blue-100 dark:border-slate-800 overflow-hidden">
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* LAYOUT PANORÁMICO SPLIT: Izquierda Propuesta + Telemetría | Derecha Escenario Interactivo */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
@@ -204,8 +204,13 @@ export const Hero: React.FC<HeroProps> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              <span>Desde $12/mes o $199 Perpetua</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+              <a
+                href="#precios"
+                className="inline-flex items-center gap-1.5 text-red-600 dark:text-amber-300 font-bold hover:underline"
+              >
+                <span>Navidad 32% OFF: $170 PC · $204 PC + Android (Pago Único)</span>
+              </a>
               {onOpenVideoDemo && (
                 <button
                   type="button"

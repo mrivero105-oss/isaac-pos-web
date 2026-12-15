@@ -1019,7 +1019,7 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
                 }}
                 className="hidden sm:flex py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs items-center gap-1.5 transition-all cursor-pointer"
               >
-                <span>Ver Licencia Vitalicia ($199)</span>
+                <span>Oferta Navideña PC ($170)</span>
               </button>
               <button
                 onClick={() => {

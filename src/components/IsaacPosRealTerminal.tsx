@@ -1312,7 +1312,7 @@ export const IsaacPosRealTerminal: React.FC<IsaacPosRealTerminalProps> = ({
                   {onOpenCheckoutModal && (
                     <button
                       type="button"
-                      onClick={() => onOpenCheckoutModal("pro_anual")}
+                      onClick={() => onOpenCheckoutModal("vitalicia_android")}
                       className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
                     >
                       <span>Quiero este sistema en mi negocio →</span>

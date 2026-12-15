@@ -8,11 +8,16 @@ import {
 } from "@/lib/notifications";
 
 const PLAN_PRICES = {
-  basico_mensual: { name: "Plan Emprendedor (Mensual)", amount: 12, currency: "USD" },
-  basico_anual: { name: "Plan Emprendedor (Anual - 2 Meses Gratis)", amount: 99, currency: "USD" },
-  pro_mensual: { name: "Plan Profesional (Mensual)", amount: 24, currency: "USD" },
-  pro_anual: { name: "Plan Profesional (Anual - Recomendado)", amount: 190, currency: "USD" },
-  vitalicia: { name: "Licencia Vitalicia (1 Admin + 1 Caja)", amount: 199, currency: "USD" },
+  vitalicia: {
+    name: "Versión PC · Oferta Navideña 32% OFF (1 Admin + 1 Caja)",
+    amount: 170,
+    currency: "USD",
+  },
+  vitalicia_android: {
+    name: "Pack PC + App Android · Oferta Navideña 32% OFF",
+    amount: 204,
+    currency: "USD",
+  },
 } as const;
 
 interface PaymentInstruction {
@@ -219,11 +224,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isLifetime = planId === "vitalicia";
+    const isLifetime = planId === "vitalicia" || planId === "vitalicia_android";
     const finalAmountUsd = isLifetime ? basePlan.amount + extraBoxes * 49 : basePlan.amount;
     const finalPlanName =
       isLifetime && extraBoxes > 0
-        ? `Licencia Vitalicia (1 Admin + ${1 + extraBoxes} Cajas Activas)`
+        ? `${basePlan.name} (+${extraBoxes} ${extraBoxes === 1 ? "Caja Extra" : "Cajas Extra"})`
         : basePlan.name;
 
     const selectedPlan = {
