@@ -161,21 +161,20 @@ export const Hero: React.FC<HeroProps> = ({
               <span>Alto Volumen · Comercios &amp; Cadenas</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl xl:text-[2.85rem] 2xl:text-[3.3rem] font-bold tracking-[-0.03em] leading-[1.04] text-[#0c1829] dark:text-white">
-              Construido para acelerar{" "}
+            <h1 className="font-display text-3xl sm:text-5xl xl:text-[2.75rem] 2xl:text-[3.15rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#0c1829] dark:text-white text-balance">
+              Vende más rápido, cierra sin faltantes{" "}
               <span className="text-[#1d4ed8] dark:text-blue-400">
-                cuando tu tienda está al límite.
+                y paga una sola vez.
               </span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Sistema POS y ERP sobre{" "}
+              Punto de venta todo en uno con{" "}
               <strong className="text-[#0c1829] dark:text-white font-semibold">
-                PostgreSQL 16 local
+                tasa BCV en vivo
               </strong>
-              . Factura en USD y Bolívares a tasa BCV, imprime en fiscales
-              SENIAT, proyecta QR en segunda pantalla y blinda tus cierres con
-              arqueo ciego, incluso sin internet.
+              , QR de Pago Móvil, fiscales SENIAT y arqueo ciego — incluso sin
+              internet y sin mensualidades.
             </p>
 
             {/* Botones de Acción (Azul Rey + Esmeralda) */}
