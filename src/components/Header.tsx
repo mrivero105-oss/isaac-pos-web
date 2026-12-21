@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Menu, X, ArrowUpRight, Sun, Moon, Clock } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
-import { formatPromoCountdownCompact, getPlanPricing } from "@/lib/promo";
+import { formatPromoCountdownCompact, formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface HeaderProps {
@@ -88,19 +88,19 @@ export const Header: React.FC<HeaderProps> = ({
           : "bg-white/90 border-blue-100/80 text-[#0c1829]"
       }`}
     >
-      {/* Banner Promocional Navideño 32% OFF con fecha límite real */}
+      {/* Banner Promocional Navideño hasta 37% OFF con fecha límite real */}
       {promoActive && (
         <div className="bg-gradient-to-r from-[#0c1829] via-[#991b1b] to-[#0c1829] text-white border-b border-amber-400/30">
           <div className="max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-10 py-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-center">
             <span className="inline-flex items-center gap-1.5 font-bold text-amber-300 uppercase tracking-wider">
-              <span>OFERTA NAVIDEÑA 32% OFF</span>
+              <span>OFERTA NAVIDEÑA HASTA {CHRISTMAS_PROMO.maxDiscountPercent}% OFF</span>
             </span>
             <span className="text-white/95">
               Pago Único Sin Mensualidades ·{" "}
-              <strong className="text-white">Versión PC ${pcPromo.priceUsd}</strong>{" "}
-              <span className="line-through text-red-200/80">${pcPromo.regularPriceUsd}</span> ·{" "}
-              <strong className="text-amber-300">PC + Android ${comboPromo.priceUsd}</strong>{" "}
-              <span className="line-through text-red-200/80">${comboPromo.regularPriceUsd}</span>
+              <strong className="text-white">Versión PC ${formatUsd(pcPromo.priceUsd)}</strong>{" "}
+              <span className="line-through text-red-200/80">${formatUsd(pcPromo.regularPriceUsd)}</span> ·{" "}
+              <strong className="text-amber-300">PC + Android ${formatUsd(comboPromo.priceUsd)}</strong>{" "}
+              <span className="line-through text-red-200/80">${formatUsd(comboPromo.regularPriceUsd)}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 border border-amber-300/40 text-amber-200 font-mono text-[10px] sm:text-[11px] tabular-nums">
               <Clock className="w-3 h-3 shrink-0" />

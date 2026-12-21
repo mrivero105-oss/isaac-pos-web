@@ -25,7 +25,7 @@ import {
 } from "@/lib/validations";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
-import { BASE_PLAN_CATALOG, getPlanPricing, type PromoPlanId } from "@/lib/promo";
+import { BASE_PLAN_CATALOG, formatUsd, getPlanPricing, type PromoPlanId } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface SecureCheckoutModalProps {
@@ -122,7 +122,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   const currentPlanInfo = getPlanPricing(planIdKey, refNow);
   const isLifetime = selectedPlan === "vitalicia" || selectedPlan === "vitalicia_android";
   const finalPriceUsd = isLifetime
-    ? currentPlanInfo.priceUsd + extraBoxes * 49
+    ? Number((currentPlanInfo.priceUsd + extraBoxes * 49).toFixed(2))
     : currentPlanInfo.priceUsd;
   const totalBs = finalPriceUsd * bcvRate;
   const effectivePlanTitle =
@@ -134,7 +134,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   const directWhatsappText =
     `¡Hola! Deseo coordinar la adquisición de la licencia de Isaac POS para mi negocio:\n\n` +
     `📦 *Plan Seleccionado:* ${effectivePlanTitle}\n` +
-    `💵 *Inversión:* $${finalPriceUsd} USD (${currentPlanInfo.cycle})\n` +
+    `💵 *Inversión:* $${formatUsd(finalPriceUsd)} USD (${currentPlanInfo.cycle})\n` +
     `🇻🇪 *Referencia en Bolívares:* Bs. ${totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Tasa Oficial BCV: ${bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2 })})\n` +
     `💳 *Método de Preferencia:* ${paymentMethod.toUpperCase().replace("_", " ")}\n\n` +
     `Agradezco me brinden la información para concretar el pago y proceder con la activación oficial.`;
@@ -602,13 +602,13 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                       >
                         <option value="vitalicia">
                           {promoActive
-                            ? `Versión PC · 32% OFF Navidad ($${pcPlanInfo.priceUsd} USD - Antes $${pcPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
-                            : `Versión PC · Licencia Vitalicia ($${pcPlanInfo.priceUsd} USD pago único)`}
+                            ? `Versión PC · ${pcPlanInfo.discountPercent}% OFF Navidad ($${formatUsd(pcPlanInfo.priceUsd)} USD - Antes $${pcPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                            : `Versión PC · Licencia Vitalicia ($${formatUsd(pcPlanInfo.priceUsd)} USD pago único)`}
                         </option>
                         <option value="vitalicia_android">
                           {promoActive
-                            ? `Pack PC + App Android · 32% OFF Navidad ($${comboPlanInfo.priceUsd} USD - Antes $${comboPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
-                            : `Pack PC + App Android · Licencia Vitalicia ($${comboPlanInfo.priceUsd} USD pago único)`}
+                            ? `Pack PC + App Android · ${comboPlanInfo.discountPercent}% OFF Navidad ($${formatUsd(comboPlanInfo.priceUsd)} USD - Antes $${comboPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                            : `Pack PC + App Android · Licencia Vitalicia ($${formatUsd(comboPlanInfo.priceUsd)} USD pago único)`}
                         </option>
                       </select>
                       {promoActive && (
@@ -792,7 +792,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                       <div>
                         <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Monto de Inversión</span>
                         <div className="text-2xl font-black text-slate-900 dark:text-white font-mono mt-0.5">
-                          ${finalPriceUsd} USD
+                          ${formatUsd(finalPriceUsd)} USD
                           <span className="text-xs text-slate-500 dark:text-slate-400 font-sans font-normal ml-1.5">
                             ({currentPlanInfo.cycle})
                           </span>

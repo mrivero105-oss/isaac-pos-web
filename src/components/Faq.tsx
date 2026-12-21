@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 const FAQ_ITEMS = [
@@ -28,7 +28,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "¿Debo pagar mensualidades o es un pago único definitivo?",
-    a: "Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (32% OFF), la Versión PC queda en $170 USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $204 USD (antes $300, ahorras $96). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.",
+    a: "Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (hasta 37% OFF, válida hasta el 26 de diciembre de 2026), la Versión PC queda en $164.99 USD (antes $250, 34% OFF, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $189.99 USD (antes $300, 37% OFF, ahorras $110.01). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.",
   },
   {
     q: "¿Qué medios de pago aceptan para la activación?",
@@ -48,8 +48,8 @@ export const Faq: React.FC = () => {
       ? {
           ...item,
           a: promoActive
-            ? `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (32% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${pcPlan.priceUsd} USD (antes $${pcPlan.regularPriceUsd}, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $${comboPlan.priceUsd} USD (antes $${comboPlan.regularPriceUsd}, ahorras $${comboPlan.savingsUsd}). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`
-            : `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. La Versión PC cuesta $${pcPlan.priceUsd} USD (incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android cuesta $${comboPlan.priceUsd} USD. Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`,
+            ? `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${formatUsd(pcPlan.priceUsd)} USD (antes $${pcPlan.regularPriceUsd}, ${pcPlan.discountPercent}% OFF, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $${formatUsd(comboPlan.priceUsd)} USD (antes $${comboPlan.regularPriceUsd}, ${comboPlan.discountPercent}% OFF, ahorras $${formatUsd(comboPlan.savingsUsd)}). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`
+            : `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. La Versión PC cuesta $${formatUsd(pcPlan.priceUsd)} USD (incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android cuesta $${formatUsd(comboPlan.priceUsd)} USD. Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`,
         }
       : item
   );

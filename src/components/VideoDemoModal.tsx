@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useBcvRate } from "@/lib/useBcvRate";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 import {
   X,
@@ -1025,8 +1025,8 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
               >
                 <span>
                   {promoActive
-                    ? `Oferta Navideña PC ($${pcPlan.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
-                    : `Licencia PC ($${pcPlan.priceUsd})`}
+                    ? `Oferta Navideña PC ($${formatUsd(pcPlan.priceUsd)} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                    : `Licencia PC ($${formatUsd(pcPlan.priceUsd)})`}
                 </span>
               </button>
               <button

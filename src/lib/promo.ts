@@ -4,9 +4,10 @@
  */
 
 export const CHRISTMAS_PROMO = {
-  id: "navidad_2026_32",
-  label: "Oferta Navideña 32% OFF",
-  discountPercent: 32,
+  id: "navidad_2026_37",
+  label: "Oferta Navideña hasta 37% OFF",
+  discountPercent: 37,
+  maxDiscountPercent: 37,
   /** Fin del día 26 de diciembre de 2026 en horario oficial de Venezuela (VET / UTC-4). */
   endsAtIso: "2026-12-26T23:59:59-04:00",
   /** Fecha Schema.org (ISO date) para JSON-LD priceValidUntil. */
@@ -23,9 +24,10 @@ export const BASE_PLAN_CATALOG = {
     id: "vitalicia" as const,
     shortTitle: "Versión PC",
     regularPriceUsd: 250,
-    promoPriceUsd: 170,
-    savingsUsd: 80,
-    promoName: "Versión PC · Oferta Navideña 32% OFF (1 Admin + 1 Caja)",
+    promoPriceUsd: 164.99,
+    savingsUsd: 85.01,
+    discountPercent: 34,
+    promoName: "Versión PC · Oferta Navideña 34% OFF (1 Admin + 1 Caja)",
     regularName: "Versión PC · Licencia Vitalicia (1 Admin + 1 Caja)",
     cycle: "USD pago único",
   },
@@ -33,15 +35,21 @@ export const BASE_PLAN_CATALOG = {
     id: "vitalicia_android" as const,
     shortTitle: "Pack PC + App Android",
     regularPriceUsd: 300,
-    promoPriceUsd: 204,
-    savingsUsd: 96,
-    promoName: "Pack PC + App Android · Oferta Navideña 32% OFF",
+    promoPriceUsd: 189.99,
+    savingsUsd: 110.01,
+    discountPercent: 37,
+    promoName: "Pack PC + App Android · Oferta Navideña 37% OFF",
     regularName: "Pack PC + App Android · Licencia Vitalicia",
     cycle: "USD pago único",
   },
 } as const;
 
 export type PromoPlanId = keyof typeof BASE_PLAN_CATALOG;
+
+export function formatUsd(amount: number): string {
+  const rounded = Number(amount.toFixed(2));
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+}
 
 export function isChristmasPromoActive(nowMs: number = Date.now()): boolean {
   return nowMs <= CHRISTMAS_PROMO_END_MS;
@@ -58,7 +66,7 @@ export function getPlanPricing(planId: PromoPlanId, nowMs: number = Date.now()) 
     regularPriceUsd: base.regularPriceUsd,
     promoPriceUsd: base.promoPriceUsd,
     savingsUsd: promoActive ? base.savingsUsd : 0,
-    discountPercent: promoActive ? CHRISTMAS_PROMO.discountPercent : 0,
+    discountPercent: promoActive ? base.discountPercent : 0,
     cycle: base.cycle,
     promoActive,
   };

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface RoiCalculatorProps {
@@ -25,7 +25,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
 
   const monthlyRevenue = totalMonthlySales * avgTicketPrice;
   const recoveredMoneyPerMonth = Math.round(monthlyRevenue * 0.018);
-  const lifetimeInvestment = pcPlan.priceUsd + Math.max(0, terminalsCount - 1) * 49;
+  const lifetimeInvestment = Number((pcPlan.priceUsd + Math.max(0, terminalsCount - 1) * 49).toFixed(2));
   const paybackDays = Math.max(
     1,
     Math.round((lifetimeInvestment / Math.max(1, recoveredMoneyPerMonth)) * 30)
@@ -180,7 +180,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
               </div>
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="text-slate-400">
-                  Amortización Licencia (${lifetimeInvestment})
+                  Amortización Licencia (${formatUsd(lifetimeInvestment)})
                 </span>
                 <span className="font-semibold text-blue-300">
                   {paybackLabel}
@@ -197,8 +197,8 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
             <span>
               {terminalsCount === 1
                 ? promoActive
-                  ? `Solicitar Versión PC ($${pcPlan.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
-                  : `Solicitar Versión PC ($${pcPlan.priceUsd} Pago Único)`
+                  ? `Solicitar Versión PC ($${formatUsd(pcPlan.priceUsd)} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                  : `Solicitar Versión PC ($${formatUsd(pcPlan.priceUsd)} Pago Único)`
                 : `Cotizar configuración para ${terminalsCount} terminales`}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />

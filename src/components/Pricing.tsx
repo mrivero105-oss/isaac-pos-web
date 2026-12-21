@@ -16,7 +16,7 @@ import {
   Building2,
   Clock,
 } from "lucide-react";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface PricingProps {
@@ -209,7 +209,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {promoActive
-                  ? `Oferta Navideña · 32% de Descuento · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
+                  ? `Oferta Navideña · Hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% de Descuento · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
                   : "Licenciamiento Vitalicio · Pago Único"}
               </span>
             </div>
@@ -218,7 +218,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
               {promoActive
-                ? `Adquiere tu licencia perpetua con 32% OFF por Navidad (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}). Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.`
+                ? `Adquiere tu licencia perpetua con hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF por Navidad (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}). Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.`
                 : "Adquiere tu licencia perpetua en un solo pago definitivo. Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras."}
             </p>
           </div>
@@ -265,7 +265,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           )}
         </div>
 
-        {/* 3 Tarjetas de Pago Único (Oferta Navideña 32% OFF) */}
+        {/* 3 Tarjetas de Pago Único (Oferta Navideña hasta 37% OFF) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {/* Plan 1: Versión PC */}
           <div className="rounded-2xl bg-[#f0f7ff]/70 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
@@ -281,7 +281,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                 </div>
                 {promoActive && (
                   <span className="text-[10px] font-mono uppercase tracking-wider text-red-600 dark:text-red-300 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full font-bold">
-                    32% OFF · Ahorras ${pcPlan.savingsUsd}
+                    {pcPlan.discountPercent}% OFF · Ahorras ${formatUsd(pcPlan.savingsUsd)}
                   </span>
                 )}
               </div>
@@ -296,8 +296,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   </div>
                 )}
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-extrabold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
-                    ${pcPlan.priceUsd}
+                  <span className="text-4xl sm:text-5xl font-extrabold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
+                    ${formatUsd(pcPlan.priceUsd)}
                   </span>
                   <span className="text-slate-600 dark:text-slate-300 text-sm font-mono font-bold">
                     USD · Pago único
@@ -350,7 +350,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal("vitalicia")}
               className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
             >
-              <span>Adquirir Versión PC (${pcPlan.priceUsd})</span>
+              <span>Adquirir Versión PC (${formatUsd(pcPlan.priceUsd)})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -358,7 +358,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           {/* Plan 2: Pack PC + App Android (Más Popular · Destacado Navideño) */}
           <div className="rounded-2xl bg-[#0c1829] text-white border-2 border-amber-400 p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_24px_60px_-15px_rgba(251,191,36,0.28)]">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-red-600 to-red-700 border border-amber-300 text-white font-mono text-[11px] font-extrabold uppercase tracking-wider shadow-lg whitespace-nowrap">
-              {promoActive ? `MÁS POPULAR · AHORRAS $${comboPlan.savingsUsd}` : "MÁS POPULAR · PACK COMPLETO"}
+              {promoActive ? `MÁS POPULAR · AHORRAS $${formatUsd(comboPlan.savingsUsd)}` : "MÁS POPULAR · PACK COMPLETO"}
             </div>
 
             <div>
@@ -373,7 +373,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                 </div>
                 {promoActive && (
                   <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 rounded-full font-bold">
-                    32% OFF
+                    {comboPlan.discountPercent}% OFF
                   </span>
                 )}
               </div>
@@ -388,8 +388,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   </div>
                 )}
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-extrabold text-amber-300 font-mono tabular-nums tracking-tight">
-                    ${comboPlan.priceUsd}
+                  <span className="text-4xl sm:text-5xl font-extrabold text-amber-300 font-mono tabular-nums tracking-tight">
+                    ${formatUsd(comboPlan.priceUsd)}
                   </span>
                   <span className="text-slate-200 text-sm font-mono font-bold">
                     USD · Pago único
@@ -446,8 +446,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             >
               <span>
                 {promoActive
-                  ? `Aprovechar Pack PC + Android ($${comboPlan.priceUsd})`
-                  : `Adquirir Pack PC + Android ($${comboPlan.priceUsd})`}
+                  ? `Aprovechar Pack PC + Android ($${formatUsd(comboPlan.priceUsd)})`
+                  : `Adquirir Pack PC + Android ($${formatUsd(comboPlan.priceUsd)})`}
               </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -572,10 +572,10 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   <tr className="border-b border-blue-100 dark:border-slate-800 bg-[#f0f7ff] dark:bg-slate-950 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     <th className="py-3.5 px-5 w-2/5">Capacidad / Módulo</th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
-                      Versión PC (${pcPlan.priceUsd})
+                      Versión PC (${formatUsd(pcPlan.priceUsd)})
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#1d4ed8] dark:text-amber-300 bg-blue-100/50 dark:bg-amber-950/20">
-                      PC + Android (${comboPlan.priceUsd})
+                      PC + Android (${formatUsd(comboPlan.priceUsd)})
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
                       Multi-Sede (4+)

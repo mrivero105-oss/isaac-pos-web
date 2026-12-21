@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
-import { CHRISTMAS_PROMO, getPlanPricing, isChristmasPromoActive } from "@/lib/promo";
+import { CHRISTMAS_PROMO, formatUsd, getPlanPricing, isChristmasPromoActive } from "@/lib/promo";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -143,24 +143,24 @@ const jsonLd = {
       offers: [
         {
           "@type": "Offer",
-          price: String(getPlanPricing("vitalicia").priceUsd),
+          price: formatUsd(getPlanPricing("vitalicia").priceUsd),
           priceCurrency: "USD",
           ...(isChristmasPromoActive()
             ? { priceValidUntil: CHRISTMAS_PROMO.priceValidUntil }
             : {}),
           name: isChristmasPromoActive()
-            ? `Versión PC - ${CHRISTMAS_PROMO.label} hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
+            ? `Versión PC - Oferta Navideña ${getPlanPricing("vitalicia").discountPercent}% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
             : "Versión PC - Licencia Vitalicia (Pago Único)",
         },
         {
           "@type": "Offer",
-          price: String(getPlanPricing("vitalicia_android").priceUsd),
+          price: formatUsd(getPlanPricing("vitalicia_android").priceUsd),
           priceCurrency: "USD",
           ...(isChristmasPromoActive()
             ? { priceValidUntil: CHRISTMAS_PROMO.priceValidUntil }
             : {}),
           name: isChristmasPromoActive()
-            ? `Pack PC + App Android - ${CHRISTMAS_PROMO.label} hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
+            ? `Pack PC + App Android - Oferta Navideña ${getPlanPricing("vitalicia_android").discountPercent}% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
             : "Pack PC + App Android - Licencia Vitalicia (Pago Único)",
         },
       ],
@@ -219,8 +219,8 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text: isChristmasPromoActive()
-              ? `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. Con la Oferta Navideña (32% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${getPlanPricing("vitalicia").priceUsd} USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android en $${getPlanPricing("vitalicia_android").priceUsd} USD (antes $300, ahorras $96), con opción de agregar cajas extra por $49 USD pago único.`
-              : `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. La Versión PC cuesta $${getPlanPricing("vitalicia").priceUsd} USD (incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android cuesta $${getPlanPricing("vitalicia_android").priceUsd} USD, con opción de agregar cajas extra por $49 USD pago único.`,
+              ? `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. Con la Oferta Navideña (hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${formatUsd(getPlanPricing("vitalicia").priceUsd)} USD (antes $250, ${getPlanPricing("vitalicia").discountPercent}% OFF, incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android en $${formatUsd(getPlanPricing("vitalicia_android").priceUsd)} USD (antes $300, ${getPlanPricing("vitalicia_android").discountPercent}% OFF, ahorras $${formatUsd(getPlanPricing("vitalicia_android").savingsUsd)}), con opción de agregar cajas extra por $49 USD pago único.`
+              : `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. La Versión PC cuesta $${formatUsd(getPlanPricing("vitalicia").priceUsd)} USD (incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android cuesta $${formatUsd(getPlanPricing("vitalicia_android").priceUsd)} USD, con opción de agregar cajas extra por $49 USD pago único.`,
           },
         },
         {

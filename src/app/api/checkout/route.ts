@@ -9,6 +9,7 @@ import {
 import {
   BASE_PLAN_CATALOG,
   CHRISTMAS_PROMO,
+  formatUsd,
   getPlanPricing,
   isChristmasPromoActive,
   type PromoPlanId,
@@ -221,7 +222,9 @@ export async function POST(req: NextRequest) {
     }
 
     const isLifetime = planId === "vitalicia" || planId === "vitalicia_android";
-    const finalAmountUsd = isLifetime ? basePlan.priceUsd + extraBoxes * 49 : basePlan.priceUsd;
+    const finalAmountUsd = isLifetime
+      ? Number((basePlan.priceUsd + extraBoxes * 49).toFixed(2))
+      : basePlan.priceUsd;
     const finalPlanName =
       isLifetime && extraBoxes > 0
         ? `${basePlan.name} (+${extraBoxes} ${extraBoxes === 1 ? "Caja Extra" : "Cajas Extra"})`
@@ -274,7 +277,7 @@ export async function POST(req: NextRequest) {
       `👤 *Cliente:* ${finalCustomerName}\n` +
       (finalCustomerEmail ? `📧 *Email:* ${finalCustomerEmail}\n` : "") +
       `📱 *Teléfono:* ${customerPhone}\n` +
-      `💵 *Monto:* $${selectedPlan.amount} USD (Bs. ${amountBs.toLocaleString("es-VE", {
+      `💵 *Monto:* $${formatUsd(selectedPlan.amount)} USD (Bs. ${amountBs.toLocaleString("es-VE", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })})\n` +
@@ -292,7 +295,7 @@ export async function POST(req: NextRequest) {
           <h2 style="margin-top: 0; color: #34d399;">Nueva Orden Generada: ${escapeHtml(orderId)}</h2>
           <p><strong>Plan:</strong> ${escapeHtml(selectedPlan.name)}</p>
           ${promoActive ? `<p><strong>Vigencia Oferta:</strong> Hasta el ${escapeHtml(CHRISTMAS_PROMO.deadlineWithTime)}</p>` : ""}
-          <p><strong>Monto:</strong> $${selectedPlan.amount} USD (Bs. ${amountBs.toFixed(2)} @ ${bcvRate})</p>
+          <p><strong>Monto:</strong> $${formatUsd(selectedPlan.amount)} USD (Bs. ${amountBs.toFixed(2)} @ ${bcvRate})</p>
           <p><strong>Cliente:</strong> ${escapeHtml(finalCustomerName)}</p>
           <p><strong>Teléfono:</strong> ${escapeHtml(customerPhone)}</p>
           ${finalCustomerEmail ? `<p><strong>Email:</strong> ${escapeHtml(finalCustomerEmail)}</p>` : ""}

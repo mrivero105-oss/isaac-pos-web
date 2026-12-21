@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { LiveBlindAuditPanel } from "@/components/LiveHardwareShowcase";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface IndustrySolutionsProps {
@@ -53,7 +53,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     image: "/real-system/v24_pos_terminal.png",
     recommendedPlanKey: "vitalicia_android",
-    recommendedPlanLabel: "Pack PC + Android ($204 · 32% OFF)",
+    recommendedPlanLabel: "Pack PC + Android ($189.99 · 37% OFF)",
   },
   {
     id: "farmacia",
@@ -73,7 +73,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     image: "/real-system/v24_inventario_kardex.png",
     recommendedPlanKey: "vitalicia_android",
-    recommendedPlanLabel: "Pack PC + Android ($204 · 32% OFF)",
+    recommendedPlanLabel: "Pack PC + Android ($189.99 · 37% OFF)",
   },
   {
     id: "carniceria",
@@ -93,7 +93,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     useLiveAudit: true,
     recommendedPlanKey: "vitalicia",
-    recommendedPlanLabel: "Versión PC ($170 Pago Único · 32% OFF)",
+    recommendedPlanLabel: "Versión PC ($164.99 Pago Único · 34% OFF)",
   },
   {
     id: "ferreteria",
@@ -113,7 +113,7 @@ const INDUSTRIES: IndustryItem[] = [
     ],
     image: "/real-system/v24_importador_facturas_ocr.png",
     recommendedPlanKey: "vitalicia",
-    recommendedPlanLabel: "Versión PC ($170 Pago Único · 32% OFF)",
+    recommendedPlanLabel: "Versión PC ($164.99 Pago Único · 34% OFF)",
   },
   {
     id: "multisede",
@@ -152,12 +152,12 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
   const dynamicRecommendedLabel =
     activeIndustry.recommendedPlanKey === "vitalicia_android"
       ? promoActive
-        ? `Pack PC + Android ($${comboPlan.priceUsd} · 32% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
-        : `Pack PC + Android ($${comboPlan.priceUsd} Pago Único)`
+        ? `Pack PC + Android ($${formatUsd(comboPlan.priceUsd)} · ${comboPlan.discountPercent}% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
+        : `Pack PC + Android ($${formatUsd(comboPlan.priceUsd)} Pago Único)`
       : activeIndustry.recommendedPlanKey === "vitalicia"
       ? promoActive
-        ? `Versión PC ($${pcPlan.priceUsd} · 32% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
-        : `Versión PC ($${pcPlan.priceUsd} Pago Único)`
+        ? `Versión PC ($${formatUsd(pcPlan.priceUsd)} · ${pcPlan.discountPercent}% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
+        : `Versión PC ($${formatUsd(pcPlan.priceUsd)} Pago Único)`
       : activeIndustry.recommendedPlanLabel;
 
   return (

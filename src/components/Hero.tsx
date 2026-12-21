@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
-import { getPlanPricing } from "@/lib/promo";
+import { formatUsd, getPlanPricing } from "@/lib/promo";
 import {
   LiveCustomerDisplayPanel,
   LiveBlindAuditPanel,
@@ -216,8 +216,8 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 <span>
                   {promoActive
-                    ? `Navidad 32% OFF: $${pcPlan.priceUsd} PC · $${comboPlan.priceUsd} PC + Android · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
-                    : `Licencia Vitalicia: $${pcPlan.priceUsd} PC · $${comboPlan.priceUsd} PC + Android (Pago Único)`}
+                    ? `Navidad hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF: $${formatUsd(pcPlan.priceUsd)} PC · $${formatUsd(comboPlan.priceUsd)} PC + Android · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
+                    : `Licencia Vitalicia: $${formatUsd(pcPlan.priceUsd)} PC · $${formatUsd(comboPlan.priceUsd)} PC + Android (Pago Único)`}
                 </span>
               </a>
               {onOpenVideoDemo && (

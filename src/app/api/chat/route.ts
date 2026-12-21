@@ -3,6 +3,7 @@ import { checkRateLimitDistributed, getClientIp } from "@/lib/rateLimit";
 import { ChatMessageSchema } from "@/lib/validations";
 import {
   CHRISTMAS_PROMO,
+  formatUsd,
   getPlanPricing,
   isChristmasPromoActive,
 } from "@/lib/promo";
@@ -11,53 +12,57 @@ function buildPricingContext(nowMs: number = Date.now()) {
   const promoActive = isChristmasPromoActive(nowMs);
   const pc = getPlanPricing("vitalicia", nowMs);
   const combo = getPlanPricing("vitalicia_android", nowMs);
+  const pcPrice = formatUsd(pc.priceUsd);
+  const comboPrice = formatUsd(combo.priceUsd);
+  const pcSavings = formatUsd(pc.savingsUsd);
+  const comboSavings = formatUsd(combo.savingsUsd);
 
   const offerChipLabel = promoActive
-    ? `Ver Oferta Navideña 32% OFF ($${pc.priceUsd} / $${combo.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
-    : `Ver precios y planes ($${pc.priceUsd} / $${combo.priceUsd})`;
+    ? `Ver Oferta Navideña hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF ($${pcPrice} / $${comboPrice} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+    : `Ver precios y planes ($${pcPrice} / $${comboPrice})`;
 
   return {
     promoActive,
     pc,
     combo,
     offerChipLabel,
-    buyComboChip: `Comprar Pack PC + Android ($${combo.priceUsd})`,
-    buyPcChip: `Comprar Versión PC ($${pc.priceUsd})`,
+    buyComboChip: `Comprar Pack PC + Android ($${comboPrice})`,
+    buyPcChip: `Comprar Versión PC ($${pcPrice})`,
     pricingTitle: promoActive
-      ? `Oferta Navideña 32% OFF (Hasta el ${CHRISTMAS_PROMO.deadlineShort}) · Pago Único Sin Mensualidades`
+      ? `Oferta Navideña hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF (Hasta el ${CHRISTMAS_PROMO.deadlineShort}) · Pago Único Sin Mensualidades`
       : "Precios y Planes · Pago Único Sin Mensualidades",
     pricingReply: promoActive
-      ? `**Oferta Navideña Isaac POS · 32% DE DESCUENTO (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}):** 🎄💰
+      ? `**Oferta Navideña Isaac POS · HASTA ${CHRISTMAS_PROMO.maxDiscountPercent}% DE DESCUENTO (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}):** 🎄💰
 
 1. **Versión PC (1 Admin + 1 Caja PC):**
-   * Antes ~~$${pc.regularPriceUsd}~~ → **$${pc.priceUsd} USD pago único** *(Ahorras $${pc.savingsUsd} · 32% OFF)*.
+   * Antes ~~$${pc.regularPriceUsd}~~ → **$${pcPrice} USD pago único** *(Ahorras $${pcSavings} · ${pc.discountPercent}% OFF)*.
    * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
 
 2. **Pack PC + App Android (MÁS POPULAR):**
-   * Antes ~~$${combo.regularPriceUsd}~~ → **$${combo.priceUsd} USD pago único** *(Ahorras $${combo.savingsUsd} · 32% OFF)*.
+   * Antes ~~$${combo.regularPriceUsd}~~ → **$${comboPrice} USD pago único** *(Ahorras $${comboSavings} · ${combo.discountPercent}% OFF)*.
    * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
 
 *Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`
       : `**Planes Oficiales Isaac POS (Pago único de por vida, sin mensualidades):** 💰
 
 1. **Versión PC (1 Admin + 1 Caja PC):**
-   * **$${pc.priceUsd} USD pago único**.
+   * **$${pcPrice} USD pago único**.
    * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
 
 2. **Pack PC + App Android (MÁS POPULAR):**
-   * **$${combo.priceUsd} USD pago único**.
+   * **$${comboPrice} USD pago único**.
    * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
 
 *Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`,
     defaultPriceBullet: promoActive
-      ? `* 💰 **Oferta Navideña 32% OFF (hasta el ${CHRISTMAS_PROMO.deadlineShort}):** **Versión PC $${pc.priceUsd} USD** *(antes $${pc.regularPriceUsd})* o **Pack PC + App Android $${combo.priceUsd} USD** *(antes $${combo.regularPriceUsd})*. Pago único sin mensualidades.`
-      : `* 💰 **Licencia Vitalicia (Pago Único sin mensualidades):** **Versión PC $${pc.priceUsd} USD** o **Pack PC + App Android $${combo.priceUsd} USD**.`,
+      ? `* 💰 **Oferta Navideña hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF (hasta el ${CHRISTMAS_PROMO.deadlineShort}):** **Versión PC $${pcPrice} USD** *(antes $${pc.regularPriceUsd})* o **Pack PC + App Android $${comboPrice} USD** *(antes $${combo.regularPriceUsd})*. Pago único sin mensualidades.`
+      : `* 💰 **Licencia Vitalicia (Pago Único sin mensualidades):** **Versión PC $${pcPrice} USD** o **Pack PC + App Android $${comboPrice} USD**.`,
     systemPriceLine: promoActive
-      ? `- Precios Oferta Navideña 32% OFF válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime} (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pc.priceUsd} USD (antes $${pc.regularPriceUsd}; 1 Admin + 1 Caja PC) y Pack PC + App Android $${combo.priceUsd} USD (antes $${combo.regularPriceUsd}, ahorras $${combo.savingsUsd}; incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`
-      : `- Precios regulares (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pc.priceUsd} USD (1 Admin + 1 Caja PC) y Pack PC + App Android $${combo.priceUsd} USD (incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`,
+      ? `- Precios Oferta Navideña hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime} (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pcPrice} USD (antes $${pc.regularPriceUsd}, ${pc.discountPercent}% OFF; 1 Admin + 1 Caja PC) y Pack PC + App Android $${comboPrice} USD (antes $${combo.regularPriceUsd}, ${combo.discountPercent}% OFF, ahorras $${comboSavings}; incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`
+      : `- Precios regulares (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pcPrice} USD (1 Admin + 1 Caja PC) y Pack PC + App Android $${comboPrice} USD (incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`,
     generalPriceBullet: promoActive
-      ? `* ¿Deseas aprovechar la **Oferta Navideña 32% OFF** (válida hasta el **${CHRISTMAS_PROMO.deadlineLong}**): **Versión PC ($${pc.priceUsd})** o **Pack PC + App Android ($${combo.priceUsd})**, ambos de pago único sin mensualidades?`
-      : `* ¿Deseas conocer nuestros planes de **pago único sin mensualidades**: **Versión PC ($${pc.priceUsd})** o **Pack PC + App Android ($${combo.priceUsd})**?`,
+      ? `* ¿Deseas aprovechar la **Oferta Navideña hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF** (válida hasta el **${CHRISTMAS_PROMO.deadlineLong}**): **Versión PC ($${pcPrice})** o **Pack PC + App Android ($${comboPrice})**, ambos de pago único sin mensualidades?`
+      : `* ¿Deseas conocer nuestros planes de **pago único sin mensualidades**: **Versión PC ($${pcPrice})** o **Pack PC + App Android ($${comboPrice})**?`,
   };
 }
 
