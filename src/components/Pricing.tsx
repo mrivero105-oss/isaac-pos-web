@@ -14,7 +14,10 @@ import {
   Smartphone,
   Monitor,
   Building2,
+  Clock,
 } from "lucide-react";
+import { getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface PricingProps {
   onOpenModal: (plan?: string) => void;
@@ -22,6 +25,10 @@ interface PricingProps {
 
 export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
   const [showMatrix, setShowMatrix] = useState<boolean>(false);
+  const { isActive: promoActive, remaining: promoRemaining } = usePromoStatus();
+  const refNow = promoActive ? 0 : Number.MAX_SAFE_INTEGER;
+  const pcPlan = getPlanPricing("vitalicia", refNow);
+  const comboPlan = getPlanPricing("vitalicia_android", refNow);
 
   const comparisonCategories = [
     {
@@ -192,25 +199,70 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
         {/* Cabecera de Licenciamiento Navideño */}
         <div className="pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 dark:bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-300 font-mono text-[11px] uppercase tracking-[0.16em] font-bold mb-3">
+            <div
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[11px] uppercase tracking-[0.16em] font-bold mb-3 ${
+                promoActive
+                  ? "bg-red-600/10 dark:bg-red-500/15 border-red-500/30 text-red-600 dark:text-red-300"
+                  : "bg-[#f0f7ff] dark:bg-blue-500/15 border-blue-200 dark:border-blue-500/30 text-[#1d4ed8] dark:text-blue-300"
+              }`}
+            >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Oferta Navideña · 32% de Descuento</span>
+              <span>
+                {promoActive
+                  ? `Oferta Navideña · 32% de Descuento · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
+                  : "Licenciamiento Vitalicio · Pago Único"}
+              </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-[-0.03em] text-[#0c1829] dark:text-white leading-tight">
               Pago único definitivo. Sin mensualidades ni comisiones.
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
-              Adquiere tu licencia perpetua con 32% OFF por Navidad. Liquidación
-              en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.
+              {promoActive
+                ? `Adquiere tu licencia perpetua con 32% OFF por Navidad (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}). Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.`
+                : "Adquiere tu licencia perpetua en un solo pago definitivo. Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras."}
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 text-xs font-mono text-[#0c1829] dark:text-slate-200 self-start lg:self-auto">
-            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
-            <span>
-              Licencia Vitalicia · <strong>0% Mensualidades</strong> · 100% Offline
-            </span>
-          </div>
+          {promoActive ? (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#0c1829] to-[#7f1d1d] border border-amber-400/40 text-white shadow-md self-start lg:self-auto">
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <Clock className="w-4 h-4 text-amber-300 shrink-0" />
+                <div>
+                  <div className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">
+                    Fecha límite de la oferta
+                  </div>
+                  <div className="font-bold text-white">
+                    {CHRISTMAS_PROMO.deadlineLong}
+                  </div>
+                </div>
+              </div>
+              {promoRemaining && !promoRemaining.expired && (
+                <div className="flex items-center gap-1.5 sm:pl-3 sm:border-l sm:border-white/20 font-mono text-xs tabular-nums">
+                  {[
+                    { value: String(promoRemaining.days).padStart(2, "0"), label: "D" },
+                    { value: String(promoRemaining.hours).padStart(2, "0"), label: "H" },
+                    { value: String(promoRemaining.minutes).padStart(2, "0"), label: "M" },
+                    { value: String(promoRemaining.seconds).padStart(2, "0"), label: "S" },
+                  ].map((unit) => (
+                    <div
+                      key={unit.label}
+                      className="px-2 py-1 rounded-lg bg-black/35 border border-white/15 text-center min-w-[38px]"
+                    >
+                      <span className="font-extrabold text-amber-300">{unit.value}</span>
+                      <span className="text-[9px] text-white/70 ml-0.5">{unit.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#f0f7ff] dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 text-xs font-mono text-[#0c1829] dark:text-slate-200 self-start lg:self-auto">
+              <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+              <span>
+                Licencia Vitalicia · <strong>0% Mensualidades</strong> · 100% Offline
+              </span>
+            </div>
+          )}
         </div>
 
         {/* 3 Tarjetas de Pago Único (Oferta Navideña 32% OFF) */}
@@ -227,21 +279,25 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                     Versión PC
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-red-600 dark:text-red-300 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full font-bold">
-                  32% OFF · Ahorras $80
-                </span>
+                {promoActive && (
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-red-600 dark:text-red-300 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full font-bold">
+                    32% OFF · Ahorras ${pcPlan.savingsUsd}
+                  </span>
+                )}
               </div>
 
               <div className="pb-6 mb-6 border-b border-blue-200/60 dark:border-slate-800">
-                <div className="text-sm font-mono text-slate-500 dark:text-slate-400 mb-1">
-                  Antes{" "}
-                  <span className="line-through decoration-red-500 decoration-2 font-semibold">
-                    $250 USD
-                  </span>
-                </div>
+                {promoActive && (
+                  <div className="text-sm font-mono text-slate-500 dark:text-slate-400 mb-1">
+                    Antes{" "}
+                    <span className="line-through decoration-red-500 decoration-2 font-semibold">
+                      ${pcPlan.regularPriceUsd} USD
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-baseline gap-2">
                   <span className="text-5xl font-extrabold text-[#0c1829] dark:text-white font-mono tabular-nums tracking-tight">
-                    $170
+                    ${pcPlan.priceUsd}
                   </span>
                   <span className="text-slate-600 dark:text-slate-300 text-sm font-mono font-bold">
                     USD · Pago único
@@ -294,7 +350,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal("vitalicia")}
               className="mt-8 w-full py-3.5 px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
             >
-              <span>Adquirir Versión PC ($170)</span>
+              <span>Adquirir Versión PC (${pcPlan.priceUsd})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -302,7 +358,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
           {/* Plan 2: Pack PC + App Android (Más Popular · Destacado Navideño) */}
           <div className="rounded-2xl bg-[#0c1829] text-white border-2 border-amber-400 p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_24px_60px_-15px_rgba(251,191,36,0.28)]">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-red-600 to-red-700 border border-amber-300 text-white font-mono text-[11px] font-extrabold uppercase tracking-wider shadow-lg whitespace-nowrap">
-              MÁS POPULAR · AHORRAS $96
+              {promoActive ? `MÁS POPULAR · AHORRAS $${comboPlan.savingsUsd}` : "MÁS POPULAR · PACK COMPLETO"}
             </div>
 
             <div>
@@ -315,21 +371,25 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                     PC + App Android
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 rounded-full font-bold">
-                  32% OFF
-                </span>
+                {promoActive && (
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 rounded-full font-bold">
+                    32% OFF
+                  </span>
+                )}
               </div>
 
               <div className="pb-6 mb-6 border-b border-white/15">
-                <div className="text-sm font-mono text-slate-400 mb-1">
-                  Antes{" "}
-                  <span className="line-through decoration-red-500 decoration-2 font-semibold">
-                    $300 USD
-                  </span>
-                </div>
+                {promoActive && (
+                  <div className="text-sm font-mono text-slate-400 mb-1">
+                    Antes{" "}
+                    <span className="line-through decoration-red-500 decoration-2 font-semibold">
+                      ${comboPlan.regularPriceUsd} USD
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-baseline gap-2">
                   <span className="text-5xl font-extrabold text-amber-300 font-mono tabular-nums tracking-tight">
-                    $204
+                    ${comboPlan.priceUsd}
                   </span>
                   <span className="text-slate-200 text-sm font-mono font-bold">
                     USD · Pago único
@@ -384,7 +444,11 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal("vitalicia_android")}
               className="mt-8 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-600/30 border border-amber-300/40 transition-all cursor-pointer"
             >
-              <span>Aprovechar Pack PC + Android ($204)</span>
+              <span>
+                {promoActive
+                  ? `Aprovechar Pack PC + Android ($${comboPlan.priceUsd})`
+                  : `Adquirir Pack PC + Android ($${comboPlan.priceUsd})`}
+              </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -508,10 +572,10 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
                   <tr className="border-b border-blue-100 dark:border-slate-800 bg-[#f0f7ff] dark:bg-slate-950 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     <th className="py-3.5 px-5 w-2/5">Capacidad / Módulo</th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
-                      Versión PC ($170)
+                      Versión PC (${pcPlan.priceUsd})
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#1d4ed8] dark:text-amber-300 bg-blue-100/50 dark:bg-amber-950/20">
-                      PC + Android ($204)
+                      PC + Android (${comboPlan.priceUsd})
                     </th>
                     <th className="py-3.5 px-5 w-1/5 text-center text-[#0c1829] dark:text-white">
                       Multi-Sede (4+)

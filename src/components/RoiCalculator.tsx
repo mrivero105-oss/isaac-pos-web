@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface RoiCalculatorProps {
   onOpenModal: (plan?: string) => void;
@@ -13,6 +15,9 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
   const [dailyTickets, setDailyTickets] = useState(120);
   const [terminalsCount, setTerminalsCount] = useState(2);
   const [avgTicketPrice, setAvgTicketPrice] = useState(15);
+  const { isActive: promoActive } = usePromoStatus();
+  const refNow = promoActive ? 0 : Number.MAX_SAFE_INTEGER;
+  const pcPlan = getPlanPricing("vitalicia", refNow);
 
   const totalMonthlySales = dailyTickets * 30 * terminalsCount;
   const minutesSavedPerDay = (dailyTickets * 4 * terminalsCount) / 60;
@@ -20,7 +25,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
 
   const monthlyRevenue = totalMonthlySales * avgTicketPrice;
   const recoveredMoneyPerMonth = Math.round(monthlyRevenue * 0.018);
-  const lifetimeInvestment = 170 + Math.max(0, terminalsCount - 1) * 49;
+  const lifetimeInvestment = pcPlan.priceUsd + Math.max(0, terminalsCount - 1) * 49;
   const paybackDays = Math.max(
     1,
     Math.round((lifetimeInvestment / Math.max(1, recoveredMoneyPerMonth)) * 30)
@@ -191,7 +196,9 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
           >
             <span>
               {terminalsCount === 1
-                ? "Solicitar Versión PC ($170 · 32% OFF)"
+                ? promoActive
+                  ? `Solicitar Versión PC ($${pcPlan.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                  : `Solicitar Versión PC ($${pcPlan.priceUsd} Pago Único)`
                 : `Cotizar configuración para ${terminalsCount} terminales`}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -16,6 +16,8 @@ import {
   MonitorPlay,
 } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
+import { getPlanPricing } from "@/lib/promo";
 import {
   LiveCustomerDisplayPanel,
   LiveBlindAuditPanel,
@@ -130,6 +132,9 @@ export const Hero: React.FC<HeroProps> = ({
   const [isZoomed, setIsZoomed] = useState(false);
   const [loadLevel, setLoadLevel] = useState<LoadLevel>(3);
   const { rate: rateValue, isLive: isBcvLive } = useBcvRate();
+  const { isActive: promoActive } = usePromoStatus();
+  const pcPlan = getPlanPricing("vitalicia", promoActive ? 0 : Number.MAX_SAFE_INTEGER);
+  const comboPlan = getPlanPricing("vitalicia_android", promoActive ? 0 : Number.MAX_SAFE_INTEGER);
 
   useEffect(() => {
     if (!isZoomed) return;
@@ -209,7 +214,11 @@ export const Hero: React.FC<HeroProps> = ({
                 href="#precios"
                 className="inline-flex items-center gap-1.5 text-red-600 dark:text-amber-300 font-bold hover:underline"
               >
-                <span>Navidad 32% OFF: $170 PC · $204 PC + Android (Pago Único)</span>
+                <span>
+                  {promoActive
+                    ? `Navidad 32% OFF: $${pcPlan.priceUsd} PC · $${comboPlan.priceUsd} PC + Android · Hasta el ${CHRISTMAS_PROMO.deadlineShort}`
+                    : `Licencia Vitalicia: $${pcPlan.priceUsd} PC · $${comboPlan.priceUsd} PC + Android (Pago Único)`}
+                </span>
               </a>
               {onOpenVideoDemo && (
                 <button

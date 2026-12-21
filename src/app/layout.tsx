@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
+import { CHRISTMAS_PROMO, getPlanPricing, isChristmasPromoActive } from "@/lib/promo";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -142,15 +143,25 @@ const jsonLd = {
       offers: [
         {
           "@type": "Offer",
-          price: "170",
+          price: String(getPlanPricing("vitalicia").priceUsd),
           priceCurrency: "USD",
-          name: "Versión PC - Oferta Navideña 32% OFF (Pago Único)",
+          ...(isChristmasPromoActive()
+            ? { priceValidUntil: CHRISTMAS_PROMO.priceValidUntil }
+            : {}),
+          name: isChristmasPromoActive()
+            ? `Versión PC - ${CHRISTMAS_PROMO.label} hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
+            : "Versión PC - Licencia Vitalicia (Pago Único)",
         },
         {
           "@type": "Offer",
-          price: "204",
+          price: String(getPlanPricing("vitalicia_android").priceUsd),
           priceCurrency: "USD",
-          name: "Pack PC + App Android - Oferta Navideña 32% OFF (Pago Único)",
+          ...(isChristmasPromoActive()
+            ? { priceValidUntil: CHRISTMAS_PROMO.priceValidUntil }
+            : {}),
+          name: isChristmasPromoActive()
+            ? `Pack PC + App Android - ${CHRISTMAS_PROMO.label} hasta el ${CHRISTMAS_PROMO.deadlineShort} (Pago Único)`
+            : "Pack PC + App Android - Licencia Vitalicia (Pago Único)",
         },
       ],
       description:
@@ -207,7 +218,9 @@ const jsonLd = {
           name: "¿Qué precio tiene Isaac POS y cómo funciona el pago único sin mensualidades?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. Con la Oferta Navideña (32% OFF), la Versión PC queda en $170 USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android en $204 USD (antes $300, ahorras $96), con opción de agregar cajas extra por $49 USD pago único.",
+            text: isChristmasPromoActive()
+              ? `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. Con la Oferta Navideña (32% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${getPlanPricing("vitalicia").priceUsd} USD (antes $250, incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android en $${getPlanPricing("vitalicia_android").priceUsd} USD (antes $300, ahorras $96), con opción de agregar cajas extra por $49 USD pago único.`
+              : `Isaac POS es de pago único definitivo, sin mensualidades ni rentas recurrentes. La Versión PC cuesta $${getPlanPricing("vitalicia").priceUsd} USD (incluye 1 Admin + 1 Caja PC) y el Pack Completo PC + App Android cuesta $${getPlanPricing("vitalicia_android").priceUsd} USD, con opción de agregar cajas extra por $49 USD pago único.`,
           },
         },
         {

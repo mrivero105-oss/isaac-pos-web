@@ -25,6 +25,8 @@ import {
 } from "@/lib/validations";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
+import { BASE_PLAN_CATALOG, getPlanPricing, type PromoPlanId } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface SecureCheckoutModalProps {
   isOpen: boolean;
@@ -42,19 +44,6 @@ interface DemoSuccessData {
   whatsappUrl: string;
 }
 
-const PLAN_DATA: Record<string, { name: string; priceUsd: number; cycle: string }> = {
-  vitalicia: {
-    name: "Versión PC · Oferta Navideña 32% OFF (1 Admin + 1 Caja)",
-    priceUsd: 170,
-    cycle: "USD pago único",
-  },
-  vitalicia_android: {
-    name: "Pack PC + App Android · Oferta Navideña 32% OFF",
-    priceUsd: 204,
-    cycle: "USD pago único",
-  },
-};
-
 export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   isOpen,
   onClose,
@@ -67,6 +56,10 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
   const [selectedPlan, setSelectedPlan] = useState<string>(
     initialPlan === "demo_gratis" ? "vitalicia_android" : initialPlan
   );
+  const { isActive: promoActive } = usePromoStatus();
+  const refNow = promoActive ? 0 : Number.MAX_SAFE_INTEGER;
+  const pcPlanInfo = getPlanPricing("vitalicia", refNow);
+  const comboPlanInfo = getPlanPricing("vitalicia_android", refNow);
   const [extraBoxes, setExtraBoxes] = useState<number>(0);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodKey>("pago_movil");
 
@@ -109,7 +102,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
       setSelectedPlan("vitalicia_android");
     } else {
       setActiveTab("checkout");
-      setSelectedPlan(PLAN_DATA[initialPlan] ? initialPlan : "vitalicia_android");
+      setSelectedPlan(initialPlan in BASE_PLAN_CATALOG ? initialPlan : "vitalicia_android");
     }
   }, [isOpen, initialPlan]);
 
@@ -124,7 +117,9 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
   if (!isOpen) return null;
 
-  const currentPlanInfo = PLAN_DATA[selectedPlan] || PLAN_DATA["vitalicia_android"];
+  const planIdKey: PromoPlanId =
+    selectedPlan === "vitalicia" ? "vitalicia" : "vitalicia_android";
+  const currentPlanInfo = getPlanPricing(planIdKey, refNow);
   const isLifetime = selectedPlan === "vitalicia" || selectedPlan === "vitalicia_android";
   const finalPriceUsd = isLifetime
     ? currentPlanInfo.priceUsd + extraBoxes * 49
@@ -605,9 +600,22 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                         onChange={(e) => setSelectedPlan(e.target.value)}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-semibold"
                       >
-                        <option value="vitalicia">Versión PC · 32% OFF Navidad ($170 USD pago único - Antes $250)</option>
-                        <option value="vitalicia_android">Pack PC + App Android · 32% OFF Navidad ($204 USD pago único - Antes $300)</option>
+                        <option value="vitalicia">
+                          {promoActive
+                            ? `Versión PC · 32% OFF Navidad ($${pcPlanInfo.priceUsd} USD - Antes $${pcPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                            : `Versión PC · Licencia Vitalicia ($${pcPlanInfo.priceUsd} USD pago único)`}
+                        </option>
+                        <option value="vitalicia_android">
+                          {promoActive
+                            ? `Pack PC + App Android · 32% OFF Navidad ($${comboPlanInfo.priceUsd} USD - Antes $${comboPlanInfo.regularPriceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                            : `Pack PC + App Android · Licencia Vitalicia ($${comboPlanInfo.priceUsd} USD pago único)`}
+                        </option>
                       </select>
+                      {promoActive && (
+                        <p className="mt-1.5 text-[11px] font-mono text-red-600 dark:text-amber-300 font-semibold">
+                          Oferta Navideña válida hasta el {CHRISTMAS_PROMO.deadlineWithTime}.
+                        </p>
+                      )}
                     </div>
 
                     {/* Selector de Cajas Adicionales para Licencia Vitalicia */}

@@ -6,19 +6,13 @@ import {
   dispatchCommercialNotification,
   escapeHtml,
 } from "@/lib/notifications";
-
-const PLAN_PRICES = {
-  vitalicia: {
-    name: "Versión PC · Oferta Navideña 32% OFF (1 Admin + 1 Caja)",
-    amount: 170,
-    currency: "USD",
-  },
-  vitalicia_android: {
-    name: "Pack PC + App Android · Oferta Navideña 32% OFF",
-    amount: 204,
-    currency: "USD",
-  },
-} as const;
+import {
+  BASE_PLAN_CATALOG,
+  CHRISTMAS_PROMO,
+  getPlanPricing,
+  isChristmasPromoActive,
+  type PromoPlanId,
+} from "@/lib/promo";
 
 interface PaymentInstruction {
   title: string;
@@ -205,13 +199,15 @@ export async function POST(req: NextRequest) {
       extraBoxes = 0,
     } = parsed.data;
 
-    const basePlan = PLAN_PRICES[planId as keyof typeof PLAN_PRICES];
-    if (!basePlan) {
+    const requestNow = Date.now();
+    const promoActive = isChristmasPromoActive(requestNow);
+    if (!(planId in BASE_PLAN_CATALOG)) {
       return NextResponse.json(
         { success: false, error: "El plan seleccionado no existe." },
         { status: 404 }
       );
     }
+    const basePlan = getPlanPricing(planId as PromoPlanId, requestNow);
 
     if (paymentMethod === "card" && !process.env.STRIPE_SECRET_KEY?.trim()) {
       return NextResponse.json(
@@ -225,7 +221,7 @@ export async function POST(req: NextRequest) {
     }
 
     const isLifetime = planId === "vitalicia" || planId === "vitalicia_android";
-    const finalAmountUsd = isLifetime ? basePlan.amount + extraBoxes * 49 : basePlan.amount;
+    const finalAmountUsd = isLifetime ? basePlan.priceUsd + extraBoxes * 49 : basePlan.priceUsd;
     const finalPlanName =
       isLifetime && extraBoxes > 0
         ? `${basePlan.name} (+${extraBoxes} ${extraBoxes === 1 ? "Caja Extra" : "Cajas Extra"})`
@@ -234,7 +230,7 @@ export async function POST(req: NextRequest) {
     const selectedPlan = {
       name: finalPlanName,
       amount: finalAmountUsd,
-      currency: basePlan.currency,
+      currency: "USD" as const,
     };
 
     const finalCustomerName = customerName.trim();
@@ -274,6 +270,7 @@ export async function POST(req: NextRequest) {
       `¡Hola! Acabo de registrar mi orden en Isaac POS:\n\n` +
       `📌 *N° de Orden:* ${orderId}\n` +
       `🏷️ *Plan:* ${selectedPlan.name}\n` +
+      (promoActive ? `⏳ *Vigencia Oferta:* Hasta el ${CHRISTMAS_PROMO.deadlineWithTime}\n` : "") +
       `👤 *Cliente:* ${finalCustomerName}\n` +
       (finalCustomerEmail ? `📧 *Email:* ${finalCustomerEmail}\n` : "") +
       `📱 *Teléfono:* ${customerPhone}\n` +
@@ -294,6 +291,7 @@ export async function POST(req: NextRequest) {
         <div style="font-family: Arial, sans-serif; padding: 20px; background: #0b1329; color: #f8fafc; border-radius: 12px;">
           <h2 style="margin-top: 0; color: #34d399;">Nueva Orden Generada: ${escapeHtml(orderId)}</h2>
           <p><strong>Plan:</strong> ${escapeHtml(selectedPlan.name)}</p>
+          ${promoActive ? `<p><strong>Vigencia Oferta:</strong> Hasta el ${escapeHtml(CHRISTMAS_PROMO.deadlineWithTime)}</p>` : ""}
           <p><strong>Monto:</strong> $${selectedPlan.amount} USD (Bs. ${amountBs.toFixed(2)} @ ${bcvRate})</p>
           <p><strong>Cliente:</strong> ${escapeHtml(finalCustomerName)}</p>
           <p><strong>Teléfono:</strong> ${escapeHtml(customerPhone)}</p>
@@ -306,6 +304,8 @@ export async function POST(req: NextRequest) {
         event: "checkout_order",
         orderId,
         plan: selectedPlan,
+        promoActive,
+        promoEndsAt: promoActive ? CHRISTMAS_PROMO.endsAtIso : null,
         amountUsd: selectedPlan.amount,
         amountBs,
         bcvRate,
@@ -322,6 +322,8 @@ export async function POST(req: NextRequest) {
     const checkoutResponse = {
       orderId,
       plan: selectedPlan,
+      promoActive,
+      promoEndsAt: promoActive ? CHRISTMAS_PROMO.endsAtIso : null,
       extraBoxes,
       amountUsd: selectedPlan.amount,
       amountBs,

@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useBcvRate } from "@/lib/useBcvRate";
+import { getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 import {
   X,
   Play,
@@ -136,6 +138,8 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const { rate: bcvRate } = useBcvRate();
+  const { isActive: promoActive } = usePromoStatus();
+  const pcPlan = getPlanPricing("vitalicia", promoActive ? 0 : Number.MAX_SAFE_INTEGER);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -1019,7 +1023,11 @@ export const VideoDemoModal: React.FC<VideoDemoModalProps> = ({
                 }}
                 className="hidden sm:flex py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs items-center gap-1.5 transition-all cursor-pointer"
               >
-                <span>Oferta Navideña PC ($170)</span>
+                <span>
+                  {promoActive
+                    ? `Oferta Navideña PC ($${pcPlan.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+                    : `Licencia PC ($${pcPlan.priceUsd})`}
+                </span>
               </button>
               <button
                 onClick={() => {

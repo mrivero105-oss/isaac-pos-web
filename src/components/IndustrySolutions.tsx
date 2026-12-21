@@ -12,6 +12,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { LiveBlindAuditPanel } from "@/components/LiveHardwareShowcase";
+import { getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface IndustrySolutionsProps {
   onOpenModal: (plan?: string) => void;
@@ -139,9 +141,24 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
   onOpenModal,
 }) => {
   const [selectedId, setSelectedId] = useState<string>("minimarket");
+  const { isActive: promoActive } = usePromoStatus();
+  const refNow = promoActive ? 0 : Number.MAX_SAFE_INTEGER;
+  const pcPlan = getPlanPricing("vitalicia", refNow);
+  const comboPlan = getPlanPricing("vitalicia_android", refNow);
 
   const activeIndustry =
     INDUSTRIES.find((item) => item.id === selectedId) || INDUSTRIES[0];
+
+  const dynamicRecommendedLabel =
+    activeIndustry.recommendedPlanKey === "vitalicia_android"
+      ? promoActive
+        ? `Pack PC + Android ($${comboPlan.priceUsd} · 32% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
+        : `Pack PC + Android ($${comboPlan.priceUsd} Pago Único)`
+      : activeIndustry.recommendedPlanKey === "vitalicia"
+      ? promoActive
+        ? `Versión PC ($${pcPlan.priceUsd} · 32% OFF hasta el ${CHRISTMAS_PROMO.deadlineShort})`
+        : `Versión PC ($${pcPlan.priceUsd} Pago Único)`
+      : activeIndustry.recommendedPlanLabel;
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 pb-4">
@@ -204,7 +221,7 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({
                 Licenciamiento sugerido
               </span>
               <span className="text-xs font-semibold text-[#0c1829] dark:text-white">
-                {activeIndustry.recommendedPlanLabel}
+                {dynamicRecommendedLabel}
               </span>
             </div>
 

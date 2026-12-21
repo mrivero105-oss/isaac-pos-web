@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import { getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 const FAQ_ITEMS = [
   {
@@ -36,6 +38,21 @@ const FAQ_ITEMS = [
 
 export const Faq: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const { isActive: promoActive } = usePromoStatus();
+  const refNow = promoActive ? 0 : Number.MAX_SAFE_INTEGER;
+  const pcPlan = getPlanPricing("vitalicia", refNow);
+  const comboPlan = getPlanPricing("vitalicia_android", refNow);
+
+  const faqItems = FAQ_ITEMS.map((item) =>
+    item.q === "¿Debo pagar mensualidades o es un pago único definitivo?"
+      ? {
+          ...item,
+          a: promoActive
+            ? `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (32% OFF, válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}), la Versión PC queda en $${pcPlan.priceUsd} USD (antes $${pcPlan.regularPriceUsd}, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $${comboPlan.priceUsd} USD (antes $${comboPlan.regularPriceUsd}, ahorras $${comboPlan.savingsUsd}). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`
+            : `Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. La Versión PC cuesta $${pcPlan.priceUsd} USD (incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android cuesta $${comboPlan.priceUsd} USD. Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.`,
+        }
+      : item
+  );
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
@@ -57,7 +74,7 @@ export const Faq: React.FC = () => {
       </div>
 
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 divide-y divide-blue-100 dark:divide-slate-800 px-5 sm:px-7 shadow-sm">
-        {FAQ_ITEMS.map((item, idx) => {
+        {faqItems.map((item, idx) => {
           const isOpen = openIdx === idx;
           return (
             <div key={idx} className="py-4">

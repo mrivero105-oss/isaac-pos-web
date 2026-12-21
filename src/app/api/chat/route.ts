@@ -1,9 +1,71 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimitDistributed, getClientIp } from "@/lib/rateLimit";
 import { ChatMessageSchema } from "@/lib/validations";
+import {
+  CHRISTMAS_PROMO,
+  getPlanPricing,
+  isChristmasPromoActive,
+} from "@/lib/promo";
+
+function buildPricingContext(nowMs: number = Date.now()) {
+  const promoActive = isChristmasPromoActive(nowMs);
+  const pc = getPlanPricing("vitalicia", nowMs);
+  const combo = getPlanPricing("vitalicia_android", nowMs);
+
+  const offerChipLabel = promoActive
+    ? `Ver Oferta Navideña 32% OFF ($${pc.priceUsd} / $${combo.priceUsd} · Hasta ${CHRISTMAS_PROMO.deadlineShort})`
+    : `Ver precios y planes ($${pc.priceUsd} / $${combo.priceUsd})`;
+
+  return {
+    promoActive,
+    pc,
+    combo,
+    offerChipLabel,
+    buyComboChip: `Comprar Pack PC + Android ($${combo.priceUsd})`,
+    buyPcChip: `Comprar Versión PC ($${pc.priceUsd})`,
+    pricingTitle: promoActive
+      ? `Oferta Navideña 32% OFF (Hasta el ${CHRISTMAS_PROMO.deadlineShort}) · Pago Único Sin Mensualidades`
+      : "Precios y Planes · Pago Único Sin Mensualidades",
+    pricingReply: promoActive
+      ? `**Oferta Navideña Isaac POS · 32% DE DESCUENTO (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}):** 🎄💰
+
+1. **Versión PC (1 Admin + 1 Caja PC):**
+   * Antes ~~$${pc.regularPriceUsd}~~ → **$${pc.priceUsd} USD pago único** *(Ahorras $${pc.savingsUsd} · 32% OFF)*.
+   * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
+
+2. **Pack PC + App Android (MÁS POPULAR):**
+   * Antes ~~$${combo.regularPriceUsd}~~ → **$${combo.priceUsd} USD pago único** *(Ahorras $${combo.savingsUsd} · 32% OFF)*.
+   * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
+
+*Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`
+      : `**Planes Oficiales Isaac POS (Pago único de por vida, sin mensualidades):** 💰
+
+1. **Versión PC (1 Admin + 1 Caja PC):**
+   * **$${pc.priceUsd} USD pago único**.
+   * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
+
+2. **Pack PC + App Android (MÁS POPULAR):**
+   * **$${combo.priceUsd} USD pago único**.
+   * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
+
+*Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`,
+    defaultPriceBullet: promoActive
+      ? `* 💰 **Oferta Navideña 32% OFF (hasta el ${CHRISTMAS_PROMO.deadlineShort}):** **Versión PC $${pc.priceUsd} USD** *(antes $${pc.regularPriceUsd})* o **Pack PC + App Android $${combo.priceUsd} USD** *(antes $${combo.regularPriceUsd})*. Pago único sin mensualidades.`
+      : `* 💰 **Licencia Vitalicia (Pago Único sin mensualidades):** **Versión PC $${pc.priceUsd} USD** o **Pack PC + App Android $${combo.priceUsd} USD**.`,
+    systemPriceLine: promoActive
+      ? `- Precios Oferta Navideña 32% OFF válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime} (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pc.priceUsd} USD (antes $${pc.regularPriceUsd}; 1 Admin + 1 Caja PC) y Pack PC + App Android $${combo.priceUsd} USD (antes $${combo.regularPriceUsd}, ahorras $${combo.savingsUsd}; incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`
+      : `- Precios regulares (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $${pc.priceUsd} USD (1 Admin + 1 Caja PC) y Pack PC + App Android $${combo.priceUsd} USD (incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.`,
+    generalPriceBullet: promoActive
+      ? `* ¿Deseas aprovechar la **Oferta Navideña 32% OFF** (válida hasta el **${CHRISTMAS_PROMO.deadlineLong}**): **Versión PC ($${pc.priceUsd})** o **Pack PC + App Android ($${combo.priceUsd})**, ambos de pago único sin mensualidades?`
+      : `* ¿Deseas conocer nuestros planes de **pago único sin mensualidades**: **Versión PC ($${pc.priceUsd})** o **Pack PC + App Android ($${combo.priceUsd})**?`,
+  };
+}
+
+type PricingContext = ReturnType<typeof buildPricingContext>;
 
 // Base de conocimiento experta 100% gratuita de Isaac POS
-const ISAAC_KNOWLEDGE = [
+function buildKnowledge(ctx: PricingContext) {
+  return [
   {
     triggers: ["offline", "internet", "sin señal", "conexion", "wifi", "luz", "corta", "cae", "postgresql", "base de datos", "respaldo", "backup"],
     title: "Operatividad 100% Offline sobre PostgreSQL 16 y Respaldos AES-256",
@@ -20,21 +82,11 @@ const ISAAC_KNOWLEDGE = [
   },
   {
     triggers: ["precio", "costo", "planes", "licencia", "vitalicia", "cuanto vale", "mensual", "anual", "promocion", "navidad", "oferta", "descuento", "comprar"],
-    title: "Oferta Navideña 32% OFF · Pago Único Sin Mensualidades",
-    reply: `**Oferta Navideña Isaac POS · 32% DE DESCUENTO (Pago único de por vida, sin mensualidades):** 🎄💰
-
-1. **Versión PC (1 Admin + 1 Caja PC):**
-   * Antes ~~$250~~ → **$170 USD pago único** *(Ahorras $80 · 32% OFF)*.
-   * Suite POS + ERP completa en Windows, 100% offline sobre PostgreSQL 16, tasa BCV automática, impresoras fiscales SENIAT y térmicas, Visor Cliente QR, Arqueo Ciego y migración desde Excel.
-
-2. **Pack PC + App Android (MÁS POPULAR):**
-   * Antes ~~$300~~ → **$204 USD pago único** *(Ahorras $96 · 32% OFF)*.
-   * Incluye el 100% de la Versión PC más la **App Móvil Android nativa (APK)** por Wi-Fi local para preventa de pasillo, comandera, escáner de precios y control de ventas en vivo.
-
-*Cajas adicionales: +$49 USD pago único cada una. Sin rentas mensuales ni comisiones por venta.*`,
+    title: ctx.pricingTitle,
+    reply: ctx.pricingReply,
     suggestions: [
-      "Comprar Pack PC + Android ($204)",
-      "Comprar Versión PC ($170)",
+      ctx.buyComboChip,
+      ctx.buyPcChip,
       "¿Cómo comprar con Pago Móvil o Zelle?",
     ],
   },
@@ -123,8 +175,8 @@ const ISAAC_KNOWLEDGE = [
 
 Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla de inmediato por WhatsApp con nuestro equipo.`,
     suggestions: [
-      "Comprar Pack PC + Android ($204)",
-      "Comprar Versión PC ($170)",
+      ctx.buyComboChip,
+      ctx.buyPcChip,
       "Hablar con un asesor por WhatsApp",
     ],
   },
@@ -153,7 +205,7 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
 * **Capacitación Incluida:** Entrenamos a tus cajeros y encargados en vivo para que dominen la facturación bimonetaria y el arqueo ciego desde el primer día.`,
     suggestions: [
       "Agendar instalación asistida",
-      "Ver Oferta Navideña 32% OFF ($170 / $204)",
+      ctx.offerChipLabel,
       "Hablar con un asesor por WhatsApp",
     ],
   },
@@ -255,7 +307,7 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
 * **Cadenas y Multisucursales:** Monitoreo remoto de cajas en vivo y traslados de mercancía entre tiendas.`,
     suggestions: [
       "¿Cómo funciona sin internet?",
-      "Ver Oferta Navideña 32% OFF ($170 / $204)",
+      ctx.offerChipLabel,
       "Agendar instalación asistida",
     ],
   },
@@ -314,27 +366,30 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
       "Ver precios y planes",
     ],
   },
-];
+  ];
+}
 
 // Respuesta por defecto con resumen inteligente
-const DEFAULT_REPLY = {
-  reply: `¡Hola! Soy **Isaac AI**, el consultor técnico y comercial oficial de **Isaac POS V24.04 Ultra**. 🤖✨
+function buildDefaultReply(ctx: PricingContext) {
+  return {
+    reply: `¡Hola! Soy **Isaac AI**, el consultor técnico y comercial oficial de **Isaac POS V24.04 Ultra**. 🤖✨
 
 Puedo responderte con precisión sobre toda nuestra plataforma POS + ERP:
 * 🗄️ **Arquitectura PostgreSQL 16 Offline:** Servidor local en Windows 10/11 64-bit, cajas LAN (Win 7+ y Android SQLite WAL) y respaldos cifrados AES-256-GCM en Drive/OneDrive/MEGA/Dropbox.
 * 🧾 **Impresoras Fiscales SENIAT & Térmicas:** Soporte para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas (Reportes X/Z e IGTF 3%) además de ESC/POS 58/80mm.
 * 🤖 **Bot WhatsApp IA, Contabilidad & Nómina:** Vendedor automático por WhatsApp, contabilidad PUC/NIIF y nómina Venezuela (IVSS, FAOV, RPE).
 * 🖥️ **Visor Cliente QR & Arqueo Ciego:** 2da pantalla con QR Pago Móvil/Binance, Farmacia/Lotes, Producción BOM y cierre ciego anti-faltantes.
-* 💰 **Oferta Navideña 32% OFF (Pago Único sin mensualidades):** **Versión PC $170 USD** *(antes $250)* o **Pack PC + App Android $204 USD** *(antes $300)*.
+${ctx.defaultPriceBullet}
 
 ¿Sobre qué módulo o especificación te gustaría profundizar?`,
-  suggestions: [
-    "¿Funciona con impresoras fiscales SENIAT?",
-    "¿Cómo funciona el Bot de WhatsApp con IA?",
-    "¿Qué requisitos tiene y funciona sin internet?",
-    "Ver precios y planes",
-  ],
-};
+    suggestions: [
+      "¿Funciona con impresoras fiscales SENIAT?",
+      "¿Cómo funciona el Bot de WhatsApp con IA?",
+      "¿Qué requisitos tiene y funciona sin internet?",
+      "Ver precios y planes",
+    ],
+  };
+}
 
 function normalizeText(str: string): string {
   return str
@@ -343,7 +398,8 @@ function normalizeText(str: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-const SYSTEM_PROMPT = `Eres Isaac AI, asesor técnico y comercial exclusivo de Isaac POS V24.04 Ultra (Venezuela y Latinoamérica).
+function buildSystemPrompt(ctx: PricingContext) {
+  return `Eres Isaac AI, asesor técnico y comercial exclusivo de Isaac POS V24.04 Ultra (Venezuela y Latinoamérica).
 REGLA INQUEBRANTABLE DE ALCANCE: SOLO respondes consultas relacionadas con el sistema Isaac POS, facturación, fiscalidad SENIAT, inventario, ERP, precios, hardware de punto de venta, soporte o gestión comercial. Si el usuario pregunta cualquier tema ajeno (tareas, código general, historia, deportes, recetas caseras, política, chistes, etc.), rechaza cortésmente en 1 línea indicando que eres el asistente exclusivo de Isaac POS e invítalo a consultar sobre el sistema.
 Datos técnicos oficiales (100% veraces):
 - Arquitectura: Servidor principal en Windows 10/11 64-bit con PostgreSQL 16 local 100% offline-first; cajas cliente LAN en Windows 7/8.1/10/11 y app nativa Android 7+ (SQLite WAL). Respaldos cifrados AES-256-GCM en Google Drive, OneDrive, MEGA o Dropbox y licencias RSA-2048.
@@ -351,13 +407,19 @@ Datos técnicos oficiales (100% veraces):
 - Visor Cliente 2da Pantalla: Productos en USD/Bs y QR dinámico de Pago Móvil y Binance Pay.
 - Suite POS + ERP: Arqueo Ciego Anti-Faltantes, Monitoreo de Cajas, Kardex, Reposición Predictiva, Producción/Recetas BOM, Farmacias (lotes/FEFO/psicotrópicos), Contabilidad automática PUC/NIIF, Nómina Venezuela (IVSS/FAOV/RPE), Cuentas por Cobrar, Tienda Web Pública y balanzas por puerto COM en Windows.
 - Módulos IA opcionales (requieren internet): Bot Vendedor WhatsApp IA 24/7 (entiende texto, audios y fotos), Importador de facturas SENIAT PDF/foto con visión IA y búsqueda semántica pgvector.
-- Precios Oferta Navideña 32% OFF (pago único definitivo, SIN mensualidades ni comisiones): Versión PC $170 USD (antes $250; 1 Admin + 1 Caja PC) y Pack PC + App Android $204 USD (antes $300, ahorras $96; incluye PC + App Móvil Android LAN). Cajas extra +$49 pago único.
+${ctx.systemPriceLine}
 - Incluye migración desde Excel e instalación remota 1 a 1 por AnyDesk. WhatsApp: +58 424-8302226.
 Responde en español en máximo 95 palabras usando **negritas** y viñetas (* ).`;
+}
 
 export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
+  const pricingCtx = buildPricingContext(Date.now());
+  const defaultReply = buildDefaultReply(pricingCtx);
+  const knowledgeBase = buildKnowledge(pricingCtx);
+  const systemPrompt = buildSystemPrompt(pricingCtx);
+
   try {
     const clientIp = getClientIp(req);
 
@@ -386,7 +448,7 @@ export async function POST(req: NextRequest) {
         {
           success: false,
           reply: parsed.error.issues[0]?.message || "Consulta demasiado extensa.",
-          suggestions: DEFAULT_REPLY.suggestions,
+          suggestions: defaultReply.suggestions,
         },
         { status: 400 }
       );
@@ -399,13 +461,13 @@ export async function POST(req: NextRequest) {
     if (!userMessage) {
       return NextResponse.json({
         success: true,
-        reply: DEFAULT_REPLY.reply,
-        suggestions: DEFAULT_REPLY.suggestions,
+        reply: defaultReply.reply,
+        suggestions: defaultReply.suggestions,
       });
     }
 
     // Evaluar coincidencias en la base de conocimiento verificada (0ms latencia)
-    const scoredItems = ISAAC_KNOWLEDGE.map((item) => {
+    const scoredItems = knowledgeBase.map((item) => {
       let matches = 0;
       for (const trigger of item.triggers) {
         const normTrigger = normalizeText(trigger);
@@ -463,7 +525,7 @@ export async function POST(req: NextRequest) {
             signal: controller.signal,
             body: JSON.stringify({
               systemInstruction: {
-                parts: [{ text: SYSTEM_PROMPT }],
+                parts: [{ text: systemPrompt }],
               },
               contents: geminiContents,
               generationConfig: {
@@ -487,7 +549,7 @@ export async function POST(req: NextRequest) {
               success: true,
               reply: aiText,
               suggestions: [
-                "Ver Oferta Navideña 32% OFF ($170 / $204)",
+                pricingCtx.offerChipLabel,
                 "¿Me ayudan a cargar mis productos desde Excel?",
                 "Hablar por WhatsApp directo",
               ],
@@ -511,7 +573,7 @@ export async function POST(req: NextRequest) {
         const timeoutId = setTimeout(() => controller.abort(), 6000);
 
         const groqMessages = [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt },
           ...history.map((item) => ({
             role: item.sender === "user" ? "user" : "assistant",
             content: item.text,
@@ -546,7 +608,7 @@ export async function POST(req: NextRequest) {
               success: true,
               reply: aiText,
               suggestions: [
-                "Ver Oferta Navideña 32% OFF ($170 / $204)",
+                pricingCtx.offerChipLabel,
                 "¿Me ayudan a cargar mis productos desde Excel?",
                 "Hablar por WhatsApp directo",
               ],
@@ -578,7 +640,7 @@ export async function POST(req: NextRequest) {
 Para brindarte la mejor respuesta sobre tu negocio:
 * ¿Quieres saber cómo **operar sin internet** y conectar varias tablets por WiFi?
 * ¿Te gustaría conocer la **compatibilidad con tus impresoras térmicas** o lectores?
-* ¿Deseas aprovechar la **Oferta Navideña 32% OFF**: **Versión PC ($170)** o **Pack PC + App Android ($204)**, ambos de pago único sin mensualidades?
+${pricingCtx.generalPriceBullet}
 
 O si lo prefieres, puedo conectarte de inmediato con un asesor humano en WhatsApp.`,
       suggestions: [
@@ -594,8 +656,8 @@ O si lo prefieres, puedo conectarte de inmediato con un asesor humano en WhatsAp
     return NextResponse.json(
       {
         success: true,
-        reply: DEFAULT_REPLY.reply,
-        suggestions: DEFAULT_REPLY.suggestions,
+        reply: defaultReply.reply,
+        suggestions: defaultReply.suggestions,
       },
       { status: 200 }
     );

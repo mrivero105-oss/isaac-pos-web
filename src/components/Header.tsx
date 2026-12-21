@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon, Clock } from "lucide-react";
 import { useBcvRate } from "@/lib/useBcvRate";
 import { trackGoogleAdsEvent } from "@/lib/gtag";
+import { formatPromoCountdownCompact, getPlanPricing } from "@/lib/promo";
+import { CHRISTMAS_PROMO, usePromoStatus } from "@/lib/usePromoStatus";
 
 interface HeaderProps {
   onOpenModal: (plan?: string) => void;
@@ -22,6 +24,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [activeSection, setActiveSection] = useState<string>("inicio");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { rate: bcvRate, isLive: isBcvLive } = useBcvRate();
+  const { isActive: promoActive, remaining: promoRemaining } = usePromoStatus();
+  const pcPromo = getPlanPricing("vitalicia", promoActive ? 0 : Number.MAX_SAFE_INTEGER);
+  const comboPromo = getPlanPricing("vitalicia_android", promoActive ? 0 : Number.MAX_SAFE_INTEGER);
 
   useEffect(() => {
     const sectionIds = [
@@ -83,28 +88,42 @@ export const Header: React.FC<HeaderProps> = ({
           : "bg-white/90 border-blue-100/80 text-[#0c1829]"
       }`}
     >
-      {/* Banner Promocional Navideño 32% OFF */}
-      <div className="bg-gradient-to-r from-[#0c1829] via-[#991b1b] to-[#0c1829] text-white border-b border-amber-400/30">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 py-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-center">
-          <span className="inline-flex items-center gap-1.5 font-bold text-amber-300 uppercase tracking-wider">
-            <span>OFERTA NAVIDEÑA 32% OFF</span>
-          </span>
-          <span className="text-white/95">
-            Pago Único Sin Mensualidades ·{" "}
-            <strong className="text-white">Versión PC $170</strong>{" "}
-            <span className="line-through text-red-200/80">$250</span> ·{" "}
-            <strong className="text-amber-300">PC + Android $204</strong>{" "}
-            <span className="line-through text-red-200/80">$300</span>
-          </span>
-          <a
-            href="#precios"
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0c1829] font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wide transition-colors"
-          >
-            Ver Oferta
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
+      {/* Banner Promocional Navideño 32% OFF con fecha límite real */}
+      {promoActive && (
+        <div className="bg-gradient-to-r from-[#0c1829] via-[#991b1b] to-[#0c1829] text-white border-b border-amber-400/30">
+          <div className="max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-10 py-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-center">
+            <span className="inline-flex items-center gap-1.5 font-bold text-amber-300 uppercase tracking-wider">
+              <span>OFERTA NAVIDEÑA 32% OFF</span>
+            </span>
+            <span className="text-white/95">
+              Pago Único Sin Mensualidades ·{" "}
+              <strong className="text-white">Versión PC ${pcPromo.priceUsd}</strong>{" "}
+              <span className="line-through text-red-200/80">${pcPromo.regularPriceUsd}</span> ·{" "}
+              <strong className="text-amber-300">PC + Android ${comboPromo.priceUsd}</strong>{" "}
+              <span className="line-through text-red-200/80">${comboPromo.regularPriceUsd}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 border border-amber-300/40 text-amber-200 font-mono text-[10px] sm:text-[11px] tabular-nums">
+              <Clock className="w-3 h-3 shrink-0" />
+              <span>Hasta el {CHRISTMAS_PROMO.deadlineShort}</span>
+              {promoRemaining && !promoRemaining.expired && (
+                <>
+                  <span className="opacity-50">·</span>
+                  <strong className="text-white font-bold">
+                    {formatPromoCountdownCompact(promoRemaining)}
+                  </strong>
+                </>
+              )}
+            </span>
+            <a
+              href="#precios"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0c1829] font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wide transition-colors"
+            >
+              Ver Oferta
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="max-w-[1600px] mx-auto h-16 px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         {/* Marca + Navegación */}
