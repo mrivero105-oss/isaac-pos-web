@@ -237,7 +237,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
 
     const planName = currentPlanInfo.name;
     const whatsappMsg =
-      `🔔 *NUEVA SOLICITUD DE DEMO GUIADA - ISAAC POS ULTRA*\n\n` +
+      `🔔 *NUEVA SOLICITUD DE DEMO GRATIS (7 DÍAS) - ISAAC POS ULTRA*\n\n` +
       `👤 *Cliente:* ${demoFormData.fullName}\n` +
       `📧 *Email:* ${demoFormData.email}\n` +
       `📱 *Teléfono / WhatsApp:* ${demoFormData.phone}\n` +
@@ -245,7 +245,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
       `🏷️ *Rubro:* ${demoFormData.businessType}\n` +
       `📦 *Cajas / Terminales:* ${demoFormData.branchesCount}\n` +
       `💼 *Plan de Interés:* ${planName}\n\n` +
-      `¡Hola Isaac POS! Acabo de registrar mis datos en la web y deseo coordinar la demostración guiada para mi negocio.`;
+      `¡Hola Isaac POS! Acabo de registrar mis datos en la web y deseo activar la demostración gratuita de 7 días para mi negocio.`;
 
     const whatsappUrl = `https://wa.me/584248302226?text=${encodeURIComponent(whatsappMsg)}`;
 
@@ -313,12 +313,12 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
             <span>Atención Comercial y Activación Oficial</span>
           </div>
           <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
-            {activeTab === "checkout" ? "Adquirir Licencia Isaac POS" : "Solicitar Demostración 1 a 1"}
+            {activeTab === "checkout" ? "Adquirir Licencia Isaac POS" : "Solicitar Demo Gratis (7 días)"}
           </h3>
           <p className="text-slate-300 text-xs sm:text-sm mt-1">
             {activeTab === "checkout"
               ? "Seleccione su plan, genere su orden con tasa BCV en vivo y reciba las instrucciones de activación inmediata."
-              : "Un asesor especializado le presentará el sistema adaptado al rubro de su empresa."}
+              : "Pruebe el sistema durante 7 días gratis, sin tarjeta ni compromiso, con acompañamiento guiado 1 a 1."}
           </p>
 
           {/* Selector de Pestaña */}
@@ -350,7 +350,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              Agendar Demo Guiada
+              Demo Gratis (7 días)
             </button>
           </div>
         </div>
@@ -999,7 +999,7 @@ export const SecureCheckoutModal: React.FC<SecureCheckoutModalProps> = ({
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Solicitar Demostración 1 a 1</span>
+                        <span>Solicitar Demo Gratis (7 días)</span>
                       </>
                     )}
                   </button>

@@ -358,6 +358,20 @@ Al generar tu orden en la web, recibes tu número de orden y puedes confirmarla 
     ],
   },
   {
+    triggers: ["demo", "demostracion", "probar", "prueba", "gratis", "7 dias", "siete dias", "evaluar", "evaluacion", "trial"],
+    title: "Demostración Gratuita de 7 Días (Sin Compromiso)",
+    reply: `**¡Sí! Puedes probar Isaac POS gratis durante 7 días antes de comprar:** 🧪✨
+
+* **Sin tarjeta ni compromiso:** Evalúa el sistema real durante **7 días calendario** sin pagar nada por adelantado.
+* **Puesta en marcha guiada 1 a 1:** Te acompañamos por AnyDesk para que pruebes facturación USD/Bs. a tasa BCV, inventario, Visor Cliente QR y Arqueo Ciego en tu flujo real.
+* **Transición limpia:** Al terminar los 7 días, decides si activas tu licencia de pago único sin perder lo configurado.`,
+    suggestions: [
+      ctx.offerChipLabel,
+      "¿Cómo funciona sin internet?",
+      "Hablar con un asesor por WhatsApp",
+    ],
+  },
+  {
     triggers: ["contabilidad", "niif", "puc", "asiento", "nomina", "ivss", "faov", "rpe", "cestaticket", "empleado", "comision"],
     title: "Contabilidad Automática (PUC/NIIF) y Nómina Venezuela",
     reply: `**Módulos ERP de Contabilidad General y Nómina Integrados:** 📊💼
@@ -384,6 +398,7 @@ Puedo responderte con precisión sobre toda nuestra plataforma POS + ERP:
 * 🧾 **Impresoras Fiscales SENIAT & Térmicas:** Soporte para The Factory HKA, Bixolon, Custom, BMC, Dascom y Aclas (Reportes X/Z e IGTF 3%) además de ESC/POS 58/80mm.
 * 🤖 **Bot WhatsApp IA, Contabilidad & Nómina:** Vendedor automático por WhatsApp, contabilidad PUC/NIIF y nómina Venezuela (IVSS, FAOV, RPE).
 * 🖥️ **Visor Cliente QR & Arqueo Ciego:** 2da pantalla con QR Pago Móvil/Binance, Farmacia/Lotes, Producción BOM y cierre ciego anti-faltantes.
+* 🧪 **Demo Gratis de 7 Días:** Pruébalo sin tarjeta ni compromiso antes de adquirir tu licencia.
 ${ctx.defaultPriceBullet}
 
 ¿Sobre qué módulo o especificación te gustaría profundizar?`,
@@ -413,6 +428,7 @@ Datos técnicos oficiales (100% veraces):
 - Suite POS + ERP: Arqueo Ciego Anti-Faltantes, Monitoreo de Cajas, Kardex, Reposición Predictiva, Producción/Recetas BOM, Farmacias (lotes/FEFO/psicotrópicos), Contabilidad automática PUC/NIIF, Nómina Venezuela (IVSS/FAOV/RPE), Cuentas por Cobrar, Tienda Web Pública y balanzas por puerto COM en Windows.
 - Módulos IA opcionales (requieren internet): Bot Vendedor WhatsApp IA 24/7 (entiende texto, audios y fotos), Importador de facturas SENIAT PDF/foto con visión IA y búsqueda semántica pgvector.
 ${ctx.systemPriceLine}
+- Demostración gratuita: 7 días gratis de prueba sin tarjeta ni compromiso, con acompañamiento remoto 1 a 1 por AnyDesk.
 - Incluye migración desde Excel e instalación remota 1 a 1 por AnyDesk. WhatsApp: +58 424-8302226.
 Responde en español en máximo 95 palabras usando **negritas** y viñetas (* ).`;
 }
@@ -645,6 +661,7 @@ export async function POST(req: NextRequest) {
 Para brindarte la mejor respuesta sobre tu negocio:
 * ¿Quieres saber cómo **operar sin internet** y conectar varias tablets por WiFi?
 * ¿Te gustaría conocer la **compatibilidad con tus impresoras térmicas** o lectores?
+* ¿Te gustaría activar la **demostración gratuita de 7 días** sin compromiso?
 ${pricingCtx.generalPriceBullet}
 
 O si lo prefieres, puedo conectarte de inmediato con un asesor humano en WhatsApp.`,

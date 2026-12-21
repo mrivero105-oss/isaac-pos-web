@@ -219,7 +219,14 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
               {promoActive
                 ? `Adquiere tu licencia perpetua con hasta ${CHRISTMAS_PROMO.maxDiscountPercent}% OFF por Navidad (válida hasta el ${CHRISTMAS_PROMO.deadlineWithTime}). Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras.`
-                : "Adquiere tu licencia perpetua en un solo pago definitivo. Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras."}
+                : "Adquiere tu licencia perpetua en un solo pago definitivo. Liquidación en divisas o en bolívares a tasa oficial BCV, sin rentas futuras."}{" "}
+              <button
+                type="button"
+                onClick={() => onOpenModal("demo_gratis")}
+                className="font-semibold text-[#059669] dark:text-emerald-400 hover:underline cursor-pointer"
+              >
+                ¿Prefieres evaluarlo primero? Solicita una demo gratis de 7 días →
+              </button>
             </p>
           </div>
 
@@ -531,9 +538,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenModal }) => {
               <ShieldCheck className="w-4 h-4 text-[#059669] shrink-0" />
               <span>
                 <strong className="text-[#0c1829] dark:text-white font-semibold">
-                  Garantía comercial de 30 días:
+                  Demo gratis de 7 días
                 </strong>{" "}
-                pago único sin mensualidades ni cobros ocultos.
+                + garantía comercial de 30 días sin mensualidades ni cobros ocultos.
               </span>
             </span>
             <span className="hidden xl:inline text-blue-200 dark:text-slate-700">

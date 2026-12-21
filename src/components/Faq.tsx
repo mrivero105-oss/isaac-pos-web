@@ -31,6 +31,10 @@ const FAQ_ITEMS = [
     a: "Es 100% pago único, sin mensualidades ni comisiones sobre tus ventas. Con la Oferta Navideña (hasta 37% OFF, válida hasta el 26 de diciembre de 2026), la Versión PC queda en $164.99 USD (antes $250, 34% OFF, incluye 1 Admin + 1 Caja PC) y el Pack PC + App Android queda en $189.99 USD (antes $300, 37% OFF, ahorras $110.01). Si necesitas más terminales, cada caja adicional cuesta +$49 USD pago único.",
   },
   {
+    q: "¿Puedo probar el sistema gratis antes de comprar?",
+    a: "Sí. Puedes solicitar una demostración gratuita de 7 días sin tarjeta ni compromiso. Te activamos la versión de prueba con acompañamiento remoto 1 a 1 vía AnyDesk para que evalúes facturación USD/Bs. a tasa BCV, inventario, visor QR y arqueo ciego en tu negocio antes de adquirir tu licencia de pago único.",
+  },
+  {
     q: "¿Qué medios de pago aceptan para la activación?",
     a: "Pago Móvil y transferencias bancarias nacionales a tasa oficial BCV, Zelle, efectivo en divisas y Binance Pay (USDT). La instalación se realiza de forma remota vía AnyDesk tras la confirmación.",
   },

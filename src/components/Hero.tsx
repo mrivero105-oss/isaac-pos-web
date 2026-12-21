@@ -184,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => onOpenModal("demo_gratis")}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
               >
-                <span>Solicitar Demo en Vivo</span>
+                <span>Probar Gratis 7 Días</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
